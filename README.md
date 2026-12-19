@@ -40,6 +40,9 @@ Or, with Docker: `docker compose up --build`.
 - **Approve or reject plans.** Critical plans pause the mission until a person decides.
 - **Inspect the reasoning.** Each decision shows its tool calls, simulations, policy checks and
   measured latency.
+- **Audit the system.** Simulated attacks from every node show where failures spread, which
+  protections help most, and whether a harmful plan can pass the policy. See
+  [docs/audit.md](docs/audit.md).
 - **Compare strategies** side by side on the same world, with the same luck.
 - **Replay.** A seed reproduces a mission exactly, and the interface can prove it.
 - **Import your own system** from CSV. Try the files in `examples/data`.
@@ -106,6 +109,7 @@ tools, and deterministic policy rules decide what may execute. See
 | `src/adie/strategies` | Classical and agentic strategies |
 | `src/adie/agents` | LangGraph agents, tools, prompts, model providers, offline surrogate |
 | `src/adie/policy` | Policy rules in YAML, their engine, access control |
+| `src/adie/audit` | Simulated attacks, best protections, policy challenge |
 | `src/adie/runtime` | The mission loop with approval |
 | `src/adie/data` | CSV, JSON, SQLite and HTTP connectors, ETL with a quality report |
 | `src/adie/experiments`, `src/adie/evals` | Studies, statistics, agent evaluation set |
@@ -117,6 +121,7 @@ tools, and deterministic policy rules decide what may execute. See
 adie run --environment supply_chain --strategy hybrid --seed 7
 adie experiment experiments/uncertainty-study.yaml   # several minutes on 8 workers
 adie eval                                            # agent regression check
+adie audit                                           # simulated attacks on all environments
 adie ingest --nodes examples/data/power_nodes.csv --edges examples/data/power_edges.csv
 ```
 

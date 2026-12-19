@@ -1160,6 +1160,46 @@ input[type='range']::-moz-range-thumb {
   cursor: pointer;
 }
 
+.audit {
+  display: grid;
+  gap: 24px;
+}
+.audit section {
+  display: grid;
+  gap: 8px;
+}
+.audit h3 {
+  color: var(--ink-2);
+  font-weight: 550;
+}
+.audit th {
+  padding-left: 0;
+  white-space: normal;
+}
+.audit th small {
+  display: block;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.audit td:last-child,
+.audit thead th:last-child {
+  padding-right: 0;
+}
+.audit-findings {
+  display: grid;
+  gap: 10px;
+}
+.audit-findings b {
+  color: var(--ink-3);
+}
+.audit-findings .medium b {
+  color: var(--warning);
+}
+.audit-findings .high b {
+  color: #f07f80;
+}
+
 /* Compare and research ------------------------------------------------------------- */
 
 .arena {
@@ -1351,6 +1391,9 @@ dialog[open],
   }
   .menu {
     justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    white-space: nowrap;
   }
   .transport output {
     min-width: 0;

@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 5 * * 1" # every Monday
 
 permissions:
   contents: read
@@ -34,7 +36,7 @@ jobs:
       - run: pytest -n auto --cov=adie --cov-report=term-missing:skip-covered --cov-fail-under=85
 
   agents:
-    name: Agent regression
+    name: Agent regression and audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -44,6 +46,8 @@ jobs:
           cache: pip
       - run: pip install -e .
       - run: adie eval
+      - name: Attack the simulated systems and their policy
+        run: adie audit
 
   frontend:
     runs-on: ubuntu-latest

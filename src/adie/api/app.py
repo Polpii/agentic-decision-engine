@@ -8,7 +8,9 @@ import os
 import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response
@@ -22,6 +24,7 @@ from adie import __version__
 from adie.agents.providers import default_spec, get_reasoner
 from adie.api.manager import RunError, RunManager
 from adie.api.store import Store
+from adie.audit.report import AuditReport, AuditRequest, run_audit
 from adie.core.interventions import BASE_COST, DESCRIPTIONS
 from adie.data.connectors import CsvText
 from adie.data.pipeline import IngestResult, run_pipeline
@@ -55,6 +58,12 @@ class IngestRequest(BaseModel):
     name: str = Field(default="Imported system", max_length=120)
     nodes_csv: str = Field(max_length=2_000_000)
     edges_csv: str = Field(max_length=2_000_000)
+
+
+#: The same request always gives the same report, so recent ones are kept.
+_cached_audit = lru_cache(maxsize=16)(
+    lambda request: run_audit(AuditRequest.model_validate_json(request))
+)
 
 
 def create_app() -> FastAPI:
@@ -265,6 +274,24 @@ def create_app() -> FastAPI:
             raise HTTPException(422, str(exc)) from exc
         store.audit(principal.name, principal.role, "data.ingest", None, {"name": request.name})
         return result
+
+    auditing = Lock()
+
+    @app.post("/api/audits")
+    def create_audit(
+        request: AuditRequest, principal: Annotated[Principal, needs(Permission.CREATE)]
+    ) -> AuditReport:
+        """Attack a simulated copy of the system and challenge its policy."""
+        if not auditing.acquire(timeout=30):
+            raise HTTPException(429, "another audit is running, try again shortly")
+        try:
+            report = _cached_audit(request.model_dump_json())
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        finally:
+            auditing.release()
+        store.audit(principal.name, principal.role, "system.audit", None, {"system": report.system})
+        return report
 
     @app.get("/api/experiments")
     def experiments(_: Reader) -> list[dict[str, Any]]:

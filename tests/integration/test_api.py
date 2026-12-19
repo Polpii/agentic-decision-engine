@@ -212,3 +212,19 @@ def test_interrupted_runs_are_closed_on_restart(tmp_path):
     store = Store(path)
     assert store.get_run("r1")["status"] == "failed"
     store.close()
+
+
+def test_audit_is_permissioned_cached_and_logged(client):
+    body = {"size": 16, "seed": 3, "steps": 8, "n_sims": 64}
+    assert client.post("/api/audits", json=body, headers=VIEWER).status_code == 403
+    first = client.post("/api/audits", json=body, headers=ANALYST)
+    assert first.status_code == 200, first.text
+    assert len(first.json()["reach"]) == 16
+    assert client.post("/api/audits", json=body, headers=ANALYST).json() == first.json()
+    trail = client.get("/api/audit", headers=APPROVER).json()
+    assert [e["action"] for e in trail].count("system.audit") == 2
+
+
+def test_audit_rejects_unknown_systems_and_excessive_work(client):
+    for bad in ({"environment": "nowhere"}, {"n_sims": 10**6}, {"size": 500}):
+        assert client.post("/api/audits", json=bad, headers=ANALYST).status_code == 422

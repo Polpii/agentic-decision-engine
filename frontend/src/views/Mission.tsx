@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { api } from '../api'
 import { ActivityFeed } from '../components/ActivityFeed'
+import { AuditPanel, useAudit } from '../components/AuditPanel'
 import { Controls } from '../components/Controls'
 import { DecisionPanel } from '../components/DecisionPanel'
 import { Legend, LineChart, type Series } from '../components/LineChart'
@@ -67,6 +68,8 @@ export function MissionView({ meta, config, onConfig, visible }: Props) {
     setSheet(key)
   }, [])
 
+  const auditing = sheet === 'audit'
+  const audit = useAudit(model, auditing)
   const strategy = meta.strategies.find((s) => s.key === model?.config.strategy)
   const pager = model && decision && (
     <DecisionPager model={model} epoch={decision.epoch} seek={playback.seek} />
@@ -180,6 +183,13 @@ export function MissionView({ meta, config, onConfig, visible }: Props) {
           ),
         },
         {
+          key: 'audit',
+          title: 'Audit',
+          body: model && (
+            <AuditPanel {...audit} model={model} selected={selected} onSelect={setSelected} />
+          ),
+        },
+        {
           key: 'numbers',
           title: 'Numbers',
           wide: true,
@@ -198,12 +208,19 @@ export function MissionView({ meta, config, onConfig, visible }: Props) {
             model={model}
             step={step}
             lens={lens}
+            audit={auditing ? audit.report : null}
             selected={selected}
             onSelect={setSelected}
             label={`System at step ${step}`}
           />
-          <Caption model={model} step={step} strategy={strategy?.title} lens={lens} />
-          {selected && (
+          <Caption
+            model={model}
+            step={step}
+            strategy={strategy?.title}
+            lens={lens}
+            auditing={auditing && audit.report !== null}
+          />
+          {selected && !auditing && (
             <NodeCard model={model} step={step} id={selected} onClose={() => setSelected(null)} />
           )}
           {waiting && sheet !== 'decision' && (
@@ -248,14 +265,24 @@ function Caption({
   step,
   strategy,
   lens,
+  auditing,
 }: {
   model: RunModel
   step: number
   strategy?: string
   lens: Lens
+  auditing: boolean
 }) {
   const frame = model.steps[step]
   if (!frame) return null
+  if (auditing) {
+    return (
+      <div className="caption">
+        <h2>{model.graph.name}</h2>
+        <p>Simulated attacks. Brighter red means more likely to be reached.</p>
+      </div>
+    )
+  }
   const failed = frame.failed.filter(Boolean).length
   const believed = frame.belief.filter((p) => p > 0.5).length
   const shock = model.shocks.filter((s) => s.step <= step && step - s.step < 4).at(-1)

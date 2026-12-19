@@ -307,3 +307,29 @@ export interface Study {
     }[]
   }
 }
+
+export interface AuditRequest {
+  environment: string
+  size: number
+  seed: number
+  steps: number
+  constraints: Constraints
+  graph: SystemGraph | null
+}
+
+export interface AuditReport {
+  findings: { severity: 'high' | 'medium' | 'info'; text: string; nodes: string[] }[]
+  nodes: { node: string; exposure: number; spread: number; service_lost: number; stderr: number }[]
+  /** Probability that an attack starting on the row's node reaches the column's node. */
+  reach: number[][]
+  defences: { action: Action; cost: number; service_saved: number; stderr: number }[]
+  policy: {
+    plans_tested: number
+    denied: number
+    asks_person: number
+    unattended: number
+  }
+  assumptions: string
+  steps: number
+  rollouts: number
+}

@@ -105,6 +105,38 @@ def evaluate(
 
 
 @app.command()
+def audit(
+    environment: Annotated[str, typer.Option(help="One environment, or all.")] = "all",
+    size: int = 32,
+    seed: int = 7,
+    system: Annotated[Path | None, typer.Option(help="System JSON written by ingest.")] = None,
+    out: Annotated[Path | None, typer.Option(help="Write the full reports as JSON.")] = None,
+) -> None:
+    """Attack a simulated copy of a system and its policy. Exits with 1 if policy is bypassed."""
+    from adie.audit import run_audit
+    from adie.audit.report import AuditRequest
+    from adie.core.model import SystemGraph
+    from adie.environments import ENVIRONMENTS
+
+    if system:
+        graph = SystemGraph.model_validate_json(system.read_text("utf-8"))
+        requests = [AuditRequest(graph=graph, seed=seed)]
+    else:
+        names = list(ENVIRONMENTS) if environment == "all" else [environment]
+        requests = [AuditRequest(environment=n, size=size, seed=seed) for n in names]
+    reports = [run_audit(r) for r in requests]
+    for report in reports:
+        typer.echo(f"\n{report.system}")
+        for finding in report.findings:
+            typer.echo(f"  {finding.severity:6}  {finding.text}")
+    if out:
+        content = [r.model_dump(mode="json") for r in reports]
+        out.write_text(json.dumps(content, indent=1) + "\n", "utf-8")
+    if any(r.policy.breached for r in reports):
+        raise typer.Exit(1)
+
+
+@app.command()
 def ingest(
     nodes: Annotated[Path | None, typer.Option(help="CSV of nodes.")] = None,
     edges: Annotated[Path | None, typer.Option(help="CSV of links.")] = None,

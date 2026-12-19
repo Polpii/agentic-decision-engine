@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { percent } from '../lib/format'
 import { layoutGraph } from '../lib/layout'
 import { effectsAt, type RunModel } from '../lib/model'
-import type { GraphNode } from '../types'
+import type { AuditReport, GraphNode } from '../types'
 
 export type Lens = 'truth' | 'operator'
 
@@ -10,6 +10,8 @@ interface Props {
   model: RunModel
   step: number
   lens: Lens
+  /** Shows the probability of being reached by an attack instead of the mission. */
+  audit?: AuditReport | null
   selected?: string | null
   onSelect?: (id: string | null) => void
   label: string
@@ -40,7 +42,15 @@ function useSize() {
   return [ref, size] as const
 }
 
-export function NetworkGraph({ model, step, lens, selected = null, onSelect, label }: Props) {
+export function NetworkGraph({
+  model,
+  step,
+  lens,
+  audit = null,
+  selected = null,
+  onSelect,
+  label,
+}: Props) {
   const [ref, { width, height }] = useSize()
   const [hovered, setHovered] = useState<string | null>(null)
   const points = useMemo(() => layoutGraph(model.graph), [model.graph])
@@ -70,6 +80,9 @@ export function NetworkGraph({ model, step, lens, selected = null, onSelect, lab
   }
   const failedAt = (id: string) => frame?.failed[model.index.get(id) ?? -1] === 1
   const beliefAt = (id: string) => frame?.belief[model.index.get(id) ?? -1] ?? 0
+  const origin = focus ? model.index.get(focus) : undefined
+  const riskAt = (i: number) =>
+    (origin === undefined ? audit?.nodes[i]?.exposure : audit?.reach[origin]?.[i]) ?? 0
   const threatens = (id: string) => (lens === 'truth' ? failedAt(id) : beliefAt(id) > 0.5)
 
   return (
@@ -90,6 +103,7 @@ export function NetworkGraph({ model, step, lens, selected = null, onSelect, lab
               const a = at(e.source)
               const b = at(e.target)
               const active =
+                !audit &&
                 threatens(e.source) &&
                 !threatens(e.target) &&
                 !effects.get(e.source)?.has('isolate') &&
@@ -118,16 +132,21 @@ export function NetworkGraph({ model, step, lens, selected = null, onSelect, lab
             const failed = frame.failed[i] === 1
             const status = nodeStatus(failed, frame.service[i] ?? 1)
             const belief = frame.belief[i] ?? 0
-            const own = effects.get(n.id)
-            const description =
-              lens === 'truth'
+            const own = audit ? undefined : effects.get(n.id)
+            const risk = riskAt(i)
+            const truth = lens === 'truth' && !audit
+            const description = audit
+              ? `${n.name}, reached with probability ${percent(risk)}`
+              : lens === 'truth'
                 ? `${n.name}, ${status === 'failed' ? model.failedTerm : status}`
                 : `${n.name}, ${percent(belief)} believed ${model.failedTerm}`
-            const showName = focus === n.id || (near?.has(n.id) && near.size < 9)
+            const showName = audit
+              ? focus === n.id || (focus && risk >= 0.2)
+              : focus === n.id || (near?.has(n.id) && near.size < 9)
             return (
               <g
                 key={n.id}
-                className={`node ${near && !near.has(n.id) ? 'faded' : ''}`}
+                className={`node ${!audit && near && !near.has(n.id) ? 'faded' : ''}`}
                 transform={`translate(${x},${y})`}
                 tabIndex={onSelect ? 0 : undefined}
                 role={onSelect ? 'button' : 'img'}
@@ -149,23 +168,23 @@ export function NetworkGraph({ model, step, lens, selected = null, onSelect, lab
               >
                 <title>{description}</title>
                 <circle r={Math.max(r + 4, 14)} fill="transparent" />
-                {lens === 'truth' && failed && <circle className="pulse" r={r} />}
+                {truth && failed && <circle className="pulse" r={r} />}
                 {own?.has('isolate') && <circle className="isolated" r={r + 4 * scale} />}
                 <circle
-                  className={lens === 'truth' ? `body ${status}` : 'body belief'}
+                  className={truth ? `body ${status}` : 'body belief'}
                   r={r}
-                  style={lens === 'operator' ? { fill: beliefColor(belief) } : undefined}
+                  style={truth ? undefined : { fill: beliefColor(audit ? risk : belief) }}
                 />
-                {lens === 'truth' && failed && (
+                {truth && failed && (
                   <path
                     className="cross"
                     d={`M${-r * 0.35},${-r * 0.35}L${r * 0.35},${r * 0.35}M${r * 0.35},${-r * 0.35}L${-r * 0.35},${r * 0.35}`}
                   />
                 )}
-                {lens === 'truth' && status === 'degraded' && (
+                {truth && status === 'degraded' && (
                   <path className="dash" d={`M${-r * 0.4},0H${r * 0.4}`} />
                 )}
-                {lens === 'operator' && frame.reading[i] === -1 && (
+                {!audit && lens === 'operator' && frame.reading[i] === -1 && (
                   <text className="glyph" dy="0.35em">
                     ?
                   </text>
@@ -175,6 +194,7 @@ export function NetworkGraph({ model, step, lens, selected = null, onSelect, lab
                 {showName && (
                   <text className="name" y={r + 16}>
                     {n.name}
+                    {audit && focus !== n.id && ` ${percent(risk)}`}
                   </text>
                 )}
               </g>

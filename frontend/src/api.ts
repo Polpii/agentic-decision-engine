@@ -1,4 +1,6 @@
 import type {
+  AuditReport,
+  AuditRequest,
   ClosedEvent,
   IngestResult,
   Meta,
@@ -73,6 +75,7 @@ export const api = {
   policies: (domain: string) => request<PolicyRule[]>(`/api/policies/${domain}`),
   ingest: (name: string, nodes_csv: string, edges_csv: string) =>
     request<IngestResult>('/api/ingest', post({ name, nodes_csv, edges_csv })),
+  audit: (body: AuditRequest) => request<AuditReport>('/api/audits', post(body)),
   studies: () => request<Study[]>('/api/experiments'),
 }
 

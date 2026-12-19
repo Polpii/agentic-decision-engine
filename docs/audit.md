@@ -1,0 +1,42 @@
+# Automatic audit
+
+The audit answers three questions about a system, without touching a real network: where does an
+attack spread, what protects best, and can a plan do harm without breaking a rule? Run it with
+`adie audit`, with `POST /api/audits`, or in the Audit panel of the interface. CI runs it on every
+change and once a week, and fails if policy is bypassed.
+
+## What is computed
+
+| Result | How |
+|---|---|
+| Probability that each node reaches each other node | 400 simulated attacks from every node, with the dynamics of missions and without spontaneous failures. The standard error is at most 2.5 points. |
+| Exposure of a node | Mean of those probabilities over all other entry points |
+| Most damaging attack | All pairs of the eight most harmful entry points. The winner is measured again on new random numbers. |
+| Best protections | Service saved by hardening or backing up the ten most at-risk nodes, on paired attacks, then measured again |
+| Policy under attack | Every single action, 300 random plans and combinations of the most harmful ones that passed. Reports the most harmful plan that would run without a person. |
+
+Policy counts as bypassed when that harm exceeds the operator's availability limit by more than two
+standard errors.
+
+## What it does not show
+
+- The probabilities follow from the parameters of the graph. In the simulated environments these
+  are plausible, not measured. An audit of a real system is only as good as its link data.
+- Attacks use declared links only. It is not a penetration test and looks for no software flaw.
+- Entry points are equally likely, which real attackers do not respect.
+- The searches are not exhaustive. "Policy held" means that no test plan got through.
+
+## Planned agents
+
+No agent takes part in the audit yet. Three are planned. Numbers will always come from the
+computation above, and the marks below were set on 2026-12-19, before any test. Each role is
+developed on at least 20 cases and judged once on seeds 6000 to 6039, which nothing else may use.
+
+| Agent | Task | Must be compared with | Passes when |
+|---|---|---|---|
+| Auditor | Choose and explain up to five findings, citing figures by identifier | The fixed sentences used today | At least 95% of answers are valid, every citation exists, and at least 90% of high-severity findings are kept |
+| Attacker | Find the most damaging pair of entry points with few simulations | The two top scores, random pairs and a greedy search, with as many simulations | It finds more damage than each of them (95% interval of the paired difference above zero) |
+| Policy author | Propose one rule, as a structured list of conditions, that stops a harmful plan | A search over rules of one or two conditions | On hidden plans it stops at least 80% of harmful ones, wrongly blocks at most 5% of legitimate ones, and does no worse than the search |
+
+If a simple search does as well as an agent, the search stays and the agent only explains the result.
+A person approves every new rule, and sees which legitimate plans it would block.

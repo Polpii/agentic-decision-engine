@@ -75,6 +75,19 @@ def test_person_reviews_plan_then_mission_replays_identically(page) -> None:
     expect(page.locator(".drawer")).to_have_count(0)
 
 
+def test_audit_shows_where_an_attack_spreads(page) -> None:
+    page.goto(URL)
+    page.get_by_role("button", name="Review plan").wait_for()
+    panel(page, "Audit")
+    exposed = page.locator(".audit tbody .link")
+    expect(exposed.first).to_be_visible(timeout=60_000)
+    exposed.first.click()
+    expect(page.get_by_text("If an attack starts on")).to_be_visible()
+    for entry in page.locator(".menu:visible button").all():
+        box = entry.bounding_box()
+        assert box["x"] + box["width"] <= page.viewport_size["width"]
+
+
 def test_strategies_are_compared_side_by_side(page) -> None:
     page.goto(f"{URL}/#compare")
     expect(page.locator(".arena .graph svg")).to_have_count(4, timeout=60_000)
