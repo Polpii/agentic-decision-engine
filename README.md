@@ -7,9 +7,10 @@ decision makers stop them: classical optimisers, single agents, agent teams and 
 It comes with a command center to watch every decision, and an experiment framework to compare
 strategies over thousands of simulated missions.
 
-![A hybrid mission on a simulated enterprise network, from the first approval to the last step](docs/images/mission.gif)
+![Failures spreading through a simulated cloud platform while the agents intervene](docs/images/mission.gif)
 
-*A real mission with the offline reasoner, played 1.5 times faster.*
+*One simulated mission on a 60-node cloud platform, 1.5 times faster. Red has failed, yellow is degraded,
+dashed lines show where a failure can spread next.*
 
 It runs offline and free of charge. By default the agents reason with a **surrogate**, a set of
 fixed rules behind the same interface as a language model. Connect Claude or a local Ollama model to
