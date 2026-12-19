@@ -1,0 +1,22 @@
+# The main study. See docs/research-protocol.md for hypotheses and analysis rules.
+name: uncertainty-study
+question: >-
+  Do hybrid agentic systems make more reliable decisions under uncertainty than classical
+  or reasoner-only approaches?
+environments: [cybersecurity, supply_chain, infrastructure]
+uncertainty: [0.1, 0.4, 0.7]
+seeds: 40
+first_seed: 5000 # seeds below 5000 were used during development
+strategies:
+  - noop
+  - rule_based
+  - greedy_mc
+  - milp
+  - cem
+  - llm_only
+  - single_agent
+  - multi_agent
+  - hybrid
+  - clairvoyant
+treatment: hybrid
+reasoner: surrogate

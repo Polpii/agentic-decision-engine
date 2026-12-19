@@ -1,0 +1,12 @@
+# A small study with a real language model. It costs money: run it on purpose.
+#   pip install "adie[anthropic]"
+#   set ANTHROPIC_API_KEY, then: adie experiment experiments/llm-pilot.yaml
+name: llm-pilot
+question: Does the orchestration result hold when a real language model does the reasoning?
+environments: [cybersecurity, supply_chain, infrastructure]
+uncertainty: [0.4]
+seeds: 10
+first_seed: 5000
+strategies: [noop, greedy_mc, llm_only, single_agent, multi_agent, hybrid]
+treatment: hybrid
+reasoner: anthropic:claude-opus-5-5

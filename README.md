@@ -1,0 +1,143 @@
+# ADIE: Agentic Decision Intelligence Engine
+
+ADIE simulates failures that spread through interconnected systems and tests how well different
+decision makers stop them: classical optimisers, single agents, agent teams and a hybrid of both.
+It comes with a command center to watch every decision, and an experiment framework to compare
+strategies over thousands of simulated missions.
+
+![The command center during a mission](docs/images/mission.png)
+
+It runs offline and free of charge. By default the agents reason with a **surrogate**, a set of
+fixed rules behind the same interface as a language model. Connect Claude or a local Ollama model to
+use a real one.
+
+## Quick start
+
+You need Python 3.12 or later and Node 22.
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"        # Windows: .venv\Scripts\pip
+npm --prefix frontend ci
+npm --prefix frontend run build
+.venv/bin/adie serve                     # http://127.0.0.1:8000
+```
+
+Or, with Docker: `docker compose up --build`.
+
+## What you can do
+
+- **Run a mission.** Choose an environment (enterprise network, supply chain or cloud platform), set
+  the network size, uncertainty and limits, and watch the cascade. Switch between the true state and
+  what the agents believe.
+- **Approve or reject plans.** Critical plans pause the mission until a person decides.
+- **Inspect the reasoning.** Each decision shows its tool calls, simulations, policy checks and
+  measured latency.
+- **Compare strategies** side by side on the same world, with the same luck.
+- **Replay.** A seed reproduces a mission exactly, and the interface can prove it.
+- **Import your own system** from CSV. Try the files in `examples/data`.
+
+## Result of the main study
+
+*Do hybrid agentic systems make more reliable decisions under uncertainty than classical or purely
+model-based approaches?* The study ran 3,600 missions on worlds that were not used during
+development. No language model took part, so it shows what the orchestration adds around a simple
+reasoner, and **not** how well a language model decides.
+
+| Strategy | Mean loss | Worst 10% | Worse than doing nothing | Rollouts per mission |
+|---|--:|--:|--:|--:|
+| No intervention | 0.308 | 0.449 | – | 0 |
+| Runbook rules | 0.333 | 0.495 | 70% | 0 |
+| Greedy Monte Carlo | 0.269 | 0.431 | 38% | 64K |
+| Integer programming | 0.273 | 0.428 | 42% | 46K |
+| Cross-entropy search | 0.270 | 0.434 | 37% | 84K |
+| Reasoner alone | 0.335 | 0.497 | 69% | 0 |
+| Single agent | 0.275 | 0.434 | 38% | 11K |
+| Multi-agent team | 0.278 | 0.437 | 49% | 15K |
+| **Hybrid** | **0.269** | **0.430** | **36%** | 110K |
+| Clairvoyant reference | 0.244 | 0.413 | 23% | 66K |
+
+- **The hybrid did not reliably beat good classical search.** Its loss matches greedy Monte Carlo
+  (difference -0.0008, 95% interval -0.0030 to +0.0014) and cross-entropy search, with more
+  computation.
+- **It reliably beat** the reasoner alone, the multi-agent team, the runbook and no intervention.
+  Against integer programming and the single agent, the evidence is mixed.
+- **Simulation tools matter more than the number of agents.** The reasoner alone did worse than
+  doing nothing. With tools, the same reasoner came close to the optimisers with a sixth of the
+  rollouts of greedy search, and splitting the work between several agents did not help.
+- **No strategy is safe.** Even the hybrid ended worse than doing nothing in 36% of missions, mostly
+  because spending counts as a loss. Without the spending term it would be 9%.
+
+The method, its limits and the raw data are in [docs/research-protocol.md](docs/research-protocol.md)
+and [results/uncertainty-study](results/uncertainty-study/report.md). Whether a language model changes
+this picture is open. `experiments/llm-pilot.yaml` is ready to test it, at the cost of API calls.
+
+## How it works
+
+```mermaid
+flowchart LR
+  D[Connectors and ETL] --> G[System graph]
+  G --> M[Monte Carlo engine]
+  M --> C[Classical optimisers]
+  M --> T[Agent tools]
+  T --> A[Agents on LangGraph]
+  C --> H[Hybrid arbiter]
+  A --> H
+  H --> P[Policy gate and human approval]
+  P --> W[Simulated world]
+  W --> G
+```
+
+Language models never do the arithmetic and never have the last word. Agents call computational
+tools, and deterministic policy rules decide what may execute. See
+[docs/architecture.md](docs/architecture.md).
+
+| Folder | Content |
+|---|---|
+| `src/adie/core` | Graph model, cascade dynamics, Monte Carlo, hidden world, belief filter |
+| `src/adie/environments` | The three simulated domains |
+| `src/adie/strategies` | Classical and agentic strategies |
+| `src/adie/agents` | LangGraph agents, tools, prompts, model providers, offline surrogate |
+| `src/adie/policy` | Policy rules in YAML, their engine, access control |
+| `src/adie/runtime` | The mission loop with approval |
+| `src/adie/data` | CSV, JSON, SQLite and HTTP connectors, ETL with a quality report |
+| `src/adie/experiments`, `src/adie/evals` | Studies, statistics, agent evaluation set |
+| `src/adie/api`, `frontend` | REST API with event streams, command center in React |
+
+## Command line
+
+```bash
+adie run --environment supply_chain --strategy hybrid --seed 7
+adie experiment experiments/uncertainty-study.yaml   # several minutes on 8 workers
+adie eval                                            # agent regression check
+adie ingest --nodes examples/data/power_nodes.csv --edges examples/data/power_edges.csv
+```
+
+The API documentation is at `/api/docs` once the server runs.
+
+## Use a real language model
+
+```bash
+pip install -e ".[anthropic]"
+export ANTHROPIC_API_KEY=...
+export ADIE_REASONER=anthropic:claude-opus-5-5
+adie serve
+```
+
+For a free local model, install `.[ollama]` and set `ADIE_REASONER=ollama:<model>`. The interface
+then reports measured tokens and an estimated cost. Other settings are in `.env.example`.
+
+## Before you expose it
+
+Without configuration the server runs in demo mode with public keys and listens on your machine
+only. Set `ADIE_API_KEYS` to use your own keys. Nobody can approve a plan from a run they started.
+
+## Tests
+
+```bash
+pytest -n auto        # unit, integration and agent regression tests
+npm --prefix frontend test
+```
+
+CI runs these on every pull request, builds the Docker image, starts it and runs a mission in it.
+Pushes to `main` publish the image.

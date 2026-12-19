@@ -1,0 +1,16 @@
+from,to,spread,weight
+gen-1,line-1,6%,45%
+gen-2,line-2,8%,45%
+line-1,line-2,12%,0
+line-2,line-1,12%,0
+line-1,sub-1,7%,50%
+line-2,sub-2,7%,50%
+line-1,sub-3,6%,35%
+line-2,sub-3,6%,30%
+sub-1,wtr-1,5%,60%
+sub-1,hsp-1,4%,40%
+sub-2,hsp-1,4%,35%
+sub-2,dc-1,5%,60%
+sub-2,rly-1,5%,55%
+sub-3,ind-1,6%,70%
+sub-3,rly-1,4%,30%

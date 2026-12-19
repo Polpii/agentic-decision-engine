@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adie"
+version = "0.1.0"
+description = "Agentic Decision Intelligence Engine: risk assessment and decision-making on interconnected systems"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.128",
+  "httpx>=0.28",
+  "langchain>=1.2",
+  "langgraph>=1.1",
+  "langsmith>=0.6",
+  "networkx>=3.4",
+  "numpy>=2.1",
+  "prometheus-client>=0.22",
+  "pydantic>=2.12",
+  "pyyaml>=6",
+  "scipy>=1.15",
+  "typer>=0.20",
+  "uvicorn>=0.40",
+]
+
+[project.optional-dependencies]
+anthropic = ["langchain-anthropic>=1.3"]
+ollama = ["langchain-ollama>=1.0"]
+dev = [
+  "langchain-anthropic>=1.3",
+  "mypy>=1.19",
+  "pytest>=9",
+  "pytest-cov>=7",
+  "pytest-xdist>=3.8",
+  "ruff>=0.14",
+  "types-PyYAML",
+]
+
+[project.scripts]
+adie = "adie.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adie"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = ["slow: statistical or end-to-end tests that take several seconds"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF", "NPY", "S", "C4", "PT"]
+ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/adie"]
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "networkx.*", "langchain_anthropic.*", "langchain_ollama.*"]
+ignore_missing_imports = true

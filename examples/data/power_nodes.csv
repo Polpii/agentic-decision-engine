@@ -1,0 +1,13 @@
+asset_id,name,type,importance,failure_rate,recovery_rate,redundancy_group,tags
+gen-1,Hydro plant north,generation,85%,0.004,0.10,gen,protected
+gen-2,Gas turbine south,generation,70%,0.012,0.15,gen,
+line-1,Line 1 (380 kV),transmission,80%,0.010,0.20,lines,
+line-2,Line 2 (380 kV),transmission,75%,0.010,0.20,lines,
+sub-1,Substation harbour,substation,78%,0.006,0.12,,
+sub-2,Substation airport,substation,74%,0.006,0.12,,
+sub-3,Substation old town,substation,60%,0.009,0.12,,
+wtr-1,Water pumping,consumer,90%,0.003,0.10,,protected
+hsp-1,City hospital,consumer,100%,0.001,0.15,,protected
+dc-1,Data centre,consumer,65%,0.004,0.20,,
+ind-1,Industrial park,consumer,45%,0.005,0.20,,
+rly-1,Railway supply,consumer,,0.004,0.15,,

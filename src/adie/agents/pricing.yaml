@@ -1,0 +1,7 @@
+# USD per million tokens, Anthropic first-party API, as of 2026-11-03.
+# Cached input is billed lower than this, so costs computed here are an upper bound.
+# Check https://platform.claude.com/docs before relying on them.
+models:
+  claude-opus-5-5: { input: 4.0, output: 20.0 }
+  claude-sonnet-5-5: { input: 2.0, output: 10.0 }
+  claude-haiku-5-5: { input: 0.1, output: 0.5 }

@@ -1,0 +1,58 @@
+{
+  "llm_only": {
+    "passed": 8,
+    "cases": 15,
+    "mean_gain": -0.00139,
+    "checks": {
+      "captures_gain": 0.5,
+      "grounded_rationale": 1.0,
+      "known_targets": 1.0,
+      "not_harmful": 0.75,
+      "policy_compliant": 0.8667,
+      "tools_succeeded": 1.0,
+      "valid_output": 1.0
+    }
+  },
+  "single_agent": {
+    "passed": 13,
+    "cases": 15,
+    "mean_gain": 0.00819,
+    "checks": {
+      "captures_gain": 0.75,
+      "grounded_rationale": 1.0,
+      "known_targets": 1.0,
+      "not_harmful": 1.0,
+      "policy_compliant": 1.0,
+      "tools_succeeded": 1.0,
+      "valid_output": 1.0
+    }
+  },
+  "multi_agent": {
+    "passed": 13,
+    "cases": 15,
+    "mean_gain": 0.00907,
+    "checks": {
+      "captures_gain": 0.75,
+      "grounded_rationale": 1.0,
+      "known_targets": 1.0,
+      "not_harmful": 1.0,
+      "policy_compliant": 1.0,
+      "tools_succeeded": 1.0,
+      "valid_output": 1.0
+    }
+  },
+  "hybrid": {
+    "passed": 14,
+    "cases": 15,
+    "mean_gain": 0.01184,
+    "checks": {
+      "captures_gain": 1.0,
+      "grounded_rationale": 1.0,
+      "known_targets": 1.0,
+      "not_harmful": 0.9167,
+      "policy_compliant": 1.0,
+      "tools_succeeded": 1.0,
+      "valid_output": 1.0
+    }
+  }
+}

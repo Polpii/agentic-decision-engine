@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.13"]
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+      - run: pytest -n auto --cov=adie --cov-report=term-missing:skip-covered --cov-fail-under=85
+
+  agents:
+    name: Agent regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -e .
+      - run: adie eval
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  image:
+    needs: [python, agents, frontend]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t adie:ci .
+      - name: Start the image and run a mission
+        run: |
+          docker run -d --name adie -p 8000:8000 adie:ci
+          timeout 60 sh -c 'until curl -sf localhost:8000/api/health; do sleep 1; done'
+          curl -sf localhost:8000/ | grep -q "<title>ADIE"
+          id=$(curl -sf localhost:8000/api/runs -H 'X-API-Key: demo-analyst' \
+            -H 'Content-Type: application/json' -d '{"auto_approve": true}' | jq -r .id)
+          curl -sfN --max-time 120 "localhost:8000/api/runs/$id/events" \
+            -H 'X-API-Key: demo-analyst' | grep -q '"type":"run_finished"'
+      - name: Publish
+        if: github.event_name == 'push'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag adie:ci "$image:$GITHUB_SHA"
+          docker tag adie:ci "$image:latest"
+          docker push --all-tags "$image"

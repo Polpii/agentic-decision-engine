@@ -1,0 +1,60 @@
+{
+  "design": {
+    "name": "uncertainty-study",
+    "question": "Do hybrid agentic systems make more reliable decisions under uncertainty than classical or reasoner-only approaches?",
+    "environments": [
+      "cybersecurity",
+      "supply_chain",
+      "infrastructure"
+    ],
+    "uncertainty": [
+      0.1,
+      0.4,
+      0.7
+    ],
+    "seeds": 40,
+    "first_seed": 5000,
+    "strategies": [
+      "noop",
+      "rule_based",
+      "greedy_mc",
+      "milp",
+      "cem",
+      "llm_only",
+      "single_agent",
+      "multi_agent",
+      "hybrid",
+      "clairvoyant"
+    ],
+    "treatment": "hybrid",
+    "reasoner": "surrogate",
+    "size": 32,
+    "steps": 24,
+    "epoch_len": 6,
+    "constraints": {
+      "total_budget": 40.0,
+      "max_actions": 5,
+      "max_isolations": 3,
+      "max_availability_sacrifice": 0.08
+    }
+  },
+  "reasoner": {
+    "spec": "surrogate",
+    "label": "Offline surrogate (rules, not an LLM)",
+    "is_llm": false
+  },
+  "missions": 3600,
+  "duration_s": 649.6,
+  "workers": 8,
+  "finished_at": "2026-12-18T22:15:34+00:00",
+  "code_sha256": "fbf292633689ea108d1ab839c6b5a568acd6350b4b7da2c16cbf7e2b49e19c53",
+  "runs_sha256": "bc2d929fbaf29f24123e6f618e5f65c98429cf8648843215efcfbc43e2d50158",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "langchain-core": "1.9.5",
+    "langgraph": "1.3.5",
+    "python": "3.13.1"
+  },
+  "platform": "Windows-10.0.26300"
+}

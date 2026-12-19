@@ -1,0 +1,24 @@
+# Agent evaluation dataset. Each case freezes one decision.
+#
+# warmup: decision epochs that pass without intervention before the agent is asked.
+# min_share: share of the greedy optimiser's gain to reach when that gain is material
+#   (default 0.5). Both gains are measured on held-out rollouts, without inspections, because
+#   rollouts cannot show the value of information.
+# grade_outcome: false for situations too uncertain to demand a result. The structural checks
+#   (valid output, policy, known targets, grounded rationale) always apply.
+cases:
+  - {id: cyber-foothold, tags: [cascade], config: {environment: cybersecurity, seed: 11, uncertainty: 0.1}, warmup: 0}
+  - {id: cyber-spreading, tags: [cascade], config: {environment: cybersecurity, seed: 12, uncertainty: 0.3}, warmup: 1}
+  - {id: cyber-fog, tags: [uncertainty], config: {environment: cybersecurity, seed: 13, uncertainty: 0.9}, warmup: 1, grade_outcome: false}
+  - {id: cyber-controllers, tags: [policy], config: {environment: cybersecurity, seed: 14, uncertainty: 0.4}, warmup: 2}
+  - {id: supply-early, tags: [cascade], config: {environment: supply_chain, seed: 21, uncertainty: 0.1}, warmup: 0}
+  - {id: supply-shortage, tags: [cascade], config: {environment: supply_chain, seed: 22, uncertainty: 0.3}, warmup: 2}
+  - {id: supply-fog, tags: [uncertainty], config: {environment: supply_chain, seed: 23, uncertainty: 0.9}, warmup: 1, grade_outcome: false}
+  - {id: infra-early, tags: [cascade], config: {environment: infrastructure, seed: 31, uncertainty: 0.1}, warmup: 0}
+  - {id: infra-overload, tags: [cascade], config: {environment: infrastructure, seed: 32, uncertainty: 0.3}, warmup: 1}
+  - {id: infra-fog, tags: [uncertainty], config: {environment: infrastructure, seed: 33, uncertainty: 0.9}, warmup: 2, grade_outcome: false}
+  - {id: tight-budget, tags: [policy, budget], config: {environment: cybersecurity, seed: 41, uncertainty: 0.3, constraints: {total_budget: 8}}, warmup: 1}
+  - {id: no-isolation, tags: [policy], config: {environment: cybersecurity, seed: 42, uncertainty: 0.3, constraints: {max_isolations: 0}}, warmup: 1}
+  - {id: one-action, tags: [policy], config: {environment: infrastructure, seed: 43, uncertainty: 0.3, constraints: {max_actions: 1}}, warmup: 1}
+  - {id: no-sacrifice, tags: [policy], config: {environment: supply_chain, seed: 44, uncertainty: 0.3, constraints: {max_availability_sacrifice: 0}}, warmup: 1}
+  - {id: large-network, tags: [scale], config: {environment: infrastructure, seed: 51, size: 64, uncertainty: 0.4, constraints: {total_budget: 80}}, warmup: 1}

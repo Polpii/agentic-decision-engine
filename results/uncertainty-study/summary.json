@@ -1,0 +1,1618 @@
+{
+  "overall": {
+    "noop": {
+      "missions": 360,
+      "loss": 0.30761,
+      "loss_ci95": [
+        0.29151,
+        0.32412
+      ],
+      "loss_cvar90": 0.4489,
+      "loss_sd": 0.09134,
+      "harm_rate": 0.0,
+      "failed_share": 0.30917,
+      "risk_reduction": 0.0,
+      "availability": 0.69395,
+      "spent": 0.0,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 0.04248,
+      "rollouts": 0.0,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "rule_based": {
+      "missions": 360,
+      "loss": 0.33342,
+      "loss_ci95": [
+        0.3188,
+        0.34783
+      ],
+      "loss_cvar90": 0.49497,
+      "loss_sd": 0.09087,
+      "harm_rate": 0.69722,
+      "failed_share": 0.18157,
+      "risk_reduction": 0.41273,
+      "availability": 0.79985,
+      "spent": 38.01734,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 12.42995,
+      "rollouts": 0.0,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "greedy_mc": {
+      "missions": 360,
+      "loss": 0.26938,
+      "loss_ci95": [
+        0.25489,
+        0.28411
+      ],
+      "loss_cvar90": 0.43138,
+      "loss_sd": 0.08693,
+      "harm_rate": 0.375,
+      "failed_share": 0.21026,
+      "risk_reduction": 0.31993,
+      "availability": 0.78244,
+      "spent": 14.79347,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 439.33187,
+      "rollouts": 63654.66667,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "milp": {
+      "missions": 360,
+      "loss": 0.27315,
+      "loss_ci95": [
+        0.2594,
+        0.28698
+      ],
+      "loss_cvar90": 0.4277,
+      "loss_sd": 0.08388,
+      "harm_rate": 0.41667,
+      "failed_share": 0.20471,
+      "risk_reduction": 0.3379,
+      "availability": 0.78558,
+      "spent": 16.95562,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 319.60818,
+      "rollouts": 46181.06667,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "cem": {
+      "missions": 360,
+      "loss": 0.26988,
+      "loss_ci95": [
+        0.25521,
+        0.28486
+      ],
+      "loss_cvar90": 0.43371,
+      "loss_sd": 0.08825,
+      "harm_rate": 0.37222,
+      "failed_share": 0.2157,
+      "risk_reduction": 0.30232,
+      "availability": 0.77779,
+      "spent": 13.57829,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 658.62799,
+      "rollouts": 84226.93333,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "llm_only": {
+      "missions": 360,
+      "loss": 0.33546,
+      "loss_ci95": [
+        0.32007,
+        0.35049
+      ],
+      "loss_cvar90": 0.49725,
+      "loss_sd": 0.09367,
+      "harm_rate": 0.69167,
+      "failed_share": 0.19083,
+      "risk_reduction": 0.38277,
+      "availability": 0.7863,
+      "spent": 35.5189,
+      "violations_per_mission": 0.37778,
+      "decision_latency_ms": 7.19144,
+      "rollouts": 0.0,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "single_agent": {
+      "missions": 360,
+      "loss": 0.27516,
+      "loss_ci95": [
+        0.26023,
+        0.29022
+      ],
+      "loss_cvar90": 0.43365,
+      "loss_sd": 0.08989,
+      "harm_rate": 0.37778,
+      "failed_share": 0.23649,
+      "risk_reduction": 0.23509,
+      "availability": 0.76095,
+      "spent": 9.97119,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 111.68114,
+      "rollouts": 11173.24444,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "multi_agent": {
+      "missions": 360,
+      "loss": 0.27844,
+      "loss_ci95": [
+        0.26363,
+        0.2935
+      ],
+      "loss_cvar90": 0.4366,
+      "loss_sd": 0.08966,
+      "harm_rate": 0.48611,
+      "failed_share": 0.23327,
+      "risk_reduction": 0.24551,
+      "availability": 0.76334,
+      "spent": 11.59202,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 168.48043,
+      "rollouts": 15156.35556,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "hybrid": {
+      "missions": 360,
+      "loss": 0.26857,
+      "loss_ci95": [
+        0.25434,
+        0.28306
+      ],
+      "loss_cvar90": 0.42982,
+      "loss_sd": 0.08578,
+      "harm_rate": 0.35833,
+      "failed_share": 0.21201,
+      "risk_reduction": 0.31428,
+      "availability": 0.78087,
+      "spent": 14.13489,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 907.89459,
+      "rollouts": 110060.17778,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    },
+    "clairvoyant": {
+      "missions": 360,
+      "loss": 0.2443,
+      "loss_ci95": [
+        0.23,
+        0.25944
+      ],
+      "loss_cvar90": 0.41262,
+      "loss_sd": 0.08204,
+      "harm_rate": 0.225,
+      "failed_share": 0.16679,
+      "risk_reduction": 0.46053,
+      "availability": 0.82639,
+      "spent": 19.75824,
+      "violations_per_mission": 0.0,
+      "decision_latency_ms": 446.55988,
+      "rollouts": 65813.6,
+      "input_tokens": 0.0,
+      "output_tokens": 0.0,
+      "cost_usd": 0.0
+    }
+  },
+  "by_environment": {
+    "cybersecurity": {
+      "noop": {
+        "missions": 120,
+        "loss": 0.35777,
+        "loss_ci95": [
+          0.33498,
+          0.37991
+        ],
+        "loss_cvar90": 0.46446,
+        "loss_sd": 0.07162,
+        "harm_rate": 0.0,
+        "failed_share": 0.41864,
+        "risk_reduction": 0.0,
+        "availability": 0.70311,
+        "spent": 0.0,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 0.03768,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "rule_based": {
+        "missions": 120,
+        "loss": 0.35291,
+        "loss_ci95": [
+          0.32554,
+          0.37955
+        ],
+        "loss_cvar90": 0.51556,
+        "loss_sd": 0.10419,
+        "harm_rate": 0.575,
+        "failed_share": 0.2426,
+        "risk_reduction": 0.42052,
+        "availability": 0.81922,
+        "spent": 37.65959,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 12.20969,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "greedy_mc": {
+        "missions": 120,
+        "loss": 0.27792,
+        "loss_ci95": [
+          0.25317,
+          0.30396
+        ],
+        "loss_cvar90": 0.44652,
+        "loss_sd": 0.08932,
+        "harm_rate": 0.15833,
+        "failed_share": 0.23975,
+        "risk_reduction": 0.42731,
+        "availability": 0.82358,
+        "spent": 18.62115,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 449.2119,
+        "rollouts": 67985.6,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "milp": {
+        "missions": 120,
+        "loss": 0.28445,
+        "loss_ci95": [
+          0.26277,
+          0.30587
+        ],
+        "loss_cvar90": 0.425,
+        "loss_sd": 0.07729,
+        "harm_rate": 0.175,
+        "failed_share": 0.23748,
+        "risk_reduction": 0.43274,
+        "availability": 0.82137,
+        "spent": 20.37204,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 302.95101,
+        "rollouts": 45800.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "cem": {
+        "missions": 120,
+        "loss": 0.27886,
+        "loss_ci95": [
+          0.25545,
+          0.3035
+        ],
+        "loss_cvar90": 0.44248,
+        "loss_sd": 0.08869,
+        "harm_rate": 0.16667,
+        "failed_share": 0.24542,
+        "risk_reduction": 0.41377,
+        "availability": 0.82036,
+        "spent": 17.68791,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 705.82278,
+        "rollouts": 92009.6,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "llm_only": {
+        "missions": 120,
+        "loss": 0.35779,
+        "loss_ci95": [
+          0.32805,
+          0.38705
+        ],
+        "loss_cvar90": 0.52592,
+        "loss_sd": 0.10727,
+        "harm_rate": 0.53333,
+        "failed_share": 0.25903,
+        "risk_reduction": 0.38126,
+        "availability": 0.80451,
+        "spent": 34.80766,
+        "violations_per_mission": 0.4,
+        "decision_latency_ms": 7.06887,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "single_agent": {
+        "missions": 120,
+        "loss": 0.29227,
+        "loss_ci95": [
+          0.26788,
+          0.31695
+        ],
+        "loss_cvar90": 0.44309,
+        "loss_sd": 0.08905,
+        "harm_rate": 0.24167,
+        "failed_share": 0.28976,
+        "risk_reduction": 0.30787,
+        "availability": 0.79172,
+        "spent": 11.53427,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 111.77054,
+        "rollouts": 11858.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "multi_agent": {
+        "missions": 120,
+        "loss": 0.29081,
+        "loss_ci95": [
+          0.26614,
+          0.31566
+        ],
+        "loss_cvar90": 0.44145,
+        "loss_sd": 0.08892,
+        "harm_rate": 0.24167,
+        "failed_share": 0.28092,
+        "risk_reduction": 0.32898,
+        "availability": 0.79774,
+        "spent": 13.12694,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 166.98009,
+        "rollouts": 15718.93333,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "hybrid": {
+        "missions": 120,
+        "loss": 0.27522,
+        "loss_ci95": [
+          0.25094,
+          0.30095
+        ],
+        "loss_cvar90": 0.44179,
+        "loss_sd": 0.08803,
+        "harm_rate": 0.175,
+        "failed_share": 0.23932,
+        "risk_reduction": 0.42833,
+        "availability": 0.82492,
+        "spent": 18.13974,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 1005.77571,
+        "rollouts": 125166.13333,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "clairvoyant": {
+        "missions": 120,
+        "loss": 0.24168,
+        "loss_ci95": [
+          0.218,
+          0.2662
+        ],
+        "loss_cvar90": 0.39655,
+        "loss_sd": 0.07834,
+        "harm_rate": 0.025,
+        "failed_share": 0.18377,
+        "risk_reduction": 0.56104,
+        "availability": 0.85999,
+        "spent": 21.2791,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 450.7556,
+        "rollouts": 69583.2,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      }
+    },
+    "supply_chain": {
+      "noop": {
+        "missions": 120,
+        "loss": 0.29846,
+        "loss_ci95": [
+          0.27093,
+          0.3257
+        ],
+        "loss_cvar90": 0.43325,
+        "loss_sd": 0.08878,
+        "harm_rate": 0.0,
+        "failed_share": 0.27336,
+        "risk_reduction": 0.0,
+        "availability": 0.67645,
+        "spent": 0.0,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 0.04997,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "rule_based": {
+        "missions": 120,
+        "loss": 0.3425,
+        "loss_ci95": [
+          0.31941,
+          0.36656
+        ],
+        "loss_cvar90": 0.4985,
+        "loss_sd": 0.08423,
+        "harm_rate": 0.775,
+        "failed_share": 0.17109,
+        "risk_reduction": 0.37413,
+        "availability": 0.7755,
+        "spent": 38.58751,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 12.03123,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "greedy_mc": {
+        "missions": 120,
+        "loss": 0.27918,
+        "loss_ci95": [
+          0.25423,
+          0.30457
+        ],
+        "loss_cvar90": 0.43781,
+        "loss_sd": 0.0889,
+        "harm_rate": 0.5,
+        "failed_share": 0.20718,
+        "risk_reduction": 0.24212,
+        "availability": 0.76472,
+        "spent": 15.45289,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 436.95922,
+        "rollouts": 61308.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "milp": {
+        "missions": 120,
+        "loss": 0.27993,
+        "loss_ci95": [
+          0.25572,
+          0.30477
+        ],
+        "loss_cvar90": 0.43646,
+        "loss_sd": 0.08837,
+        "harm_rate": 0.55,
+        "failed_share": 0.20164,
+        "risk_reduction": 0.26238,
+        "availability": 0.7687,
+        "spent": 16.92157,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 324.95809,
+        "rollouts": 45862.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "cem": {
+        "missions": 120,
+        "loss": 0.28127,
+        "loss_ci95": [
+          0.25517,
+          0.30819
+        ],
+        "loss_cvar90": 0.44891,
+        "loss_sd": 0.09176,
+        "harm_rate": 0.49167,
+        "failed_share": 0.21437,
+        "risk_reduction": 0.2158,
+        "availability": 0.75648,
+        "spent": 13.95352,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 630.48202,
+        "rollouts": 80171.2,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "llm_only": {
+        "missions": 120,
+        "loss": 0.34814,
+        "loss_ci95": [
+          0.32411,
+          0.37229
+        ],
+        "loss_cvar90": 0.48958,
+        "loss_sd": 0.0848,
+        "harm_rate": 0.81667,
+        "failed_share": 0.18074,
+        "risk_reduction": 0.33882,
+        "availability": 0.7565,
+        "spent": 36.27215,
+        "violations_per_mission": 0.625,
+        "decision_latency_ms": 6.46397,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "single_agent": {
+        "missions": 120,
+        "loss": 0.28201,
+        "loss_ci95": [
+          0.25625,
+          0.30813
+        ],
+        "loss_cvar90": 0.44353,
+        "loss_sd": 0.09309,
+        "harm_rate": 0.475,
+        "failed_share": 0.22478,
+        "risk_reduction": 0.1777,
+        "availability": 0.74361,
+        "spent": 11.04593,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 111.8254,
+        "rollouts": 10918.93333,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "multi_agent": {
+        "missions": 120,
+        "loss": 0.2878,
+        "loss_ci95": [
+          0.26225,
+          0.31374
+        ],
+        "loss_cvar90": 0.44824,
+        "loss_sd": 0.09307,
+        "harm_rate": 0.60833,
+        "failed_share": 0.224,
+        "risk_reduction": 0.18057,
+        "availability": 0.74456,
+        "spent": 12.8223,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 167.00577,
+        "rollouts": 14881.33333,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "hybrid": {
+        "missions": 120,
+        "loss": 0.27848,
+        "loss_ci95": [
+          0.25374,
+          0.30406
+        ],
+        "loss_cvar90": 0.43812,
+        "loss_sd": 0.08789,
+        "harm_rate": 0.44167,
+        "failed_share": 0.20949,
+        "risk_reduction": 0.23366,
+        "availability": 0.7616,
+        "spent": 14.54292,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 864.56269,
+        "rollouts": 102860.53333,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "clairvoyant": {
+        "missions": 120,
+        "loss": 0.25327,
+        "loss_ci95": [
+          0.22532,
+          0.2829
+        ],
+        "loss_cvar90": 0.44311,
+        "loss_sd": 0.09378,
+        "harm_rate": 0.325,
+        "failed_share": 0.16678,
+        "risk_reduction": 0.38988,
+        "availability": 0.8208,
+        "spent": 21.40785,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 444.04086,
+        "rollouts": 63172.8,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      }
+    },
+    "infrastructure": {
+      "noop": {
+        "missions": 120,
+        "loss": 0.26661,
+        "loss_ci95": [
+          0.23939,
+          0.29414
+        ],
+        "loss_cvar90": 0.42088,
+        "loss_sd": 0.08854,
+        "harm_rate": 0.0,
+        "failed_share": 0.23552,
+        "risk_reduction": 0.0,
+        "availability": 0.7023,
+        "spent": 0.0,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 0.03978,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "rule_based": {
+        "missions": 120,
+        "loss": 0.30487,
+        "loss_ci95": [
+          0.28288,
+          0.32595
+        ],
+        "loss_cvar90": 0.43628,
+        "loss_sd": 0.07532,
+        "harm_rate": 0.74167,
+        "failed_share": 0.13102,
+        "risk_reduction": 0.44369,
+        "availability": 0.80483,
+        "spent": 37.80492,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 13.04892,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "greedy_mc": {
+        "missions": 120,
+        "loss": 0.25106,
+        "loss_ci95": [
+          0.22696,
+          0.27426
+        ],
+        "loss_cvar90": 0.40155,
+        "loss_sd": 0.08006,
+        "harm_rate": 0.46667,
+        "failed_share": 0.18386,
+        "risk_reduction": 0.21936,
+        "availability": 0.75903,
+        "spent": 10.30636,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 431.82448,
+        "rollouts": 61670.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "milp": {
+        "missions": 120,
+        "loss": 0.25507,
+        "loss_ci95": [
+          0.2307,
+          0.2793
+        ],
+        "loss_cvar90": 0.42022,
+        "loss_sd": 0.0833,
+        "harm_rate": 0.525,
+        "failed_share": 0.175,
+        "risk_reduction": 0.25696,
+        "availability": 0.76666,
+        "spent": 13.57327,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 330.91544,
+        "rollouts": 46880.8,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "cem": {
+        "missions": 120,
+        "loss": 0.2495,
+        "loss_ci95": [
+          0.22535,
+          0.27338
+        ],
+        "loss_cvar90": 0.40693,
+        "loss_sd": 0.08112,
+        "harm_rate": 0.45833,
+        "failed_share": 0.18732,
+        "risk_reduction": 0.20465,
+        "availability": 0.75652,
+        "spent": 9.09343,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 639.57919,
+        "rollouts": 80500.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "llm_only": {
+        "missions": 120,
+        "loss": 0.30045,
+        "loss_ci95": [
+          0.27819,
+          0.32112
+        ],
+        "loss_cvar90": 0.4307,
+        "loss_sd": 0.07663,
+        "harm_rate": 0.725,
+        "failed_share": 0.13272,
+        "risk_reduction": 0.43648,
+        "availability": 0.7979,
+        "spent": 35.47688,
+        "violations_per_mission": 0.10833,
+        "decision_latency_ms": 8.04148,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "single_agent": {
+        "missions": 120,
+        "loss": 0.25119,
+        "loss_ci95": [
+          0.22609,
+          0.27561
+        ],
+        "loss_cvar90": 0.40932,
+        "loss_sd": 0.08281,
+        "harm_rate": 0.41667,
+        "failed_share": 0.19493,
+        "risk_reduction": 0.17235,
+        "availability": 0.74754,
+        "spent": 7.33335,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 111.44747,
+        "rollouts": 10742.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "multi_agent": {
+        "missions": 120,
+        "loss": 0.2567,
+        "loss_ci95": [
+          0.2314,
+          0.28127
+        ],
+        "loss_cvar90": 0.414,
+        "loss_sd": 0.08344,
+        "harm_rate": 0.60833,
+        "failed_share": 0.19489,
+        "risk_reduction": 0.17249,
+        "availability": 0.7477,
+        "spent": 8.82683,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 171.45544,
+        "rollouts": 14868.8,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "hybrid": {
+        "missions": 120,
+        "loss": 0.25201,
+        "loss_ci95": [
+          0.22813,
+          0.27544
+        ],
+        "loss_cvar90": 0.40306,
+        "loss_sd": 0.0794,
+        "harm_rate": 0.45833,
+        "failed_share": 0.18721,
+        "risk_reduction": 0.20512,
+        "availability": 0.7561,
+        "spent": 9.722,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 853.34536,
+        "rollouts": 102153.86667,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "clairvoyant": {
+        "missions": 120,
+        "loss": 0.23793,
+        "loss_ci95": [
+          0.21583,
+          0.26037
+        ],
+        "loss_cvar90": 0.37552,
+        "loss_sd": 0.07244,
+        "harm_rate": 0.325,
+        "failed_share": 0.14982,
+        "risk_reduction": 0.36387,
+        "availability": 0.79837,
+        "spent": 16.58778,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 444.88319,
+        "rollouts": 64684.8,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      }
+    }
+  },
+  "by_uncertainty": {
+    "0.1": {
+      "noop": {
+        "missions": 120,
+        "loss": 0.30761,
+        "loss_ci95": [
+          0.29151,
+          0.32412
+        ],
+        "loss_cvar90": 0.4489,
+        "loss_sd": 0.09159,
+        "harm_rate": 0.0,
+        "failed_share": 0.30917,
+        "risk_reduction": 0.0,
+        "availability": 0.69395,
+        "spent": 0.0,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 0.04255,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "rule_based": {
+        "missions": 120,
+        "loss": 0.30603,
+        "loss_ci95": [
+          0.28983,
+          0.32183
+        ],
+        "loss_cvar90": 0.46287,
+        "loss_sd": 0.08971,
+        "harm_rate": 0.55833,
+        "failed_share": 0.15846,
+        "risk_reduction": 0.48748,
+        "availability": 0.82171,
+        "spent": 36.70783,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 12.35847,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "greedy_mc": {
+        "missions": 120,
+        "loss": 0.25105,
+        "loss_ci95": [
+          0.23666,
+          0.26552
+        ],
+        "loss_cvar90": 0.40813,
+        "loss_sd": 0.08064,
+        "harm_rate": 0.23333,
+        "failed_share": 0.18329,
+        "risk_reduction": 0.40716,
+        "availability": 0.81183,
+        "spent": 17.41828,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 443.97125,
+        "rollouts": 64582.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "milp": {
+        "missions": 120,
+        "loss": 0.25728,
+        "loss_ci95": [
+          0.24318,
+          0.27175
+        ],
+        "loss_cvar90": 0.41228,
+        "loss_sd": 0.08091,
+        "harm_rate": 0.275,
+        "failed_share": 0.18012,
+        "risk_reduction": 0.41741,
+        "availability": 0.81295,
+        "spent": 19.65183,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 318.04489,
+        "rollouts": 46331.2,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "cem": {
+        "missions": 120,
+        "loss": 0.25145,
+        "loss_ci95": [
+          0.23678,
+          0.26622
+        ],
+        "loss_cvar90": 0.41211,
+        "loss_sd": 0.08329,
+        "harm_rate": 0.24167,
+        "failed_share": 0.18649,
+        "risk_reduction": 0.39682,
+        "availability": 0.80803,
+        "spent": 16.59207,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 672.61384,
+        "rollouts": 85532.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "llm_only": {
+        "missions": 120,
+        "loss": 0.30963,
+        "loss_ci95": [
+          0.29253,
+          0.3264
+        ],
+        "loss_cvar90": 0.4759,
+        "loss_sd": 0.09426,
+        "harm_rate": 0.56667,
+        "failed_share": 0.17055,
+        "risk_reduction": 0.44837,
+        "availability": 0.80446,
+        "spent": 33.75717,
+        "violations_per_mission": 0.41667,
+        "decision_latency_ms": 6.5936,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "single_agent": {
+        "missions": 120,
+        "loss": 0.25439,
+        "loss_ci95": [
+          0.23867,
+          0.27018
+        ],
+        "loss_cvar90": 0.4211,
+        "loss_sd": 0.0879,
+        "harm_rate": 0.28333,
+        "failed_share": 0.20195,
+        "risk_reduction": 0.34682,
+        "availability": 0.79568,
+        "spent": 13.66843,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 115.64736,
+        "rollouts": 11572.53333,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "multi_agent": {
+        "missions": 120,
+        "loss": 0.25518,
+        "loss_ci95": [
+          0.23982,
+          0.27049
+        ],
+        "loss_cvar90": 0.41967,
+        "loss_sd": 0.08616,
+        "harm_rate": 0.28333,
+        "failed_share": 0.20023,
+        "risk_reduction": 0.35236,
+        "availability": 0.79643,
+        "spent": 14.20695,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 172.24362,
+        "rollouts": 15166.66667,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "hybrid": {
+        "missions": 120,
+        "loss": 0.25077,
+        "loss_ci95": [
+          0.23679,
+          0.26514
+        ],
+        "loss_cvar90": 0.40793,
+        "loss_sd": 0.0795,
+        "harm_rate": 0.21667,
+        "failed_share": 0.18325,
+        "risk_reduction": 0.4073,
+        "availability": 0.81185,
+        "spent": 17.35253,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 933.0019,
+        "rollouts": 111973.06667,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "clairvoyant": {
+        "missions": 120,
+        "loss": 0.2443,
+        "loss_ci95": [
+          0.23,
+          0.25944
+        ],
+        "loss_cvar90": 0.41262,
+        "loss_sd": 0.08227,
+        "harm_rate": 0.225,
+        "failed_share": 0.16679,
+        "risk_reduction": 0.46053,
+        "availability": 0.82639,
+        "spent": 19.75824,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 449.22939,
+        "rollouts": 65813.6,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      }
+    },
+    "0.4": {
+      "noop": {
+        "missions": 120,
+        "loss": 0.30761,
+        "loss_ci95": [
+          0.29151,
+          0.32412
+        ],
+        "loss_cvar90": 0.4489,
+        "loss_sd": 0.09159,
+        "harm_rate": 0.0,
+        "failed_share": 0.30917,
+        "risk_reduction": 0.0,
+        "availability": 0.69395,
+        "spent": 0.0,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 0.03833,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "rule_based": {
+        "missions": 120,
+        "loss": 0.33275,
+        "loss_ci95": [
+          0.31788,
+          0.34761
+        ],
+        "loss_cvar90": 0.48218,
+        "loss_sd": 0.08352,
+        "harm_rate": 0.66667,
+        "failed_share": 0.1781,
+        "risk_reduction": 0.42396,
+        "availability": 0.8009,
+        "spent": 38.44057,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 12.38192,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "greedy_mc": {
+        "missions": 120,
+        "loss": 0.27407,
+        "loss_ci95": [
+          0.25876,
+          0.28997
+        ],
+        "loss_cvar90": 0.4339,
+        "loss_sd": 0.08768,
+        "harm_rate": 0.425,
+        "failed_share": 0.21403,
+        "risk_reduction": 0.30772,
+        "availability": 0.77764,
+        "spent": 14.89932,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 442.07509,
+        "rollouts": 63674.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "milp": {
+        "missions": 120,
+        "loss": 0.2767,
+        "loss_ci95": [
+          0.26183,
+          0.29155
+        ],
+        "loss_cvar90": 0.43204,
+        "loss_sd": 0.08412,
+        "harm_rate": 0.46667,
+        "failed_share": 0.20837,
+        "risk_reduction": 0.32606,
+        "availability": 0.78063,
+        "spent": 16.75476,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 320.95497,
+        "rollouts": 46184.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "cem": {
+        "missions": 120,
+        "loss": 0.2756,
+        "loss_ci95": [
+          0.26004,
+          0.29125
+        ],
+        "loss_cvar90": 0.43748,
+        "loss_sd": 0.088,
+        "harm_rate": 0.44167,
+        "failed_share": 0.22214,
+        "risk_reduction": 0.2815,
+        "availability": 0.77164,
+        "spent": 13.4264,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 661.26411,
+        "rollouts": 84386.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "llm_only": {
+        "missions": 120,
+        "loss": 0.33568,
+        "loss_ci95": [
+          0.32022,
+          0.3506
+        ],
+        "loss_cvar90": 0.47825,
+        "loss_sd": 0.08657,
+        "harm_rate": 0.675,
+        "failed_share": 0.19037,
+        "risk_reduction": 0.38427,
+        "availability": 0.7845,
+        "spent": 35.39679,
+        "violations_per_mission": 0.475,
+        "decision_latency_ms": 6.72662,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "single_agent": {
+        "missions": 120,
+        "loss": 0.28114,
+        "loss_ci95": [
+          0.26489,
+          0.29723
+        ],
+        "loss_cvar90": 0.44123,
+        "loss_sd": 0.09074,
+        "harm_rate": 0.44167,
+        "failed_share": 0.24507,
+        "risk_reduction": 0.20733,
+        "availability": 0.75224,
+        "spent": 9.25957,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 112.057,
+        "rollouts": 11204.8,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "multi_agent": {
+        "missions": 120,
+        "loss": 0.28188,
+        "loss_ci95": [
+          0.26573,
+          0.29822
+        ],
+        "loss_cvar90": 0.43901,
+        "loss_sd": 0.0904,
+        "harm_rate": 0.525,
+        "failed_share": 0.23906,
+        "risk_reduction": 0.22676,
+        "availability": 0.75691,
+        "spent": 10.87992,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 168.1204,
+        "rollouts": 15211.46667,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "hybrid": {
+        "missions": 120,
+        "loss": 0.27508,
+        "loss_ci95": [
+          0.25957,
+          0.29074
+        ],
+        "loss_cvar90": 0.43911,
+        "loss_sd": 0.08803,
+        "harm_rate": 0.425,
+        "failed_share": 0.21825,
+        "risk_reduction": 0.29408,
+        "availability": 0.77443,
+        "spent": 14.17887,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 903.19102,
+        "rollouts": 110279.2,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "clairvoyant": {
+        "missions": 120,
+        "loss": 0.2443,
+        "loss_ci95": [
+          0.23,
+          0.25944
+        ],
+        "loss_cvar90": 0.41262,
+        "loss_sd": 0.08227,
+        "harm_rate": 0.225,
+        "failed_share": 0.16679,
+        "risk_reduction": 0.46053,
+        "availability": 0.82639,
+        "spent": 19.75824,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 444.10612,
+        "rollouts": 65813.6,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      }
+    },
+    "0.7": {
+      "noop": {
+        "missions": 120,
+        "loss": 0.30761,
+        "loss_ci95": [
+          0.29151,
+          0.32412
+        ],
+        "loss_cvar90": 0.4489,
+        "loss_sd": 0.09159,
+        "harm_rate": 0.0,
+        "failed_share": 0.30917,
+        "risk_reduction": 0.0,
+        "availability": 0.69395,
+        "spent": 0.0,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 0.04655,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "rule_based": {
+        "missions": 120,
+        "loss": 0.36149,
+        "loss_ci95": [
+          0.34514,
+          0.37783
+        ],
+        "loss_cvar90": 0.52551,
+        "loss_sd": 0.0913,
+        "harm_rate": 0.86667,
+        "failed_share": 0.20815,
+        "risk_reduction": 0.32676,
+        "availability": 0.77694,
+        "spent": 38.90362,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 12.54945,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "greedy_mc": {
+        "missions": 120,
+        "loss": 0.28304,
+        "loss_ci95": [
+          0.26709,
+          0.29916
+        ],
+        "loss_cvar90": 0.44901,
+        "loss_sd": 0.08978,
+        "harm_rate": 0.46667,
+        "failed_share": 0.23346,
+        "risk_reduction": 0.24489,
+        "availability": 0.75786,
+        "spent": 12.06281,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 431.94926,
+        "rollouts": 62707.2,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "milp": {
+        "missions": 120,
+        "loss": 0.28547,
+        "loss_ci95": [
+          0.27052,
+          0.30046
+        ],
+        "loss_cvar90": 0.43564,
+        "loss_sd": 0.08476,
+        "harm_rate": 0.50833,
+        "failed_share": 0.22563,
+        "risk_reduction": 0.27023,
+        "availability": 0.76314,
+        "spent": 14.46028,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 319.82468,
+        "rollouts": 46028.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "cem": {
+        "missions": 120,
+        "loss": 0.28258,
+        "loss_ci95": [
+          0.26656,
+          0.29879
+        ],
+        "loss_cvar90": 0.44555,
+        "loss_sd": 0.09098,
+        "harm_rate": 0.43333,
+        "failed_share": 0.23848,
+        "risk_reduction": 0.22866,
+        "availability": 0.7537,
+        "spent": 10.71639,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 642.00603,
+        "rollouts": 82762.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "llm_only": {
+        "missions": 120,
+        "loss": 0.36107,
+        "loss_ci95": [
+          0.34452,
+          0.37759
+        ],
+        "loss_cvar90": 0.52437,
+        "loss_sd": 0.09358,
+        "harm_rate": 0.83333,
+        "failed_share": 0.21157,
+        "risk_reduction": 0.31569,
+        "availability": 0.76995,
+        "spent": 37.40273,
+        "violations_per_mission": 0.24167,
+        "decision_latency_ms": 8.2541,
+        "rollouts": 0.0,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "single_agent": {
+        "missions": 120,
+        "loss": 0.28995,
+        "loss_ci95": [
+          0.27447,
+          0.30557
+        ],
+        "loss_cvar90": 0.43706,
+        "loss_sd": 0.08788,
+        "harm_rate": 0.40833,
+        "failed_share": 0.26245,
+        "risk_reduction": 0.15113,
+        "availability": 0.73494,
+        "spent": 6.98555,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 107.33906,
+        "rollouts": 10742.4,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "multi_agent": {
+        "missions": 120,
+        "loss": 0.29826,
+        "loss_ci95": [
+          0.28276,
+          0.31401
+        ],
+        "loss_cvar90": 0.4468,
+        "loss_sd": 0.08776,
+        "harm_rate": 0.65,
+        "failed_share": 0.26051,
+        "risk_reduction": 0.15739,
+        "availability": 0.73667,
+        "spent": 9.68921,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 165.07728,
+        "rollouts": 15090.93333,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "hybrid": {
+        "missions": 120,
+        "loss": 0.27986,
+        "loss_ci95": [
+          0.2643,
+          0.29552
+        ],
+        "loss_cvar90": 0.43999,
+        "loss_sd": 0.0874,
+        "harm_rate": 0.43333,
+        "failed_share": 0.23452,
+        "risk_reduction": 0.24147,
+        "availability": 0.75634,
+        "spent": 10.87326,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 887.49083,
+        "rollouts": 107928.26667,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      },
+      "clairvoyant": {
+        "missions": 120,
+        "loss": 0.2443,
+        "loss_ci95": [
+          0.23,
+          0.25944
+        ],
+        "loss_cvar90": 0.41262,
+        "loss_sd": 0.08227,
+        "harm_rate": 0.225,
+        "failed_share": 0.16679,
+        "risk_reduction": 0.46053,
+        "availability": 0.82639,
+        "spent": 19.75824,
+        "violations_per_mission": 0.0,
+        "decision_latency_ms": 446.34414,
+        "rollouts": 65813.6,
+        "input_tokens": 0.0,
+        "output_tokens": 0.0,
+        "cost_usd": 0.0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "treatment": "hybrid",
+      "against": "noop",
+      "difference": -0.03904,
+      "ci95": [
+        -0.05073,
+        -0.02815
+      ],
+      "share_better": 0.6583,
+      "share_tied": 0.0,
+      "units": 120,
+      "p_value": 6.374498734802939e-08,
+      "p_holm": 4.462149114362057e-07
+    },
+    {
+      "treatment": "hybrid",
+      "against": "rule_based",
+      "difference": -0.06485,
+      "ci95": [
+        -0.07218,
+        -0.0577
+      ],
+      "share_better": 0.9417,
+      "share_tied": 0.0,
+      "units": 120,
+      "p_value": 8.817743048897502e-21,
+      "p_holm": 7.935968744007752e-20
+    },
+    {
+      "treatment": "hybrid",
+      "against": "greedy_mc",
+      "difference": -0.00081,
+      "ci95": [
+        -0.00298,
+        0.00139
+      ],
+      "share_better": 0.4667,
+      "share_tied": 0.1583,
+      "units": 120,
+      "p_value": 0.19753847191317908,
+      "p_holm": 0.39507694382635816
+    },
+    {
+      "treatment": "hybrid",
+      "against": "milp",
+      "difference": -0.00458,
+      "ci95": [
+        -0.01113,
+        0.00245
+      ],
+      "share_better": 0.65,
+      "share_tied": 0.0,
+      "units": 120,
+      "p_value": 0.00559250288365738,
+      "p_holm": 0.02237001153462952
+    },
+    {
+      "treatment": "hybrid",
+      "against": "cem",
+      "difference": -0.0013,
+      "ci95": [
+        -0.00408,
+        0.00128
+      ],
+      "share_better": 0.4667,
+      "share_tied": 0.0667,
+      "units": 120,
+      "p_value": 0.6298370530860595,
+      "p_holm": 0.6298370530860595
+    },
+    {
+      "treatment": "hybrid",
+      "against": "llm_only",
+      "difference": -0.06689,
+      "ci95": [
+        -0.07508,
+        -0.05886
+      ],
+      "share_better": 0.9583,
+      "share_tied": 0.0,
+      "units": 120,
+      "p_value": 7.230809509198334e-20,
+      "p_holm": 5.784647607358667e-19
+    },
+    {
+      "treatment": "hybrid",
+      "against": "single_agent",
+      "difference": -0.00659,
+      "ci95": [
+        -0.01193,
+        -0.00135
+      ],
+      "share_better": 0.5583,
+      "share_tied": 0.0,
+      "units": 120,
+      "p_value": 0.02163313807195789,
+      "p_holm": 0.06489941421587367
+    },
+    {
+      "treatment": "hybrid",
+      "against": "multi_agent",
+      "difference": -0.00987,
+      "ci95": [
+        -0.01542,
+        -0.00442
+      ],
+      "share_better": 0.6583,
+      "share_tied": 0.0,
+      "units": 120,
+      "p_value": 1.2226385911756113e-05,
+      "p_holm": 6.113192955878057e-05
+    },
+    {
+      "treatment": "hybrid",
+      "against": "clairvoyant",
+      "difference": 0.02428,
+      "ci95": [
+        0.01565,
+        0.03317
+      ],
+      "share_better": 0.2917,
+      "share_tied": 0.0,
+      "units": 120,
+      "p_value": 3.5602688921349204e-07,
+      "p_holm": 2.1361613352809524e-06
+    }
+  ]
+}

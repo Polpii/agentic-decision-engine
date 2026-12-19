@@ -1,0 +1,128 @@
+"""Distributed cloud platform: failures cascade through dependencies and shifted load.
+
+When a member of a redundancy group dies, its peers absorb the traffic and become more
+likely to fail too. Parameter values are illustrative, not calibrated to a real platform.
+"""
+
+from adie.environments.base import Environment, KindSpec, LinkSpec, ShockSpec
+
+INFRASTRUCTURE = Environment(
+    key="infrastructure",
+    title="Distributed infrastructure failure",
+    summary="Power, network and storage faults overload the surviving replicas and cascade "
+    "into customer-facing services.",
+    failed_term="down",
+    action_names={
+        "isolate": "Trip circuit breaker",
+        "harden": "Add capacity and throttling",
+        "restore": "Failover and repair",
+        "backup": "Enable degraded-mode cache",
+        "inspect": "Deep health probe",
+    },
+    kinds=[
+        KindSpec(
+            "power",
+            "Power zone",
+            0,
+            0.07,
+            (0.7, 0.9),
+            (0.001, 0.004),
+            (0.8, 1.1),
+            (0.08, 0.15),
+            group_size=3,
+            cost_factor=(1.3, 1.8),
+        ),
+        KindSpec(
+            "network",
+            "Network spine",
+            0,
+            0.10,
+            (0.65, 0.9),
+            (0.002, 0.008),
+            (0.8, 1.2),
+            (0.10, 0.20),
+            group_size=2,
+            cost_factor=(1.1, 1.5),
+        ),
+        KindSpec(
+            "storage",
+            "Storage cluster",
+            1,
+            0.13,
+            (0.7, 0.95),
+            (0.003, 0.010),
+            (0.9, 1.3),
+            (0.06, 0.12),
+            group_size=3,
+            tags=("protected",),
+            cost_factor=(1.1, 1.5),
+        ),
+        KindSpec(
+            "database",
+            "Database shard",
+            2,
+            0.15,
+            (0.7, 0.95),
+            (0.003, 0.010),
+            (0.9, 1.3),
+            (0.06, 0.12),
+            group_size=3,
+            cost_factor=(1.0, 1.4),
+        ),
+        KindSpec(
+            "queue",
+            "Message queue",
+            2,
+            0.08,
+            (0.5, 0.7),
+            (0.004, 0.012),
+            (0.9, 1.3),
+            (0.10, 0.20),
+            buffer=(0.5, 1.5),
+            group_size=2,
+        ),
+        KindSpec(
+            "compute",
+            "Compute pool",
+            3,
+            0.25,
+            (0.35, 0.6),
+            (0.006, 0.018),
+            (1.0, 1.5),
+            (0.12, 0.22),
+            group_size=4,
+            cost_factor=(0.6, 0.9),
+        ),
+        KindSpec(
+            "service",
+            "Customer service",
+            4,
+            0.22,
+            (0.6, 1.0),
+            (0.002, 0.008),
+            (0.8, 1.2),
+            (0.10, 0.20),
+            cost_factor=(0.7, 1.1),
+        ),
+    ],
+    links=[
+        LinkSpec("power", "network", "power", 1, (0.10, 0.25), (0.30, 0.50)),
+        LinkSpec("power", "storage", "power", 1, (0.10, 0.25), (0.25, 0.45)),
+        LinkSpec("network", "storage", "traffic", 1, (0.03, 0.10), (0.15, 0.30)),
+        LinkSpec("network", "compute", "traffic", 1, (0.04, 0.12), (0.20, 0.40)),
+        LinkSpec("storage", "database", "block i/o", 2, (0.06, 0.16), (0.25, 0.45)),
+        LinkSpec("database", "queue", "offsets", 1, (0.03, 0.08), (0.10, 0.25)),
+        LinkSpec("database", "compute", "query", 1, (0.04, 0.12), (0.15, 0.30)),
+        LinkSpec("queue", "compute", "jobs", 1, (0.04, 0.12), (0.10, 0.25)),
+        LinkSpec("compute", "service", "requests", 2, (0.05, 0.14), (0.25, 0.45)),
+        LinkSpec("service", "database", "retry storm", 1, (0.03, 0.08), (0.0, 0.0)),
+    ],
+    shocks=[
+        ShockSpec(
+            "Heat wave: cooling margins shrink", (0.2, 0.5), hazard_scale=1.8, edge_scale=1.4
+        ),
+        ShockSpec("Faulty deployment", (0.4, 0.8), ("storage", "database"), 1),
+    ],
+    entry_kinds=("compute", "storage"),
+    load_coupling=1.5,
+)

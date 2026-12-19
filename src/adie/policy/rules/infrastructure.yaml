@@ -1,0 +1,12 @@
+rules:
+  - id: no-breaker-on-power
+    description: A power zone cannot be disconnected by software.
+    scope: action
+    effect: deny
+    when: action.type == 'isolate' and node.kind == 'power'
+
+  - id: storage-failover-approval
+    description: Failing over a storage cluster needs human approval.
+    scope: action
+    effect: require_approval
+    when: action.type == 'restore' and node.kind == 'storage'

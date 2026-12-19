@@ -1,0 +1,12 @@
+rules:
+  - id: port-suspension-approval
+    description: Suspending shipments through a port needs human approval.
+    scope: action
+    effect: require_approval
+    when: action.type == 'isolate' and node.kind == 'port'
+
+  - id: alternate-supplier-approval
+    description: Switching a hospital network to an alternate supplier needs human approval.
+    scope: action
+    effect: require_approval
+    when: action.type == 'backup' and node.kind == 'hospital'

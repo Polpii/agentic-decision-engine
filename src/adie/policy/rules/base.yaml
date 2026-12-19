@@ -1,0 +1,77 @@
+# Rules that apply to every domain.
+#
+# effect: deny              the plan cannot execute
+#         require_approval  a person with the runs:approve permission must accept it
+#         warn              recorded and displayed, does not block
+#
+# Facts: plan.{cost,size,isolations,duplicate_targets,max_group_isolated}
+#        constraints.{total_budget,max_actions,max_isolations,max_availability_sacrifice,
+#                     epoch_allowance}
+#        evidence.{present,n_sims,availability_drop}
+#        action.{type,cost}, node.{kind,tags,criticality,belief}   (scope: action only)
+rules:
+  - id: budget-ceiling
+    description: The plan costs more than the allowance for this decision.
+    scope: plan
+    effect: deny
+    when: plan.cost > constraints.epoch_allowance + 0.000001
+
+  - id: action-limit
+    description: The plan contains more actions than teams can carry out at once.
+    scope: plan
+    effect: deny
+    when: plan.size > constraints.max_actions
+
+  - id: isolation-limit
+    description: The plan isolates more nodes than the operator allows at once.
+    scope: plan
+    effect: deny
+    when: plan.isolations > constraints.max_isolations
+
+  - id: one-action-per-node
+    description: Two actions target the same node.
+    scope: plan
+    effect: deny
+    when: plan.duplicate_targets > 0
+
+  - id: keep-redundancy
+    description: The plan isolates more than half of a redundancy group.
+    scope: plan
+    effect: deny
+    when: plan.max_group_isolated > 0.5
+
+  - id: protected-never-isolated
+    description: Protected nodes must stay connected.
+    scope: action
+    effect: deny
+    when: action.type == 'isolate' and 'protected' in node.tags
+
+  - id: evidence-required
+    description: The plan was not backed by at least 128 simulated futures.
+    scope: plan
+    effect: deny
+    when: evidence.present and evidence.n_sims < 128
+
+  - id: availability-sacrifice
+    description: Simulation predicts a larger availability loss than the operator accepts.
+    scope: plan
+    effect: deny
+    when: evidence.availability_drop > constraints.max_availability_sacrifice
+
+  - id: critical-isolation-approval
+    description: Isolating a highly critical node needs human approval.
+    scope: action
+    effect: require_approval
+    when: action.type == 'isolate' and node.criticality >= 0.7
+
+  - id: large-spend-approval
+    description: Spending over a quarter of the mission budget at once needs human approval.
+    scope: plan
+    effect: require_approval
+    when: plan.cost > 0.25 * constraints.total_budget
+
+  - id: isolating-likely-healthy
+    description: The node is isolated although it is probably healthy.
+    scope: action
+    effect: warn
+    when: action.type == 'isolate' and node.belief < 0.3

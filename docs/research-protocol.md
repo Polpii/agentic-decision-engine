@@ -1,0 +1,78 @@
+# Research protocol
+
+## Question
+
+Do hybrid agentic systems make more reliable decisions under uncertainty than classical or purely
+model-based approaches?
+
+"Reliable" is measured in four ways:
+
+| Measure | Meaning |
+|---|---|
+| Mean loss (primary) | Average mission loss |
+| CVaR90 | Mean loss of the worst 10% of missions |
+| Harm rate | Share of missions that ended worse than with no intervention on the same world |
+| Violations | Policy denials on raw proposals, before the gate corrects them |
+
+## Arms
+
+| Family | Strategies |
+|---|---|
+| Baseline | No intervention |
+| Classical | Runbook rules, greedy Monte Carlo, integer programming, cross-entropy search |
+| Agentic | Reasoner alone (one call, no tools), single agent, multi-agent team |
+| Hybrid | The team, plus optimisers and a computed arbiter |
+| Reference | Clairvoyant: greedy planning on the true state and parameters, not deployable |
+
+All arms face the same worlds, limits, policy gate and simulated approver, which accepts every
+request.
+
+## What the offline reasoner can and cannot show
+
+The default reasoner is a **surrogate**: fixed rules behind the chat model interface. It makes the
+pipeline free and reproducible. It also limits the claims:
+
+- It **can** show what the orchestration contributes around a simple reasoner with limited
+  attention: tools, team structure, optimisers, arbitration.
+- It **cannot** show how well a language model decides. In particular, "Reasoner alone" is one
+  rule of thumb here, and its violations are properties of that rule.
+
+To study language models, set `reasoner` in the design file, as `experiments/llm-pilot.yaml` does.
+
+## Design and analysis
+
+- Factorial: 3 environments, 3 uncertainty levels, 40 seeds, 10 strategies. That makes 3,600
+  missions.
+- Seeds below 5000 were used while building the engine. The study uses seeds from 5000, which had
+  not been run before.
+- Comparisons are paired by world. The same seed gives the same world at every uncertainty level,
+  so results are first averaged per (environment, seed). That leaves 120 independent units.
+- Intervals are 95% percentile bootstrap intervals over those units. Tests are two-sided Wilcoxon
+  signed-rank tests of the hybrid against each other strategy, with Holm correction. A difference is
+  called reliable only when the adjusted p-value is below 0.05 and the interval excludes zero.
+- `runs.csv` holds every mission. `adie analyse results/uncertainty-study` recomputes the statistics
+  from it, and a test checks that the published summary matches.
+
+## Decisions taken during development
+
+These were made on development seeds and are recorded because they shape the result.
+
+- **Planner objective.** Early planners compared benefits over a 12-step horizon with full costs,
+  while missions are scored over 24 steps. This made every simulation-based strategy overspend. The
+  planners now use the remaining mission and the same scale as the mission loss.
+- **Inspections.** The planner may request inspections of uncertain critical nodes. The arbiter sees
+  them as a pure cost and usually drops them. Adding them back raised the loss by 0.0068 (standard
+  error 0.0005, 144 worlds), about their price, so they bring no measurable benefit with this
+  reasoner. Run `python research/ablate_inspections.py` to repeat this.
+
+## Threats to validity
+
+- **Shared model.** Planners know the form of the dynamics and only misjudge its parameters and some
+  links. Real systems also differ in form, which would hurt simulation-based strategies most.
+- **Synthetic worlds.** The environments are plausible but not calibrated to data.
+- **Unequal computation.** Strategies use different numbers of rollouts. Rollouts and latency are
+  reported next to the loss for that reason.
+- **The hybrid contains the greedy optimiser.** Doing at least as well as greedy search is partly by
+  construction. The informative comparison is how much the extra candidates and arbitration add.
+- **Latency** was measured with several workers running in parallel, so absolute values are higher
+  than on an idle machine.

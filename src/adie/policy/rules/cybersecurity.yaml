@@ -1,0 +1,12 @@
+rules:
+  - id: no-live-patch-on-control
+    description: Industrial controllers cannot be patched while the process is running.
+    scope: action
+    effect: deny
+    when: action.type == 'harden' and 'no_live_patch' in node.tags
+
+  - id: identity-restore-approval
+    description: Rebuilding a domain controller needs human approval.
+    scope: action
+    effect: require_approval
+    when: action.type == 'restore' and node.kind == 'identity'

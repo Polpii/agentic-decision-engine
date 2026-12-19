@@ -1,0 +1,19 @@
+services:
+  adie:
+    build: .
+    # Published on this machine only. Set ADIE_API_KEYS before widening it.
+    ports: ["127.0.0.1:8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    volumes: ["adie-data:/app/var"]
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [observability]
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+
+volumes:
+  adie-data:
