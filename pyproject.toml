@@ -61,6 +61,7 @@ ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S"]
+"research/value_of_information.py" = ["E402"]  # thread limits come before numpy
 
 [tool.mypy]
 python_version = "3.12"

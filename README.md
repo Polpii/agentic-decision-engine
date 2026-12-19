@@ -82,6 +82,13 @@ The method, its limits and the raw data are in [docs/research-protocol.md](docs/
 and [results/uncertainty-study](results/uncertainty-study/report.md). Whether a language model changes
 this picture is open. `experiments/llm-pilot.yaml` is ready to test it, at the cost of API calls.
 
+## Would a better model help?
+
+We measured the ceiling before training anything. With near-ideal inference, the same search gains
+only 0.007 ± 0.011 over greedy Monte Carlo. A perfect reader of realistic incident reports gains about
+0.004, and a small open model failed as an explainer of audits. None of it was added to the product.
+See [docs/value-study.md](docs/value-study.md).
+
 ## How it works
 
 ```mermaid
@@ -110,6 +117,7 @@ tools, and deterministic policy rules decide what may execute. See
 | `src/adie/agents` | LangGraph agents, tools, prompts, model providers, offline surrogate |
 | `src/adie/policy` | Policy rules in YAML, their engine, access control |
 | `src/adie/audit` | Simulated attacks, best protections, policy challenge |
+| `src/adie/training` | Worlds consistent with the sensors, labelled decisions for training a model |
 | `src/adie/runtime` | The mission loop with approval |
 | `src/adie/data` | CSV, JSON, SQLite and HTTP connectors, ETL with a quality report |
 | `src/adie/experiments`, `src/adie/evals` | Studies, statistics, agent evaluation set |

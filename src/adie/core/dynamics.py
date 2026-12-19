@@ -31,8 +31,8 @@ def failure_probability(
     effects: Effects,
     *,
     edge_hazard: np.ndarray | None = None,
-    hazard_scale: float = 1.0,
-    edge_scale: float = 1.0,
+    hazard_scale: float | np.ndarray = 1.0,
+    edge_scale: float | np.ndarray = 1.0,
 ) -> np.ndarray:
     """Probability that each healthy node fails during the next step."""
     edges = system.edge_hazard if edge_hazard is None else edge_hazard
@@ -50,8 +50,8 @@ def step(
     uniforms: np.ndarray,
     *,
     edge_hazard: np.ndarray | None = None,
-    hazard_scale: float = 1.0,
-    edge_scale: float = 1.0,
+    hazard_scale: float | np.ndarray = 1.0,
+    edge_scale: float | np.ndarray = 1.0,
 ) -> State:
     """Advance one step.
 

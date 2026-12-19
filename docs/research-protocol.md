@@ -83,3 +83,5 @@ These were made on development seeds and are recorded because they shape the res
   longer told a rule about simulations. This matters to language models only. The code hash therefore
   differs from the one in the study manifest. Replaying 144 of the 3,600 missions (all four agentic
   strategies, all conditions, seeds ending in 3) gave identical losses.
+- 2026-12-19: a follow-up measured what a better reasoner or more information could add. See
+  [value-study.md](value-study.md).

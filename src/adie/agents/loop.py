@@ -140,6 +140,7 @@ def run_agent(
     reasoner: Reasoner,
     emit: Emit,
     usage: Usage,
+    max_turns: int = 10,
 ) -> dict[str, Any] | None:
     """Run one agent to completion. Returns its structured output, or None if it failed."""
     submit = StructuredTool.from_function(
@@ -157,6 +158,7 @@ def run_agent(
         schema=schema,
         emit=emit,
         reasoner=reasoner,
+        max_turns=max_turns,
     )
     emit("agent_started", agent=role)
     start = time.perf_counter()

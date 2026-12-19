@@ -28,13 +28,15 @@ standard errors.
 
 ## Planned agents
 
-No agent takes part in the audit yet. Three are planned. Numbers will always come from the
-computation above, and the marks below were set on 2026-12-19, before any test. Each role is
-developed on at least 20 cases and judged once on seeds 6000 to 6039, which nothing else may use.
+No agent takes part in the audit yet. The auditor is written (`adie.audit.explain`), but the first
+model tried, an untrained one of 4 billion parameters, failed its test
+([details](value-study.md#4-explaining-an-audit)). The two others are planned. Numbers will always
+come from the computation above. The marks below were set on 2026-12-19, and those of the auditor
+were revised the same day, before its first test. Each role is developed on at least 20 cases and judged once on seeds 6000 to 6039, which nothing else may use.
 
 | Agent | Task | Must be compared with | Passes when |
 |---|---|---|---|
-| Auditor | Choose and explain up to five findings, citing figures by identifier | The fixed sentences used today | At least 95% of answers are valid, every citation exists, and at least 90% of high-severity findings are kept |
+| Auditor | Explain up to five findings. Figures are citations that code fills in, and severe findings cannot be left out | The fixed sentences used today | At least 95% of answers are valid within three tries, and at least 90% of the findings say nothing that the facts and links do not support, read by hand |
 | Attacker | Find the most damaging pair of entry points with few simulations | The two top scores, random pairs and a greedy search, with as many simulations | It finds more damage than each of them (95% interval of the paired difference above zero) |
 | Policy author | Propose one rule, as a structured list of conditions, that stops a harmful plan | A search over rules of one or two conditions | On hidden plans it stops at least 80% of harmful ones, wrongly blocks at most 5% of legitimate ones, and does no worse than the search |
 
