@@ -64,7 +64,15 @@ def get_reasoner(spec: str) -> Reasoner:
             from langchain_ollama import ChatOllama
         except ImportError as exc:
             raise ValueError("install the extra first: pip install 'adie[ollama]'") from exc
-        return Reasoner(spec, ChatOllama(model=name, temperature=0), True, False, 0.0, 0.0)
+        local = ChatOllama(
+            model=name,
+            temperature=0,
+            # Ollama cuts longer prompts without an error, and its default is too short here.
+            num_ctx=int(os.environ.get("ADIE_OLLAMA_CONTEXT", "16384")),
+            num_predict=2048,
+            reasoning=os.environ.get("ADIE_OLLAMA_THINKING", "off") != "off",
+        )
+        return Reasoner(spec, local, True, False, 0.0, 0.0)
     raise ValueError(f"unknown reasoner provider {provider!r}")
 
 

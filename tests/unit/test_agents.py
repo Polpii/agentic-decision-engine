@@ -10,7 +10,8 @@ from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from adie.agents.providers import Reasoner, get_reasoner
-from adie.agents.tools import build_tools
+from adie.agents.tools import build_tools, node_table, situation
+from adie.core.interventions import Action, action_cost
 from adie.strategies.agentic import Hybrid, LlmOnly, MultiAgent, SingleAgent
 
 
@@ -162,3 +163,19 @@ def test_surrogate_is_never_presented_as_a_language_model():
 def test_bad_reasoner_names(spec):
     with pytest.raises(ValueError, match="reasoner"):
         get_reasoner(spec)
+
+
+def test_reasoner_is_told_enough_to_price_every_action(context):
+    told = situation(context)
+    for row in node_table(context, 5):
+        for kind, base in told["action_base_costs"].items():
+            real = action_cost(context.system, Action(type=kind, target=row["node"]))
+            assert base * row["cost_factor"] == pytest.approx(real, abs=0.03)
+
+
+def test_role_without_simulator_is_not_asked_for_simulations(context):
+    def mentions_futures(rules: list[str]) -> bool:
+        return any("simulated futures" in r for r in rules)
+
+    assert mentions_futures(situation(context)["policy_rules"])
+    assert not mentions_futures(situation(context, can_simulate=False)["policy_rules"])

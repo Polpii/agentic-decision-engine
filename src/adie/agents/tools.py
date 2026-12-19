@@ -10,7 +10,7 @@ from langchain_core.tools import BaseTool, StructuredTool
 from pydantic import BaseModel, Field
 
 from adie.agents.schemas import CandidatePlan
-from adie.core.interventions import DESCRIPTIONS, Action
+from adie.core.interventions import BASE_COST, DESCRIPTIONS, Action
 from adie.strategies.base import DecisionContext
 from adie.strategies.classical import (
     REFINE_SIMS,
@@ -49,7 +49,8 @@ class _Method(BaseModel):
     method: Literal["greedy", "milp", "cross_entropy"]
 
 
-def situation(ctx: DecisionContext) -> dict[str, Any]:
+def situation(ctx: DecisionContext, can_simulate: bool = True) -> dict[str, Any]:
+    """What every reasoner needs to know. Without a simulator, evidence rules are left out."""
     c = ctx.constraints
     return {
         "step": ctx.step,
@@ -64,7 +65,15 @@ def situation(ctx: DecisionContext) -> dict[str, Any]:
         "max_isolations": c.max_isolations,
         "max_availability_sacrifice": c.max_availability_sacrifice,
         "action_effects": {k.value: v for k, v in DESCRIPTIONS.items()},
-        "policy_rules": [f"[{r.effect}] {r.description}" for r in ctx.policy.rules],
+        "action_base_costs": {k.value: v for k, v in BASE_COST.items()},
+        "cost_rule": "An action costs its base cost times the cost_factor of its node.",
+        "new_data": "Sensors report again at every step, but some stay dark. Failures keep "
+        "spreading until the next decision.",
+        "policy_rules": [
+            f"[{r.effect}] {r.description}"
+            for r in ctx.policy.rules
+            if can_simulate or r.id != "evidence-required"
+        ],
     }
 
 

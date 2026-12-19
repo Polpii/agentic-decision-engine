@@ -57,7 +57,7 @@ class LlmOnly(_Agentic):
             "llm_only",
             prompt=prompts.LLM_ONLY,
             task={
-                "situation": situation(ctx),
+                "situation": situation(ctx, can_simulate=False),
                 "nodes": node_table(ctx, 20),
                 "action_names": ctx.action_names,
             },
