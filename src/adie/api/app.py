@@ -1,4 +1,4 @@
-"""REST API and event streams. Also serves the command center when it has been built."""
+"""REST API and event streams. Also serves the interface when it has been built."""
 
 # No postponed annotations here: FastAPI could not resolve the ones that use local names.
 import asyncio

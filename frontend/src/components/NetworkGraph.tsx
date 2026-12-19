@@ -10,7 +10,6 @@ interface Props {
   model: RunModel
   step: number
   lens: Lens
-  compact?: boolean
   selected?: string | null
   onSelect?: (id: string | null) => void
   label: string
@@ -41,15 +40,7 @@ function useSize() {
   return [ref, size] as const
 }
 
-export function NetworkGraph({
-  model,
-  step,
-  lens,
-  compact = false,
-  selected = null,
-  onSelect,
-  label,
-}: Props) {
+export function NetworkGraph({ model, step, lens, selected = null, onSelect, label }: Props) {
   const [ref, { width, height }] = useSize()
   const [hovered, setHovered] = useState<string | null>(null)
   const points = useMemo(() => layoutGraph(model.graph), [model.graph])
@@ -67,9 +58,11 @@ export function NetworkGraph({
     return ids
   }, [focus, model.graph])
 
-  const pad = compact ? 16 : 44
+  // Nodes grow with the window and shrink when there are many of them.
+  const scale = Math.max(0.55, Math.min(1.5, width / 900, height / 480))
+  const pad = 44 * scale
   const crowd = Math.sqrt(32 / model.graph.nodes.length)
-  const base = (compact ? 4.2 : 9) * Math.min(1.15, crowd)
+  const base = 9 * scale * Math.min(1.15, crowd)
   const radius = (n: GraphNode) => base * (0.75 + 0.75 * n.criticality)
   const at = (id: string) => {
     const p = points.get(id) ?? { x: 0, y: 0 }
@@ -130,7 +123,7 @@ export function NetworkGraph({
               lens === 'truth'
                 ? `${n.name}, ${status === 'failed' ? model.failedTerm : status}`
                 : `${n.name}, ${percent(belief)} believed ${model.failedTerm}`
-            const showName = !compact && (focus === n.id || (near?.has(n.id) && near.size < 9))
+            const showName = focus === n.id || (near?.has(n.id) && near.size < 9)
             return (
               <g
                 key={n.id}
@@ -156,28 +149,28 @@ export function NetworkGraph({
               >
                 <title>{description}</title>
                 <circle r={Math.max(r + 4, 14)} fill="transparent" />
-                {lens === 'truth' && failed && !compact && <circle className="pulse" r={r} />}
-                {own?.has('isolate') && <circle className="isolated" r={r + (compact ? 2.5 : 5)} />}
+                {lens === 'truth' && failed && <circle className="pulse" r={r} />}
+                {own?.has('isolate') && <circle className="isolated" r={r + 4 * scale} />}
                 <circle
                   className={lens === 'truth' ? `body ${status}` : 'body belief'}
                   r={r}
                   style={lens === 'operator' ? { fill: beliefColor(belief) } : undefined}
                 />
-                {!compact && lens === 'truth' && failed && (
+                {lens === 'truth' && failed && (
                   <path
                     className="cross"
                     d={`M${-r * 0.35},${-r * 0.35}L${r * 0.35},${r * 0.35}M${r * 0.35},${-r * 0.35}L${-r * 0.35},${r * 0.35}`}
                   />
                 )}
-                {!compact && lens === 'truth' && status === 'degraded' && (
+                {lens === 'truth' && status === 'degraded' && (
                   <path className="dash" d={`M${-r * 0.4},0H${r * 0.4}`} />
                 )}
-                {!compact && lens === 'operator' && frame.reading[i] === -1 && (
+                {lens === 'operator' && frame.reading[i] === -1 && (
                   <text className="glyph" dy="0.35em">
                     ?
                   </text>
                 )}
-                {!compact && own && <Badges kinds={[...own]} r={r} />}
+                {own && <Badges kinds={[...own]} r={r} scale={scale} />}
                 {selected === n.id && <circle className="selected" r={r + 8} />}
                 {showName && (
                   <text className="name" y={r + 16}>
@@ -200,11 +193,15 @@ const BADGE: Record<string, string> = {
   inspect: 'M-0.6,-3.6A3,3 0 1 1 -0.61,-3.6ZM1.4,1.6L4,4.2',
 }
 
-function Badges({ kinds, r }: { kinds: string[]; r: number }) {
+function Badges({ kinds, r, scale }: { kinds: string[]; r: number; scale: number }) {
   return kinds
     .filter((k) => k in BADGE)
     .map((k, i) => (
-      <g key={k} className="badge" transform={`translate(${r * 0.8 + i * 13},${-r * 0.8 - 3})`}>
+      <g
+        key={k}
+        className="badge"
+        transform={`translate(${r * 0.8 + i * 13 * scale},${-r * 0.8 - 3 * scale}) scale(${scale})`}
+      >
         <circle r={7} />
         <path d={BADGE[k]} className={k === 'inspect' ? 'stroke' : undefined} />
       </g>

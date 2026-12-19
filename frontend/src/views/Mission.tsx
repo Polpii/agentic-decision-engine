@@ -5,6 +5,7 @@ import { Controls } from '../components/Controls'
 import { DecisionPanel } from '../components/DecisionPanel'
 import { Legend, LineChart, type Series } from '../components/LineChart'
 import { GraphLegend, NetworkGraph, nodeStatus, type Lens } from '../components/NetworkGraph'
+import { Screen } from '../components/Screen'
 import { Transport } from '../components/Transport'
 import { usePlayback, useRun } from '../hooks/useRun'
 import { compact, duration, percent } from '../lib/format'
@@ -18,13 +19,11 @@ interface Props {
   visible: boolean
 }
 
-type Tab = 'decision' | 'activity' | 'policy'
-
 export function MissionView({ meta, config, onConfig, visible }: Props) {
   const run = useRun()
   const { model } = run
   const [lens, setLens] = useState<Lens>('truth')
-  const [tab, setTab] = useState<Tab>('decision')
+  const [sheet, setSheet] = useState<string | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const total = model?.config.steps ?? 0
   const available = Math.max(0, (model?.steps.length ?? 1) - 1)
@@ -41,6 +40,7 @@ export function MissionView({ meta, config, onConfig, visible }: Props) {
   const { start } = run
   const launch = useCallback(() => {
     setSelected(null)
+    setSheet(null)
     void start(config)
   }, [start, config])
 
@@ -50,126 +50,232 @@ export function MissionView({ meta, config, onConfig, visible }: Props) {
     started.current = true
     launch()
   }, [launch])
+
+  // A drawer opened only to answer a request closes with it.
+  const reviewing = useRef(false)
   useEffect(() => {
-    if (waiting) setTab('decision')
+    if (waiting || !reviewing.current) return
+    reviewing.current = false
+    setSheet(null)
   }, [waiting])
+  const review = () => {
+    reviewing.current = true
+    setSheet('decision')
+  }
+  const openSheet = useCallback((key: string | null) => {
+    reviewing.current = false
+    setSheet(key)
+  }, [])
 
   const strategy = meta.strategies.find((s) => s.key === model?.config.strategy)
+  const pager = model && decision && (
+    <DecisionPager model={model} epoch={decision.epoch} seek={playback.seek} />
+  )
   return (
-    <main className="mission">
-      <aside className="panel rail">
-        <Controls meta={meta} config={config} onChange={onConfig}>
-          <fieldset>
-            <legend>Decision strategy</legend>
-            <select
-              aria-label="Decision strategy"
-              value={config.strategy}
-              onChange={(e) => onConfig({ ...config, strategy: e.target.value })}
-            >
-              {meta.strategies.map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.title}
-                </option>
-              ))}
-            </select>
-            <p className="note">
-              {meta.strategies.find((s) => s.key === config.strategy)?.summary}
-            </p>
-            <label className="check">
-              <input
-                type="checkbox"
-                checked={!config.auto_approve}
-                onChange={(e) => onConfig({ ...config, auto_approve: !e.target.checked })}
-              />
-              Ask me before critical actions
-            </label>
-          </fieldset>
-        </Controls>
-        <div className="launch">
-          <button className="primary" onClick={launch}>
-            Run mission
-          </button>
-        </div>
-      </aside>
-
-      <div className="stage">
-        {run.error && (
-          <p className="error banner" role="alert">
-            {run.error}
-          </p>
-        )}
-        {model ? (
-          <>
-            <Kpis model={model} step={step} />
-            <section className="panel graph-panel">
-              <header>
-                <div>
-                  <h2>{model.graph.name}</h2>
+    <Screen
+      visible={visible}
+      open={sheet}
+      onOpen={openSheet}
+      transport={
+        <Transport
+          playback={playback}
+          step={step}
+          total={total}
+          waiting={waiting}
+          marks={model ? marksAt(model, step) : []}
+        />
+      }
+      sheets={[
+        {
+          key: 'setup',
+          title: 'Setup',
+          body: (
+            <>
+              <Controls meta={meta} config={config} onChange={onConfig}>
+                <fieldset>
+                  <legend>Decision strategy</legend>
+                  <select
+                    aria-label="Decision strategy"
+                    value={config.strategy}
+                    onChange={(e) => onConfig({ ...config, strategy: e.target.value })}
+                  >
+                    {meta.strategies.map((s) => (
+                      <option key={s.key} value={s.key}>
+                        {s.title}
+                      </option>
+                    ))}
+                  </select>
                   <p className="note">
-                    {strategy?.title}, {model.graph.nodes.length} nodes, {model.graph.edges.length}{' '}
-                    links, {Math.round(model.config.uncertainty * 100)}% uncertainty
+                    {meta.strategies.find((s) => s.key === config.strategy)?.summary}
                   </p>
-                </div>
-                <div className="segmented" role="group" aria-label="Point of view">
-                  <button aria-pressed={lens === 'truth'} onClick={() => setLens('truth')}>
-                    Ground truth
-                  </button>
-                  <button aria-pressed={lens === 'operator'} onClick={() => setLens('operator')}>
-                    What agents believe
-                  </button>
-                </div>
-              </header>
-              <NetworkGraph
-                model={model}
-                step={step}
-                lens={lens}
-                selected={selected}
-                onSelect={setSelected}
-                label={`System at step ${step}`}
-              />
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={!config.auto_approve}
+                      onChange={(e) => onConfig({ ...config, auto_approve: !e.target.checked })}
+                    />
+                    Ask me before critical actions
+                  </label>
+                </fieldset>
+              </Controls>
+              <div className="launch">
+                <button className="primary" onClick={launch}>
+                  Run mission
+                </button>
+              </div>
+              <RunFooter runId={run.id} model={model} meta={meta} open={run.open} />
+            </>
+          ),
+        },
+        {
+          key: 'view',
+          title: 'Legend',
+          body: model && (
+            <>
+              <div className="segmented" role="group" aria-label="Point of view">
+                <button aria-pressed={lens === 'truth'} onClick={() => setLens('truth')}>
+                  Ground truth
+                </button>
+                <button aria-pressed={lens === 'operator'} onClick={() => setLens('operator')}>
+                  What agents believe
+                </button>
+              </div>
               <GraphLegend lens={lens} failedTerm={model.failedTerm} />
-              {selected && (
-                <NodeCard model={model} step={step} id={selected} onClose={() => setSelected(null)} />
-              )}
-              <Incidents model={model} step={step} />
-            </section>
-            <TimelinePanel model={model} step={step} playback={playback} waiting={waiting} />
-          </>
-        ) : (
-          !run.error && <p className="empty loading">Starting the mission</p>
-        )}
-      </div>
+              <p className="note">
+                {model.graph.nodes.length} nodes and {model.graph.edges.length} links. Larger nodes
+                are more critical. Hover a node for its name, or select it for its details.
+              </p>
+            </>
+          ),
+        },
+        {
+          key: 'decision',
+          title: 'Decision',
+          alert: waiting,
+          body: model && decision && (
+            <>
+              {pager}
+              <DecisionPanel
+                key={`${run.id}-${decision.epoch}`}
+                runId={run.id}
+                model={model}
+                decision={decision}
+                meta={meta}
+              />
+              <details className="all-rules">
+                <summary>All policy rules</summary>
+                <PolicyList domain={model.graph.domain} />
+              </details>
+            </>
+          ),
+        },
+        {
+          key: 'agents',
+          title: 'Agents',
+          body: model && decision && (
+            <>
+              {pager}
+              <ActivityFeed decision={decision} family={strategy?.family ?? ''} />
+            </>
+          ),
+        },
+        {
+          key: 'numbers',
+          title: 'Numbers',
+          wide: true,
+          body: model && (
+            <>
+              <Kpis model={model} step={step} />
+              <TimelineChart model={model} step={step} seek={playback.seek} />
+            </>
+          ),
+        },
+      ]}
+    >
+      {model ? (
+        <>
+          <NetworkGraph
+            model={model}
+            step={step}
+            lens={lens}
+            selected={selected}
+            onSelect={setSelected}
+            label={`System at step ${step}`}
+          />
+          <Caption model={model} step={step} strategy={strategy?.title} lens={lens} />
+          {selected && (
+            <NodeCard model={model} step={step} id={selected} onClose={() => setSelected(null)} />
+          )}
+          {waiting && sheet !== 'decision' && (
+            <p className="ask" role="alert">
+              The agents need your approval to go on.
+              <button className="primary" onClick={review}>
+                Review plan
+              </button>
+            </p>
+          )}
+        </>
+      ) : (
+        !run.error && <p className="empty loading">Starting the mission</p>
+      )}
+      {run.error && (
+        <p className="error banner" role="alert">
+          {run.error}
+        </p>
+      )}
+    </Screen>
+  )
+}
 
-      <aside className="panel rail right">
-        <div className="tabs" role="tablist">
-          {(['decision', 'activity', 'policy'] as const).map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}>
-              {{ decision: 'Decision', activity: 'Agent activity', policy: 'Policy' }[t]}
-              {t === 'decision' && waiting && <i className="alert-dot" aria-label="Needs you" />}
-            </button>
-          ))}
-        </div>
-        {model && decision && tab !== 'policy' && (
-          <DecisionPager model={model} epoch={decision.epoch} seek={playback.seek} />
-        )}
-        <div className="rail-body" role="tabpanel">
-          {model && decision && tab === 'decision' && (
-            <DecisionPanel
-              key={`${run.id}-${decision.epoch}`}
-              runId={run.id}
-              model={model}
-              decision={decision}
-              meta={meta}
-            />
-          )}
-          {model && decision && tab === 'activity' && (
-            <ActivityFeed decision={decision} family={strategy?.family ?? ''} />
-          )}
-          {model && tab === 'policy' && <PolicyList domain={model.graph.domain} />}
-        </div>
-        <RunFooter runId={run.id} model={model} meta={meta} open={run.open} />
-      </aside>
-    </main>
+function marksAt(model: RunModel, step: number) {
+  return [
+    ...model.decisions
+      .filter((d) => d.step <= step)
+      .map((d) => ({
+        step: d.step,
+        kind: 'decision' as const,
+        label: `Decision ${d.epoch + 1}: ${d.intervention?.actions.length ?? 0} actions`,
+      })),
+    ...model.shocks
+      .filter((s) => s.step <= step)
+      .map((s) => ({ step: s.step, kind: 'shock' as const, label: s.label })),
+  ]
+}
+
+/** The state of the mission in a sentence, and the last shock while it is recent. */
+function Caption({
+  model,
+  step,
+  strategy,
+  lens,
+}: {
+  model: RunModel
+  step: number
+  strategy?: string
+  lens: Lens
+}) {
+  const frame = model.steps[step]
+  if (!frame) return null
+  const failed = frame.failed.filter(Boolean).length
+  const believed = frame.belief.filter((p) => p > 0.5).length
+  const shock = model.shocks.filter((s) => s.step <= step && step - s.step < 4).at(-1)
+  const targets = shock?.targets.map((t) => model.graph.nodes[model.index.get(t) ?? -1]?.name ?? t)
+  return (
+    <div className="caption">
+      <h2>{model.graph.name}</h2>
+      <p>
+        {strategy}.{' '}
+        {lens === 'truth'
+          ? `${failed} of ${frame.failed.length} nodes ${model.failedTerm}, ${percent(frame.availability)} of service available.`
+          : `Agents believe ${believed} of ${frame.failed.length} nodes are ${model.failedTerm}.`}
+      </p>
+      {shock && (
+        <p className="shock" key={shock.seq}>
+          {shock.label}
+          {targets && targets.length > 0 && `: ${targets.join(', ')}`}
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -193,7 +299,7 @@ function Kpis({ model, step }: { model: RunModel; step: number }) {
   return (
     <dl className="kpis">
       {tiles.map((t) => (
-        <div key={t.label} className="panel">
+        <div key={t.label}>
           <dt>{t.label}</dt>
           <dd>
             {t.value} {t.detail && <small>{t.detail}</small>}
@@ -204,16 +310,14 @@ function Kpis({ model, step }: { model: RunModel; step: number }) {
   )
 }
 
-function TimelinePanel({
+function TimelineChart({
   model,
   step,
-  playback,
-  waiting,
+  seek,
 }: {
   model: RunModel
   step: number
-  playback: ReturnType<typeof usePlayback>
-  waiting: boolean
+  seek: (step: number) => void
 }) {
   const x = Array.from({ length: model.config.steps + 1 }, (_, i) => i)
   const upTo = (pick: (i: number) => number | undefined) =>
@@ -248,20 +352,17 @@ function TimelinePanel({
   }
   const offset = Math.max(0, step + 1 - origin)
   return (
-    <section className="panel timeline">
-      <header>
-        <h2>Incident timeline</h2>
-        <Legend items={series} />
-      </header>
+    <section className="timeline">
+      <Legend items={series} />
       <LineChart
         label="Availability and failed criticality over time"
         series={series}
         x={x}
         xLabel="Step"
         formatY={(v) => percent(v)}
-        height={176}
+        height={260}
         playhead={step}
-        onSeek={playback.seek}
+        onSeek={seek}
         band={
           forecast && {
             from: origin + offset,
@@ -269,35 +370,9 @@ function TimelinePanel({
             high: forecast.availability_p90.slice(offset),
           }
         }
-        markers={[
-          ...model.decisions
-            .filter((d) => d.step <= step)
-            .map((d) => ({
-              x: d.step,
-              kind: 'decision' as const,
-              label: `Decision ${d.epoch + 1}: ${d.intervention?.actions.length ?? 0} actions`,
-            })),
-          ...model.shocks
-            .filter((s) => s.step <= step)
-            .map((s) => ({ x: s.step, kind: 'shock' as const, label: s.label })),
-        ]}
+        markers={marksAt(model, step).map((m) => ({ ...m, x: m.step }))}
       />
-      <Transport playback={playback} step={step} total={model.config.steps} waiting={waiting} />
     </section>
-  )
-}
-
-function Incidents({ model, step }: { model: RunModel; step: number }) {
-  const recent = model.shocks.filter((s) => s.step <= step && step - s.step < 4).at(-1)
-  if (!recent) return null
-  const targets = recent.targets.map(
-    (t) => model.graph.nodes[model.index.get(t) ?? -1]?.name ?? t,
-  )
-  return (
-    <p className="incident" key={recent.seq}>
-      <b aria-hidden="true">◆</b> {recent.label}
-      {targets.length > 0 && `: ${targets.join(', ')}`}
-    </p>
   )
 }
 
@@ -440,7 +515,7 @@ function RunFooter({
   const title = (key: string, list: { key: string; title: string }[]) =>
     list.find((x) => x.key === key)?.title ?? key
   return (
-    <footer className="run-footer">
+    <section className="run-footer">
       {model?.metrics && (
         <p className="note">
           Mission loss <strong>{model.metrics.loss.toFixed(3)}</strong>,{' '}
@@ -476,6 +551,6 @@ function RunFooter({
           {replay.text}
         </p>
       )}
-    </footer>
+    </section>
   )
 }

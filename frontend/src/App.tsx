@@ -64,9 +64,7 @@ export function App() {
   return (
     <>
       <header className="topbar">
-        <h1>
-          ADIE <span>Command Center</span>
-        </h1>
+        <h1>ADIE</h1>
         <nav>
           {(Object.keys(VIEWS) as View[]).map((v) => (
             <a key={v} href={`#${v}`} aria-current={v === view ? 'page' : undefined}>
@@ -75,7 +73,6 @@ export function App() {
           ))}
         </nav>
         <p className="reasoner" title="What reasons behind the agents">
-          <i className={meta.reasoner.is_llm ? 'llm' : ''} />
           {meta.reasoner.label}
         </p>
       </header>
@@ -116,8 +113,8 @@ function SignIn({ onDone }: { onDone: () => void }) {
     }
   }
   return (
-    <form className="panel signin" onSubmit={submit}>
-      <h1>ADIE Command Center</h1>
+    <form className="signin" onSubmit={submit}>
+      <h1>ADIE</h1>
       <label className="field">
         <span>Analyst key</span>
         <input type="password" required value={work} onChange={(e) => setWork(e.target.value)} />

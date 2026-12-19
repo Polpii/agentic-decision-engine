@@ -79,6 +79,16 @@ jobs:
             -H 'Content-Type: application/json' -d '{"auto_approve": true}' | jq -r .id)
           curl -sfN --max-time 120 "localhost:8000/api/runs/$id/events" \
             -H 'X-API-Key: demo-analyst' | grep -q '"type":"run_finished"'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Use the interface in a browser
+        env:
+          ADIE_BROWSER_URL: http://localhost:8000
+        run: |
+          pip install "playwright>=1.50" "pytest>=9"
+          playwright install --with-deps chromium
+          pytest --noconftest tests/browser
       - name: Publish
         if: github.event_name == 'push'
         shell: bash  # with pipefail

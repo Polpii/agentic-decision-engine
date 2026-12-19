@@ -4,7 +4,7 @@
 
 ADIE simulates failures that spread through interconnected systems and tests how well different
 decision makers stop them: classical optimisers, single agents, agent teams and a hybrid of both.
-It comes with a command center to watch every decision, and an experiment framework to compare
+It comes with an interface to watch every decision, and an experiment framework to compare
 strategies over thousands of simulated missions.
 
 ![Failures spreading through a simulated cloud platform while the agents intervene](docs/images/mission.gif)
@@ -109,7 +109,7 @@ tools, and deterministic policy rules decide what may execute. See
 | `src/adie/runtime` | The mission loop with approval |
 | `src/adie/data` | CSV, JSON, SQLite and HTTP connectors, ETL with a quality report |
 | `src/adie/experiments`, `src/adie/evals` | Studies, statistics, agent evaluation set |
-| `src/adie/api`, `frontend` | REST API with event streams, command center in React |
+| `src/adie/api`, `frontend` | REST API with event streams, interface in React |
 
 ## Command line
 
@@ -144,7 +144,11 @@ only. Set `ADIE_API_KEYS` to use your own keys. Nobody can approve a plan from a
 ```bash
 pytest -n auto        # unit, integration and agent regression tests
 npm --prefix frontend test
+
+pip install -e ".[browser]" && playwright install chromium
+ADIE_BROWSER_URL=http://127.0.0.1:8000 pytest tests/browser   # needs a running server
 ```
 
-CI runs these on every pull request, builds the Docker image, starts it and runs a mission in it.
+CI runs these on every pull request, builds the Docker image, starts it, runs a mission and
+uses the interface in a browser.
 Pushes to `main` publish the image.

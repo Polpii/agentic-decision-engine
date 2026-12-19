@@ -136,7 +136,7 @@ def ingest(
 
 @app.command()
 def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
-    """Start the API, and the command center if it has been built."""
+    """Start the API, and the interface if it has been built."""
     import uvicorn
 
     uvicorn.run("adie.api.app:create_app", factory=True, host=host, port=port)

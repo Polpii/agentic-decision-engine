@@ -80,7 +80,7 @@ export function LineChart({
   const [ref, width] = useWidth()
   const [hover, setHover] = useState<number | null>(null)
   const clip = useId()
-  const right = endLabels ? 118 : 14
+  const right = endLabels ? 136 : 14
   const first = x[0] ?? 0
   const last = x.at(-1) ?? 1
   const innerWidth = Math.max(1, width - LEFT - right)

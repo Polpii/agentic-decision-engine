@@ -3,6 +3,7 @@ import { Controls } from '../components/Controls'
 import { LineChart } from '../components/LineChart'
 import { GraphLegend, NetworkGraph } from '../components/NetworkGraph'
 import { RankChart, type Row } from '../components/RankChart'
+import { Screen } from '../components/Screen'
 import { Transport } from '../components/Transport'
 import { usePlayback, useRun, type Run } from '../hooks/useRun'
 import { compact, duration, percent } from '../lib/format'
@@ -23,6 +24,7 @@ export function CompareView({ meta, config, onConfig, visible }: Props) {
   const [chosen, setChosen] = useState(['noop', 'greedy_mc', 'single_agent', 'hybrid'])
   const [active, setActive] = useState<string[]>([])
   const [launch, setLaunch] = useState(0)
+  const [sheet, setSheet] = useState<string | null>(null)
   // Hooks cannot be called in a loop of varying length, so there is one per slot.
   const slots = [useRun(), useRun(), useRun(), useRun()]
   const runs = active.map((key, i) => ({ key, run: slots[i] as Run }))
@@ -38,6 +40,7 @@ export function CompareView({ meta, config, onConfig, visible }: Props) {
     const ordered = meta.strategies.map((s) => s.key).filter((k) => chosen.includes(k))
     setActive(ordered)
     setLaunch((n) => n + 1)
+    setSheet(null)
     ordered.forEach((strategy, i) => {
       void slots[i]?.start({ ...config, strategy, auto_approve: true })
     })
@@ -68,202 +71,206 @@ export function CompareView({ meta, config, onConfig, visible }: Props) {
     }))
   const waiting = done.find(({ key }) => key === 'noop')?.run.model?.metrics?.failed_share
 
-  return (
-    <main className="compare">
-      <aside className="panel rail">
-        <Controls meta={meta} config={config} onChange={onConfig}>
-          <fieldset>
-            <legend>Strategies, up to {MAX}</legend>
-            {meta.strategies.map((s) => (
-              <label className="check" key={s.key} title={s.summary}>
-                <input
-                  type="checkbox"
-                  checked={chosen.includes(s.key)}
-                  disabled={!chosen.includes(s.key) && chosen.length >= MAX}
-                  onChange={() => toggle(s.key)}
+  const results = (
+    <>
+      <p className="note">
+        One world is an illustration, not evidence. Averages over many worlds are under Research.
+      </p>
+      <h3>Service availability over time</h3>
+      <LineChart
+        label="Availability by strategy over time"
+        series={runs.map(({ key, run }) => ({
+          key,
+          name: title(key),
+          color: strategyColor(key),
+          values: Array.from({ length: total + 1 }, (_, i) =>
+            i <= step ? (run.model?.steps[i]?.availability ?? null) : null,
+          ),
+        }))}
+        x={Array.from({ length: total + 1 }, (_, i) => i)}
+        xLabel="Step"
+        formatY={(v) => percent(v)}
+        height={230}
+        playhead={step}
+        onSeek={playback.seek}
+        endLabels
+      />
+      {done.length === runs.length && done.length > 0 && (
+        <>
+          <div className="chart-grid">
+            <Chart title="Mission loss" note="Risk, lost service and spending. Lower is better.">
+              <RankChart
+                kind="bar"
+                label="Mission loss by strategy"
+                rows={rows((m) => m.loss)}
+                format={(v) => v.toFixed(3)}
+              />
+            </Chart>
+            {waiting !== undefined && waiting > 0 && (
+              <Chart
+                title="Risk reduction"
+                note="Failed criticality avoided, compared with no intervention."
+              >
+                <RankChart
+                  kind="bar"
+                  label="Risk reduction by strategy"
+                  rows={rows((m) => 1 - m.failed_share / waiting).filter((r) => r.key !== 'noop')}
+                  format={(v) => percent(v)}
                 />
-                <i className="swatch" style={{ background: strategyColor(s.key) }} />
-                {s.title}
-              </label>
-            ))}
-          </fieldset>
-        </Controls>
-        <div className="launch">
-          <button className="primary" disabled={chosen.length < 2} onClick={compare}>
-            Compare strategies
-          </button>
-        </div>
-      </aside>
-
-      <div className="stage">
-        {errors.map((e) => (
-          <p className="error banner" role="alert" key={e}>
-            {e}
-          </p>
-        ))}
-        <section className="panel">
-          <header>
-            <div>
-              <h2>Same world, different decisions</h2>
-              <p className="note">
-                Every strategy meets the same failures, sensors and shocks. One world is an
-                illustration, not evidence. Averages over many worlds are under Research.
-              </p>
-            </div>
-          </header>
-          <div className="arena" style={{ '--columns': Math.max(2, runs.length) } as never}>
-            {runs.map(({ key, run }) => {
-              const frame = run.model?.steps[step]
-              return (
-                <article key={key}>
-                  <h3>
-                    <i className="swatch" style={{ background: strategyColor(key) }} />
-                    {title(key)}
-                  </h3>
-                  {run.model ? (
-                    <NetworkGraph
-                      model={run.model}
-                      step={step}
-                      lens="truth"
-                      compact
-                      label={`${title(key)} at step ${step}`}
-                    />
-                  ) : (
-                    <div className="graph empty loading">Computing</div>
-                  )}
-                  <dl>
-                    <div>
-                      <dt>Availability</dt>
-                      <dd>{frame ? percent(frame.availability) : '–'}</dd>
-                    </div>
-                    <div>
-                      <dt>Criticality {failedTerm}</dt>
-                      <dd>{frame ? percent(frame.failed_share) : '–'}</dd>
-                    </div>
-                  </dl>
-                </article>
-              )
-            })}
+              </Chart>
+            )}
+            <Chart title="Decision latency" note="Measured time per decision.">
+              <RankChart
+                kind="bar"
+                label="Decision latency by strategy"
+                rows={rows((m) => m.decision_latency_ms)}
+                format={duration}
+              />
+            </Chart>
+            <Chart title="Computation" note="Monte Carlo rollouts over the mission.">
+              <RankChart
+                kind="bar"
+                label="Rollouts by strategy"
+                rows={rows((m) => m.rollouts)}
+                format={compact}
+              />
+            </Chart>
           </div>
-          <GraphLegend lens="truth" failedTerm={failedTerm} />
-          <Transport playback={playback} step={step} total={total} />
-        </section>
-
-        <section className="panel">
-          <header>
-            <h2>Service availability over time</h2>
-          </header>
-          <LineChart
-            label="Availability by strategy over time"
-            series={runs.map(({ key, run }) => ({
-              key,
-              name: title(key),
-              color: strategyColor(key),
-              values: Array.from({ length: total + 1 }, (_, i) =>
-                i <= step ? (run.model?.steps[i]?.availability ?? null) : null,
-              ),
-            }))}
-            x={Array.from({ length: total + 1 }, (_, i) => i)}
-            xLabel="Step"
-            formatY={(v) => percent(v)}
-            height={230}
-            playhead={step}
-            onSeek={playback.seek}
-            endLabels
-          />
-        </section>
-
-        {done.length === runs.length && done.length > 0 && (
-          <>
-            <div className="chart-grid">
-              <Chart title="Mission loss" note="Risk, lost service and spending. Lower is better.">
-                <RankChart
-                  kind="bar"
-                  label="Mission loss by strategy"
-                  rows={rows((m) => m.loss)}
-                  format={(v) => v.toFixed(3)}
-                />
-              </Chart>
-              {waiting !== undefined && waiting > 0 && (
-                <Chart
-                  title="Risk reduction"
-                  note="Failed criticality avoided, compared with no intervention."
-                >
-                  <RankChart
-                    kind="bar"
-                    label="Risk reduction by strategy"
-                    rows={rows((m) => 1 - m.failed_share / waiting).filter((r) => r.key !== 'noop')}
-                    format={(v) => percent(v)}
-                  />
-                </Chart>
-              )}
-              <Chart title="Decision latency" note="Measured time per decision.">
-                <RankChart
-                  kind="bar"
-                  label="Decision latency by strategy"
-                  rows={rows((m) => m.decision_latency_ms)}
-                  format={duration}
-                />
-              </Chart>
-              <Chart title="Computation" note="Monte Carlo rollouts over the mission.">
-                <RankChart
-                  kind="bar"
-                  label="Rollouts by strategy"
-                  rows={rows((m) => m.rollouts)}
-                  format={compact}
-                />
-              </Chart>
+          <section className="panel">
+            <header>
+              <h2>All measurements</h2>
+            </header>
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Strategy</th>
+                    <th>Loss</th>
+                    <th>Availability</th>
+                    <th>Peak failed</th>
+                    <th>Spent</th>
+                    <th>Actions</th>
+                    <th>Violations proposed</th>
+                    <th>Approvals</th>
+                    <th>Latency</th>
+                    <th>Rollouts</th>
+                    <th>LLM cost</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {done.map(({ key, run }) => {
+                    const m = run.model!.metrics!
+                    return (
+                      <tr key={key}>
+                        <th>{title(key)}</th>
+                        <td>{m.loss.toFixed(3)}</td>
+                        <td>{percent(m.availability, 1)}</td>
+                        <td>{percent(m.peak_failed_share, 1)}</td>
+                        <td>{m.spent.toFixed(1)}</td>
+                        <td>{m.actions}</td>
+                        <td>{m.violations_proposed}</td>
+                        <td>{m.approvals_requested}</td>
+                        <td>{duration(m.decision_latency_ms)}</td>
+                        <td>{compact(m.rollouts)}</td>
+                        <td>
+                          {m.usage.llm_calls > 0 ? `$${m.usage.cost_usd.toFixed(3)}` : 'none used'}
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
             </div>
-            <section className="panel">
-              <header>
-                <h2>All measurements</h2>
-              </header>
-              <div className="table-scroll">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Strategy</th>
-                      <th>Loss</th>
-                      <th>Availability</th>
-                      <th>Peak failed</th>
-                      <th>Spent</th>
-                      <th>Actions</th>
-                      <th>Violations proposed</th>
-                      <th>Approvals</th>
-                      <th>Latency</th>
-                      <th>Rollouts</th>
-                      <th>LLM cost</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {done.map(({ key, run }) => {
-                      const m = run.model!.metrics!
-                      return (
-                        <tr key={key}>
-                          <th>{title(key)}</th>
-                          <td>{m.loss.toFixed(3)}</td>
-                          <td>{percent(m.availability, 1)}</td>
-                          <td>{percent(m.peak_failed_share, 1)}</td>
-                          <td>{m.spent.toFixed(1)}</td>
-                          <td>{m.actions}</td>
-                          <td>{m.violations_proposed}</td>
-                          <td>{m.approvals_requested}</td>
-                          <td>{duration(m.decision_latency_ms)}</td>
-                          <td>{compact(m.rollouts)}</td>
-                          <td>
-                            {m.usage.llm_calls > 0 ? `$${m.usage.cost_usd.toFixed(3)}` : 'none used'}
-                          </td>
-                        </tr>
-                      )
-                    })}
-                  </tbody>
-                </table>
+          </section>
+        </>
+      )}
+    </>
+  )
+  return (
+    <Screen
+      visible={visible}
+      open={sheet}
+      onOpen={setSheet}
+      transport={<Transport playback={playback} step={step} total={total} />}
+      sheets={[
+        {
+          key: 'setup',
+          title: 'Setup',
+          body: (
+            <>
+              {' '}
+              <Controls meta={meta} config={config} onChange={onConfig}>
+                <fieldset>
+                  <legend>Strategies, up to {MAX}</legend>
+                  {meta.strategies.map((s) => (
+                    <label className="check" key={s.key} title={s.summary}>
+                      <input
+                        type="checkbox"
+                        checked={chosen.includes(s.key)}
+                        disabled={!chosen.includes(s.key) && chosen.length >= MAX}
+                        onChange={() => toggle(s.key)}
+                      />
+                      <i className="swatch" style={{ background: strategyColor(s.key) }} />
+                      {s.title}
+                    </label>
+                  ))}
+                </fieldset>
+              </Controls>
+              <div className="launch">
+                <button className="primary" disabled={chosen.length < 2} onClick={compare}>
+                  Compare strategies
+                </button>
               </div>
-            </section>
-          </>
-        )}
+            </>
+          ),
+        },
+        {
+          key: 'view',
+          title: 'Legend',
+          body: (
+            <>
+              <GraphLegend lens="truth" failedTerm={failedTerm} />
+              <p className="note">Every strategy meets the same failures, sensors and shocks.</p>
+            </>
+          ),
+        },
+        { key: 'numbers', title: 'Numbers', wide: true, body: results },
+      ]}
+    >
+      <div className={`arena n${runs.length}`}>
+        {runs.map(({ key, run }) => {
+          const frame = run.model?.steps[step]
+          return (
+            <article key={key}>
+              {run.model ? (
+                <NetworkGraph
+                  model={run.model}
+                  step={step}
+                  lens="truth"
+                  label={`${title(key)} at step ${step}`}
+                />
+              ) : (
+                <div className="graph empty loading">Computing</div>
+              )}
+              <div className="caption">
+                <h2>{title(key)}</h2>
+                {frame && (
+                  <p>
+                    {frame.failed.filter(Boolean).length} of {frame.failed.length} {failedTerm},{' '}
+                    {percent(frame.availability)} available
+                  </p>
+                )}
+              </div>
+            </article>
+          )
+        })}
       </div>
-    </main>
+      {errors.map((e) => (
+        <p className="error banner" role="alert" key={e}>
+          {e}
+        </p>
+      ))}
+    </Screen>
   )
 }
 
