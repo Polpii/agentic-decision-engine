@@ -1,11 +1,15 @@
 # ADIE: Agentic Decision Intelligence Engine
 
+[![CI](https://github.com/Polpii/agentic-decision-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/Polpii/agentic-decision-engine/actions/workflows/ci.yml)
+
 ADIE simulates failures that spread through interconnected systems and tests how well different
 decision makers stop them: classical optimisers, single agents, agent teams and a hybrid of both.
 It comes with a command center to watch every decision, and an experiment framework to compare
 strategies over thousands of simulated missions.
 
-![The command center during a mission](docs/images/mission.png)
+![A hybrid mission on a simulated enterprise network, from the first approval to the last step](docs/images/mission.gif)
+
+*A real mission with the offline reasoner, played 1.5 times faster.*
 
 It runs offline and free of charge. By default the agents reason with a **surrogate**, a set of
 fixed rules behind the same interface as a language model. Connect Claude or a local Ollama model to
@@ -16,6 +20,8 @@ use a real one.
 You need Python 3.12 or later and Node 22.
 
 ```bash
+git clone https://github.com/Polpii/agentic-decision-engine.git
+cd agentic-decision-engine
 python -m venv .venv
 .venv/bin/pip install -e ".[dev]"        # Windows: .venv\Scripts\pip
 npm --prefix frontend ci

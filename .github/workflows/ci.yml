@@ -69,7 +69,7 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v5
-      - run: docker build -t adie:ci .
+      - run: docker build -t adie:ci --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
       - name: Start the image and run a mission
         run: |
           docker run -d --name adie -p 8000:8000 adie:ci
@@ -81,11 +81,13 @@ jobs:
             -H 'X-API-Key: demo-analyst' | grep -q '"type":"run_finished"'
       - name: Publish
         if: github.event_name == 'push'
+        shell: bash  # with pipefail
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           image="ghcr.io/$(echo "$GITHUB_REPOSITORY" | tr '[:upper:]' '[:lower:]')"
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker tag adie:ci "$image:$GITHUB_SHA"
-          docker tag adie:ci "$image:latest"
-          docker push --all-tags "$image"
+          for tag in "$GITHUB_SHA" latest; do
+            docker tag adie:ci "$image:$tag"
+            docker push "$image:$tag" 2>&1 | tee push.log || { echo "::error::$(tail -1 push.log)"; exit 1; }
+          done
