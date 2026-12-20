@@ -202,18 +202,6 @@ def test_interface_is_served_with_browser_safe_types(tmp_path, monkeypatch):
         assert client.get("/../pyproject.toml").text == "<!doctype html>"
 
 
-def test_interrupted_runs_are_closed_on_restart(tmp_path):
-    from adie.api.store import Store
-
-    path = tmp_path / "x.db"
-    store = Store(path)
-    store.add_run("r1", "ann", {})
-    store.close()
-    store = Store(path)
-    assert store.get_run("r1")["status"] == "failed"
-    store.close()
-
-
 def test_audit_is_permissioned_cached_and_logged(client):
     body = {"size": 16, "seed": 3, "steps": 8, "n_sims": 64}
     assert client.post("/api/audits", json=body, headers=VIEWER).status_code == 403
@@ -228,3 +216,44 @@ def test_audit_is_permissioned_cached_and_logged(client):
 def test_audit_rejects_unknown_systems_and_excessive_work(client):
     for bad in ({"environment": "nowhere"}, {"n_sims": 10**6}, {"size": 500}):
         assert client.post("/api/audits", json=bad, headers=ANALYST).status_code == 422
+
+
+def test_large_bodies_are_refused_even_without_a_declared_size(client):
+    def chunks():
+        for _ in range(50):
+            yield b" " * 100_000
+
+    for body in (b" " * 5_000_000, chunks()):
+        response = client.post("/api/ingest", content=body, headers=ANALYST)
+        assert response.status_code == 413
+
+
+def test_frequent_requests_are_slowed_down(tmp_path, monkeypatch):
+    monkeypatch.setenv("ADIE_DB", str(tmp_path / "test.db"))
+    monkeypatch.setenv("ADIE_RATE_LIMIT", "3")
+    with TestClient(create_app()) as c:
+        bad = {"size": 1}
+        codes = [c.post("/api/runs", json=bad, headers=ANALYST).status_code for _ in range(4)]
+        assert codes == [422, 422, 422, 429]
+        refused = c.post("/api/runs", json=bad, headers=ANALYST)
+        assert 1 <= int(refused.headers["retry-after"]) <= 20
+        assert c.get("/api/runs", headers=ANALYST).status_code == 200  # reading stays possible
+
+
+def test_readiness_follows_the_database(client, monkeypatch):
+    assert client.get("/api/ready").json() == {"status": "ready"}
+
+    def broken(self):
+        raise OSError("disk full")
+
+    monkeypatch.setattr("adie.api.store.Store.check", broken)
+    response = client.get("/api/ready")
+    assert response.status_code == 503
+    assert "disk" not in response.text
+    assert client.get("/api/health").status_code == 200
+
+
+def test_pages_may_only_run_their_own_scripts(client):
+    policy = client.get("/api/health").headers["content-security-policy"]
+    assert "default-src 'self'" in policy
+    assert "script-src" not in policy

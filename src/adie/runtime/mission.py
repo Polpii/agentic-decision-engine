@@ -30,7 +30,6 @@ from adie.core.montecarlo import PlanSimulator
 from adie.core.objective import ObjectiveWeights
 from adie.core.world import BeliefFilter, World, estimated_system
 from adie.environments import ENVIRONMENTS, Scenario
-from adie.observability import metrics
 from adie.policy.engine import Constraints, PolicyEngine, Verdict
 from adie.strategies.base import Decision, DecisionContext, Usage
 from adie.strategies.registry import STRATEGIES, build_strategy
@@ -283,15 +282,9 @@ class Mission:
         start = time.perf_counter()
         decision = self.strategy.decide(ctx)
         elapsed = time.perf_counter() - start
-        key = self.strategy.key
         self._latencies.append(elapsed * 1000)
         self._rollouts += ctx.simulator.rollouts
         self._usage.add(decision.usage)
-        metrics.DECISION_LATENCY.labels(strategy=key).observe(elapsed)
-        metrics.ROLLOUTS.labels(strategy=key).inc(ctx.simulator.rollouts)
-        metrics.LLM_TOKENS.labels(key, "input").inc(decision.usage.input_tokens)
-        metrics.LLM_TOKENS.labels(key, "output").inc(decision.usage.output_tokens)
-        metrics.LLM_COST.labels(strategy=key).inc(decision.usage.cost_usd)
         self.emit(
             "proposal",
             actions=[a.model_dump(mode="json") for a in decision.actions],
@@ -306,8 +299,6 @@ class Mission:
         """Final policy check. Illegal plans are cut down to a legal subset."""
         assert self.context is not None
         verdict = self.context.check(proposal, channel="gate")
-        for f in verdict.findings:
-            metrics.POLICY_FINDINGS.labels(rule=f.rule, effect=f.effect).inc()
         self._counts["violations"] += len(verdict.denials)
         self.emit("policy_verdict", plan=[a.key for a in proposal], verdict=verdict.model_dump())
         if verdict.allowed:
@@ -343,8 +334,6 @@ class Mission:
         }
 
     def settle(self, plan: list[Action], answer: dict[str, Any]) -> list[Action]:
-        outcome = "approved" if answer["approved"] else "rejected"
-        metrics.APPROVALS.labels(outcome=outcome).inc()
         if not answer["approved"]:
             plan, _ = self.reduce(plan, {"deny", "require_approval"})
         self.emit("approval_decided", plan=[a.key for a in plan], **answer)

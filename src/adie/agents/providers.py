@@ -5,6 +5,8 @@
 * ``surrogate``: the offline, rule-based stand-in. Default. Free, deterministic, not an LLM.
 * ``anthropic:<model>``: Claude through the Anthropic API, e.g. ``anthropic:claude-opus-5-5``.
 * ``ollama:<model>``: a model served locally by Ollama, free of charge.
+* ``openai:<model>``: any server that speaks the OpenAI chat protocol, such as vLLM on your own
+  graphics cards. ``ADIE_OPENAI_URL`` gives its address, ``ADIE_OPENAI_KEY`` its key if it has one.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ from importlib import resources
 
 import yaml
 from langchain_core.language_models import BaseChatModel
+from pydantic import SecretStr
 
 from adie.agents.surrogate import SurrogateChatModel
 
@@ -73,6 +76,25 @@ def get_reasoner(spec: str) -> Reasoner:
             reasoning=os.environ.get("ADIE_OLLAMA_THINKING", "off") != "off",
         )
         return Reasoner(spec, local, True, False, 0.0, 0.0)
+    if provider == "openai":
+        url = os.environ.get("ADIE_OPENAI_URL", "")
+        if not url:
+            # Without it the client would send requests to a paid public service.
+            raise ValueError("set ADIE_OPENAI_URL, for example http://gpu-server:8000/v1")
+        try:
+            from langchain_openai import ChatOpenAI
+        except ImportError as exc:
+            raise ValueError("install the extra first: pip install 'adie[openai]'") from exc
+        served = ChatOpenAI(
+            model=name,
+            base_url=url,
+            api_key=SecretStr(os.environ.get("ADIE_OPENAI_KEY") or "none"),
+            temperature=0,
+            max_completion_tokens=2048,
+            timeout=120,
+        )
+        # The price depends on who runs the server, so no cost is claimed.
+        return Reasoner(spec, served, True, False, None, None)
     raise ValueError(f"unknown reasoner provider {provider!r}")
 
 

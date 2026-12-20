@@ -1,4 +1,9 @@
-"""Prometheus metrics. Exposed by the API at ``/metrics``."""
+"""Prometheus metrics. Exposed by the API at ``/metrics``.
+
+Missions run in other processes, so their metrics are read from the events they send.
+"""
+
+from typing import Any
 
 from prometheus_client import Counter, Gauge, Histogram
 
@@ -22,3 +27,23 @@ APPROVALS = Counter("adie_approvals_total", "Approval outcomes.", ["outcome"])
 HTTP_LATENCY = Histogram(
     "adie_http_seconds", "API latency.", ["method", "route", "status"], buckets=_FAST
 )
+
+
+def observe(event: dict[str, Any], strategy: str) -> None:
+    """Count what one mission event reports."""
+    match event["type"]:
+        case "proposal":
+            DECISION_LATENCY.labels(strategy=strategy).observe(event["latency_ms"] / 1000)
+            ROLLOUTS.labels(strategy=strategy).inc(event["rollouts"])
+        case "tool_result":
+            TOOL_LATENCY.labels(tool=event["tool"]).observe(event["latency_ms"] / 1000)
+        case "policy_verdict":
+            for finding in event["verdict"]["findings"]:
+                POLICY_FINDINGS.labels(rule=finding["rule"], effect=finding["effect"]).inc()
+        case "approval_decided":
+            APPROVALS.labels(outcome="approved" if event["approved"] else "rejected").inc()
+        case "run_finished":
+            usage = event["metrics"]["usage"]
+            LLM_TOKENS.labels(strategy, "input").inc(usage["input_tokens"])
+            LLM_TOKENS.labels(strategy, "output").inc(usage["output_tokens"])
+            LLM_COST.labels(strategy=strategy).inc(usage["cost_usd"])

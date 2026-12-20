@@ -105,6 +105,19 @@ error instead of letting the plan through.
 - Runs that used a language model are stored and can be watched again, but not re-executed
   identically.
 
+## When something stops
+
+- **Missions run in worker processes**, up to four by default (`ADIE_WORKERS`). One that dies is
+  replaced, and its missions are executed again. A run that stops its worker twice is given up.
+- **A restart loses nothing.** The configuration and every human answer are stored before anything
+  acts on them. At the next start, open missions are executed again up to where they were, and the
+  digest of the trace must match the one stored at the last pause. If the engine has changed since,
+  the run is closed and says so. After three interrupted starts a run is given up, so that it cannot
+  block the service.
+- **Backups.** `adie backup FILE` copies the database while the server runs.
+- **Health.** `/api/health` says that the process answers, `/api/ready` that the database accepts
+  writes.
+
 ## Observability
 
 - `/metrics` exposes Prometheus metrics: decision and tool latency, rollouts, tokens, cost, policy
@@ -116,7 +129,9 @@ error instead of letting the plan through.
 
 ## Limits
 
-- Missions live in the memory of one process. A restart closes open runs as failed. Running several
-  replicas would need a shared LangGraph checkpointer and a task queue.
+- One server, with several worker processes. Running it on several machines would need a shared
+  database and a task queue.
+- Missions decided by a language model cannot be resumed after a restart, because the model would
+  not answer the same way. They are closed with that reason.
 - Simulation cost grows with the square of the number of nodes. The interface stops at 80.
 - Rollouts cannot price information, so optimisers never choose to inspect a node.

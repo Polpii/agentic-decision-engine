@@ -1,55 +1,117 @@
-"""Runs missions in worker threads and keeps the live ones in memory."""
+"""Keeps track of open missions and hands them to the workers.
+
+A mission is a function of its configuration and of the answers people gave. Both are stored, so
+open missions survive a restart of the service.
+"""
 
 from __future__ import annotations
 
 import logging
+import os
 import threading
+import uuid
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from typing import Any
 
 from adie.agents.providers import get_reasoner
 from adie.api.store import Store
+from adie.api.workers import Desk, Outcome, Task, Worker, WorkerDied
 from adie.observability import metrics
 from adie.policy.access import Principal
 from adie.runtime.mission import Mission, MissionConfig
 
 log = logging.getLogger("adie.runs")
 
+#: A run that was open during this many restarts may be what stops the service.
+MAX_RECOVERIES = 3
+
 
 class RunError(Exception):
     """A request that conflicts with the state of a run."""
 
 
+@dataclass
+class _Live:
+    run_id: str
+    config: MissionConfig
+    owner: str
+    lane: int
+    answers: list[dict[str, Any]] = field(default_factory=list)
+    checkpoint: str | None = None
+    started: bool = False
+    events: list[dict[str, Any]] = field(default_factory=list)
+    pending: dict[str, Any] | None = None  # set only while an answer is accepted
+
+
+def default_workers() -> int:
+    """``ADIE_WORKERS``, where 0 means threads of this process. Slower, but easier to debug."""
+    fallback = min(4, os.cpu_count() or 1)
+    return int(os.environ.get("ADIE_WORKERS", "").strip() or fallback)
+
+
 class RunManager:
-    def __init__(self, store: Store, *, workers: int = 4, max_live: int = 32) -> None:
+    def __init__(self, store: Store, *, workers: int | None = None, max_live: int = 32) -> None:
         self.store = store
         self._max_live = max_live
-        self._pool = ThreadPoolExecutor(workers, thread_name_prefix="mission")
-        self._live: dict[str, Mission] = {}
-        self._owners: dict[str, str] = {}
-        self._claimed: set[str] = set()  # runs whose pending plan has been answered
+        count = default_workers() if workers is None else workers
+        # Each lane is one thread with its own worker, so a paused mission finds its process again.
+        self._workers: list[Worker | Desk] = (
+            [Worker() for _ in range(count)] if count else [Desk() for _ in range(4)]
+        )
+        self._lanes = [ThreadPoolExecutor(1, f"mission-{k}") for k in range(len(self._workers))]
+        self._busy = [0] * len(self._workers)
+        self._live: dict[str, _Live] = {}
         self._lock = threading.Lock()
+        self._closing = False
+
+    def warm_up(self) -> None:
+        """Start the processes now, without waiting for them."""
+        for lane, worker in zip(self._lanes, self._workers, strict=True):
+            if isinstance(worker, Worker):
+                lane.submit(worker.start)
 
     def submit(self, config: MissionConfig, owner: Principal) -> str:
-        mission = Mission(config)
+        run_id = Mission(config, run_id=uuid.uuid4().hex[:12]).run_id  # refuses what cannot run
         with self._lock:
             if len(self._live) >= self._max_live:
                 raise RunError("too many open runs, finish or decide some first")
-            self._live[mission.run_id] = mission
-            self._owners[mission.run_id] = owner.name
-        self.store.add_run(mission.run_id, owner.name, config.model_dump(mode="json"))
-        self._pool.submit(self._advance, mission, mission.start)
-        return mission.run_id
+            live = _Live(run_id, config, owner.name, self._quietest())
+            self._live[run_id] = live
+        self.store.add_run(run_id, owner.name, config.model_dump(mode="json"))
+        self._enqueue(live)
+        return run_id
+
+    def recover(self) -> int:
+        """Continue the runs that a restart interrupted. Returns how many."""
+        resumed = 0
+        for run in self.store.open_runs():
+            try:
+                if run["recoveries"] > MAX_RECOVERIES:
+                    raise ValueError("interrupted by several restarts")
+                config = MissionConfig(**run["config"])
+            except ValueError as exc:
+                self.store.close_run(run["id"], status="failed", events=[], error=str(exc)[:500])
+                continue
+            with self._lock:
+                live = _Live(run["id"], config, run["created_by"], self._quietest())
+                live.answers = self.store.answers(run["id"])
+                live.checkpoint, live.started = run["checkpoint"], True
+                self._live[live.run_id] = live
+            self._enqueue(live)
+            resumed += 1
+        if resumed:
+            log.info("runs resumed after a restart", extra={"count": resumed})
+        return resumed
 
     def decide(self, run_id: str, *, approved: bool, actor: Principal, note: str) -> None:
         with self._lock:
-            mission = self._live.get(run_id)
-            if mission is None or mission.pending is None or run_id in self._claimed:
+            live = self._live.get(run_id)
+            if live is None or live.pending is None:
                 raise RunError("this run is not waiting for approval")
-            if self._owners[run_id] == actor.name:
+            if live.owner == actor.name:
                 raise PermissionError("the person who started a run cannot approve its plans")
-            self._claimed.add(run_id)
-            pending = mission.pending
+            pending, live.pending = live.pending, None
         self.store.audit(
             actor.name,
             actor.role,
@@ -57,27 +119,18 @@ class RunManager:
             run_id,
             {"plan": pending["plan"], "reasons": pending["reasons"], "note": note},
         )
-        self.store.set_status(run_id, "running")
+        self.store.answer(run_id, approved=approved, actor=actor.name, note=note)
+        live.answers.append({"approved": approved, "actor": actor.name, "note": note})
         metrics.AWAITING.dec()
-
-        def resume() -> None:
-            try:
-                mission.resume(approved, actor.name, note)
-            finally:
-                with self._lock:
-                    self._claimed.discard(run_id)
-
-        self._pool.submit(self._advance, mission, resume)
+        self._enqueue(live)
 
     def status(self, run_id: str) -> tuple[str, list[dict[str, Any]]] | None:
         """Current status and events of a live run, or None once it is closed."""
         with self._lock:
-            mission = self._live.get(run_id)
-            claimed = run_id in self._claimed
-        if mission is None:
-            return None
-        waiting = mission.pending is not None and not claimed
-        return ("awaiting_approval" if waiting else "running"), mission.events
+            live = self._live.get(run_id)
+            if live is None:
+                return None
+            return ("awaiting_approval" if live.pending else "running"), live.events
 
     def replay(self, run: dict[str, Any]) -> dict[str, Any]:
         """Execute a finished run again and compare the two traces."""
@@ -85,49 +138,101 @@ class RunManager:
         if not get_reasoner(config.reasoner).deterministic:
             raise RunError("runs that used a language model cannot be replayed exactly")
         answers = [e for e in run["events"] if e["type"] == "approval_decided"]
-        mission = Mission(config)
-        mission.start()
-        while mission.pending is not None:
-            a = answers[sum(e["type"] == "approval_decided" for e in mission.events)]
-            mission.resume(a["approved"], a["actor"], a["note"])
+        # With the simulated approver, the mission answers by itself.
+        given = () if config.auto_approve else tuple(answers)
+        task = Task(f"replay-{uuid.uuid4().hex}", run["config"], given)
+        with self._lock:
+            lane = self._quietest()
+        try:
+            outcome = self._lanes[lane].submit(self._replay, lane, task).result()
+        except WorkerDied as exc:
+            raise RunError("the replay was interrupted, try again") from exc
         return {
-            "identical": mission.digest() == run["digest"],
+            "identical": outcome.digest == run["digest"],
             "original_digest": run["digest"],
-            "replay_digest": mission.digest(),
+            "replay_digest": outcome.digest,
         }
 
     def close(self) -> None:
-        self._pool.shutdown(wait=True, cancel_futures=True)
+        """Stop now. Open runs stay open in the store and continue at the next start."""
+        self._closing = True
+        for lane in self._lanes:
+            lane.shutdown(wait=False, cancel_futures=True)
+        for worker in self._workers:
+            if isinstance(worker, Worker):
+                worker.close()
+        for lane in self._lanes:
+            lane.shutdown(wait=True)
 
-    def _advance(self, mission: Mission, action: Any) -> None:
-        run_id, strategy = mission.run_id, mission.config.strategy
+    def _quietest(self) -> int:
+        lane = min(range(len(self._busy)), key=self._busy.__getitem__)
+        self._busy[lane] += 1
+        return lane
+
+    def _release(self, lane: int) -> None:
+        with self._lock:
+            self._busy[lane] -= 1
+
+    def _enqueue(self, live: _Live) -> None:
         try:
-            action()
-        except Exception as exc:
-            log.exception("run failed", extra={"run_id": run_id, "strategy": strategy})
-            self._close(mission, "failed", error=f"{type(exc).__name__}: {exc}"[:500])
-            return
-        if mission.finished:
-            self._close(mission, "finished")
-        else:
-            metrics.AWAITING.inc()
-            self.store.set_status(run_id, "awaiting_approval")
+            self._lanes[live.lane].submit(self._advance, live)
+        except RuntimeError:  # closing: the store has all it takes to continue later
+            log.info("run left for the next start", extra={"run_id": live.run_id})
 
-    def _close(self, mission: Mission, status: str, error: str | None = None) -> None:
-        result = mission.result.model_dump() if mission.result else None
+    def _replay(self, lane: int, task: Task) -> Outcome:
+        try:
+            return self._workers[lane].work(task, lambda event: None)
+        finally:
+            self._release(lane)
+
+    def _advance(self, live: _Live) -> None:
+        def show(event: dict[str, Any]) -> None:
+            if event["seq"] == len(live.events):  # an execution from the start repeats the others
+                live.events.append(event)
+                metrics.observe(event, live.config.strategy)
+
+        outcome = Outcome(error="the worker process stopped twice on this run")
+        for _ in range(2):
+            if self._closing:
+                return
+            answers = tuple(live.answers)
+            data = live.config.model_dump(mode="json")
+            task = Task(live.run_id, data, answers, live.checkpoint, live.started)
+            live.started = True
+            try:
+                outcome = self._workers[live.lane].work(task, show)
+                break
+            except WorkerDied:
+                log.warning("worker stopped", extra={"run_id": live.run_id})
+        if self._closing and outcome.error:
+            return
+        if outcome.pending:
+            assert outcome.digest is not None
+            live.checkpoint = outcome.digest
+            self.store.pause(live.run_id, outcome.digest)  # before anyone can answer
+            metrics.AWAITING.inc()
+            with self._lock:
+                live.pending = outcome.pending
+        else:
+            self._close(live, outcome)
+
+    def _close(self, live: _Live, outcome: Outcome) -> None:
+        status, strategy = "failed" if outcome.error else "finished", live.config.strategy
         self.store.close_run(
-            mission.run_id,
+            live.run_id,
             status=status,
-            events=mission.events,
-            metrics=result,
-            digest=mission.digest() if mission.finished else None,
-            error=error,
+            events=live.events,
+            metrics=outcome.metrics,
+            digest=outcome.digest,
+            error=outcome.error,
         )
         with self._lock:
-            self._live.pop(mission.run_id, None)
-            self._owners.pop(mission.run_id, None)
-        metrics.RUNS.labels(strategy=mission.config.strategy, status=status).inc()
-        log.info(
+            self._live.pop(live.run_id, None)
+        self._release(live.lane)
+        metrics.RUNS.labels(strategy=strategy, status=status).inc()
+        fields = {"run_id": live.run_id, "status": status, "strategy": strategy}
+        log.log(
+            logging.ERROR if outcome.error else logging.INFO,
             "run closed",
-            extra={"run_id": mission.run_id, "status": status, "strategy": mission.config.strategy},
+            extra=fields | ({"error": outcome.error} if outcome.error else {}),
         )

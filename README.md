@@ -90,6 +90,21 @@ only 0.007 ± 0.011 over greedy Monte Carlo. A perfect reader of realistic incid
 was added to the product.
 See [docs/value-study.md](docs/value-study.md).
 
+## What if the simulator is wrong?
+
+Real simulators always leave something out. In public records of a power grid, 76% of the pairs of
+outages that follow each other within an hour, beyond chance, hit lines with no common substation in
+their names. So we gave the
+simulated world causes of failure that the planner does not know.
+
+- When isolating a node overloads its neighbours and the planner does not know it, planning is **worse
+  than doing nothing**.
+- A systematic search over simple causes, fitted to twenty past incidents, repairs this **without a
+  language model**.
+
+The plan was written before the results, and each part was judged once on reserved seeds. See
+[docs/wrong-simulator.md](docs/wrong-simulator.md).
+
 ## How it works
 
 ```mermaid
@@ -145,13 +160,20 @@ export ADIE_REASONER=anthropic:claude-opus-5-5
 adie serve
 ```
 
-For a free local model, install `.[ollama]` and set `ADIE_REASONER=ollama:<model>`. The interface
-then reports measured tokens and an estimated cost. Other settings are in `.env.example`.
+For a free local model, install `.[ollama]` and set `ADIE_REASONER=ollama:<model>`. For a model on
+your own graphics cards, behind vLLM or any server that speaks the OpenAI protocol, install
+`.[openai]`, set `ADIE_OPENAI_URL` and use `openai:<model>`. The interface then
+reports measured tokens, and an estimated cost when the price is known. Other settings are in
+`.env.example`.
 
 ## Before you expose it
 
 Without configuration the server runs in demo mode with public keys and listens on your machine
 only. Set `ADIE_API_KEYS` to use your own keys. Nobody can approve a plan from a run they started.
+
+Open missions, with the answers people gave, survive a restart or a crash. Back up with
+`adie backup FILE`. What is protected, and what you must add yourself, is in
+[SECURITY.md](SECURITY.md).
 
 ## Tests
 
@@ -163,6 +185,7 @@ pip install -e ".[browser]" && playwright install chromium
 ADIE_BROWSER_URL=http://127.0.0.1:8000 pytest tests/browser   # needs a running server
 ```
 
-CI runs these on every pull request, builds the Docker image, starts it, runs a mission and
-uses the interface in a browser.
+CI runs these on every pull request, with a scan for known vulnerabilities. It also builds the Docker
+image, starts it, restarts it during a mission, puts twelve people on it at once and uses the
+interface in a browser.
 Pushes to `main` publish the image.

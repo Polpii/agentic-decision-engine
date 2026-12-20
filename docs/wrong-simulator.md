@@ -87,3 +87,101 @@ held-out incidents better. The model never chooses actions and never writes a nu
 It must be compared with `unforeseen`, with `library`, and with a search that tries mechanisms of the
 same language at random with the same number of trials. Without that last arm, a gain could come from
 the language and not from the model.
+
+# Results
+
+## Real grids do leave the map
+
+Before trusting invented errors, we looked for them in public records: 20,566 automatic outages of
+transmission lines of the Bonneville Power Administration from 1999 to 2025
+(`python research/real_outages.py`). Pairs of outages were counted when they came close in time, and
+chance was removed by moving the records to other years at the same season.
+
+| Outages of two different lines | Pairs beyond chance on lines without a common substation |
+|---|--:|
+| Within the same minute | 24% |
+| One minute to one hour apart | 76% |
+| The same, without the 1% of days with most outages | 66% |
+
+A simulator that only spreads failures along the map cannot produce these. Two limits: substations
+are read from the names of lines, so a shared one can be missed, and pairs give much weight to large
+events. The records do not say which protective actions were taken, so they say nothing about
+`rebound`.
+
+## Part 1: the error matters, and a method that foresaw it copes
+
+1,200 missions per arm. Mean loss, lower is better. "Share" is the share of failures
+due to the extra cause when nobody acts.
+
+| Error, level | Share | Waiting | Naive | Unforeseen | Library | Informed |
+|---|--:|--:|--:|--:|--:|--:|
+| none | 0% | 0.307 | 0.269 | 0.277 | 0.277 | 0.277 |
+| storm 1 | 12% | 0.323 | 0.289 | 0.292 | 0.293 | 0.292 |
+| storm 2 | 24% | 0.360 | 0.334 | 0.339 | 0.335 | 0.333 |
+| storm 3 | 45% | 0.456 | 0.451 | 0.453 | 0.445 | 0.442 |
+| remote 1 | 8% | 0.330 | 0.293 | 0.296 | 0.297 | 0.290 |
+| remote 2 | 24% | 0.399 | 0.363 | 0.361 | 0.356 | 0.346 |
+| remote 3 | 49% | 0.536 | 0.523 | 0.520 | 0.492 | 0.474 |
+| rebound 1 | – | 0.307 | 0.317 | 0.334 | 0.279 | 0.280 |
+| rebound 2 | – | 0.307 | 0.346 | 0.370 | 0.279 | 0.277 |
+| rebound 3 | – | 0.307 | 0.370 | 0.350 | 0.292 | 0.276 |
+
+- **Mark 1 is met.** At the highest level, `naive` loses 0.093 ± 0.026 to `informed` for `rebound`
+  and 0.049 ± 0.019 for `remote`. For `storm` the difference is not reliable.
+- **Mark 2 is met.** `unforeseen` loses 0.054 to 0.093 for `rebound`, 0.045 for `remote` 3, and less
+  for `remote` 2 and `storm` 3 (all p < 0.05 after correction).
+- **A wrong belief about one's own actions costs most.** With `rebound`, the planner does worse than
+  doing nothing: by 0.039 ± 0.018 at level 2 and 0.063 ± 0.022 at level 3. Nearly all of this comes
+  from cybersecurity, where plans isolate most.
+- **Learning with the wrong causes can hurt.** Fitting failure rates to the incidents without the
+  true cause made `rebound` worse than not learning at all (0.385 against 0.346 at level 2). Even
+  without any extra cause it cost 0.007 ± 0.006.
+- **`library` closes most of the gap.** None of its nine differences with `informed` is reliable after
+  correction. The largest is 0.018 ± 0.013, for `remote` 3. It
+  recognised `rebound` in 345 of 360 worlds.
+
+## Part 1b: a systematic search does most of what a model was meant to do
+
+1,200 new missions per arm. What each arm loses to `informed`:
+
+| Error, level | Unforeseen | Search |
+|---|--:|--:|
+| rebound 1 | 0.052 ± 0.015 | -0.000 ± 0.004 |
+| rebound 2 | 0.076 ± 0.017 | -0.002 ± 0.004 |
+| rebound 3 | 0.073 ± 0.019 | 0.016 ± 0.013 |
+| remote 1 | -0.001 ± 0.010 | 0.004 ± 0.010 |
+| remote 2 | 0.017 ± 0.012 | 0.014 ± 0.010 |
+| remote 3 | 0.055 ± 0.017 | **0.047 ± 0.016** |
+| storm 1 | 0.004 ± 0.005 | 0.005 ± 0.005 |
+| storm 2 | 0.006 ± 0.007 | 0.004 ± 0.006 |
+| storm 3 | 0.011 ± 0.008 | 0.012 ± 0.009 |
+
+**Mark 3 is met by one case, `remote` 3.** It is the only one still reliable after correction.
+
+That case does not justify a language model. Its missing links join nodes drawn at random, so nothing
+in their names or roles hints at them. They can only be read from the timeline, which is what the
+classical learner of `library` does.
+
+## Conclusion
+
+- Trusting a wrong simulator can be worse than doing nothing, above all when it is wrong about the
+  side effects of one's own actions.
+- With twenty well-documented incidents, a search over 160 to 178 simple causes, with held-out
+  incidents as the judge, repairs this without any language model. A study that shows a model
+  correcting a simulator should include such a search.
+- Part 2 is **not** run as planned. In these worlds a model has no knowledge to bring, because the
+  causes are arbitrary. Its possible advantage is knowing what things are: that two sites share a
+  river, or that two products use the same library.
+
+A fair test of that advantage needs causes with a meaning, written by people who have not seen this
+code, on systems described in words, and the same search as the rival. That is a new study with a new
+plan.
+
+## Limits
+
+- The author of the search also wrote the errors, and the language contains `rebound` exactly. Causes
+  written by others would be harder for it.
+- Incident timelines are complete and exact here. Real ones are not.
+- One uncertainty level (0.4), one size (32 nodes), one planner.
+- `informed` knows the extra cause, not the other parameters, so an arm can do slightly better.
+- The real records show that failures leave the map. They do not show what this costs.

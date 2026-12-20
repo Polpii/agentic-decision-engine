@@ -174,5 +174,23 @@ def serve(host: str = "127.0.0.1", port: int = 8000) -> None:
     uvicorn.run("adie.api.app:create_app", factory=True, host=host, port=port)
 
 
+@app.command()
+def backup(
+    target: Path,
+    database: Annotated[Path, typer.Option(help="Database to copy.")] = Path("var/adie.db"),
+) -> None:
+    """Copy the database to TARGET. Safe while the server runs."""
+    from adie.api.store import Store
+
+    if not database.exists():
+        raise typer.BadParameter(f"{database} does not exist")
+    if target.exists():
+        raise typer.BadParameter(f"{target} already exists")
+    store = Store(database)
+    store.backup(target)
+    store.close()
+    typer.echo(f"copied {database} to {target}")
+
+
 if __name__ == "__main__":
     app()

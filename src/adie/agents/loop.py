@@ -21,7 +21,6 @@ from pydantic import BaseModel, ValidationError
 
 from adie.agents.providers import Reasoner
 from adie.agents.tools import digest
-from adie.observability.metrics import TOOL_LATENCY
 from adie.strategies.base import Emit, Usage
 
 
@@ -98,7 +97,6 @@ def _run_tool(rt: AgentRuntime, name: str, args: dict[str, Any]) -> dict[str, An
     except ValidationError as exc:
         content = {"error": f"invalid arguments: {exc}"}
     elapsed = time.perf_counter() - start
-    TOOL_LATENCY.labels(tool=name).observe(elapsed)
     rt.emit(
         "tool_result",
         agent=rt.role,

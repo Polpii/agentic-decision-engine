@@ -1,5 +1,10 @@
 from __future__ import annotations
 
+import os
+
+# Threads instead of processes: they start at once. test_recovery.py covers the processes.
+os.environ.setdefault("ADIE_WORKERS", "0")
+
 import numpy as np
 import pytest
 

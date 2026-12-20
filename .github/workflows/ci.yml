@@ -65,8 +65,24 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  security:
+    name: Known vulnerabilities
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.lock --disable-pip
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm audit --audit-level=moderate
+        working-directory: frontend
+
   image:
-    needs: [python, agents, frontend]
+    needs: [python, agents, frontend, security]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -76,16 +92,37 @@ jobs:
       - run: docker build -t adie:ci --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
       - name: Start the image and run a mission
         run: |
-          docker run -d --name adie -p 8000:8000 adie:ci
-          timeout 60 sh -c 'until curl -sf localhost:8000/api/health; do sleep 1; done'
+          docker run -d --name adie -p 8000:8000 -e ADIE_RATE_LIMIT=6000 adie:ci
+          timeout 60 sh -c 'until curl -sf localhost:8000/api/ready; do sleep 1; done'
           curl -sf localhost:8000/ | grep -q "<title>ADIE"
           id=$(curl -sf localhost:8000/api/runs -H 'X-API-Key: demo-analyst' \
             -H 'Content-Type: application/json' -d '{"auto_approve": true}' | jq -r .id)
           curl -sfN --max-time 120 "localhost:8000/api/runs/$id/events" \
             -H 'X-API-Key: demo-analyst' | grep -q '"type":"run_finished"'
+      - name: Restart in the middle of a mission that waits for a person
+        run: |
+          api=localhost:8000/api/runs
+          id=$(curl -sf $api -H 'X-API-Key: demo-analyst' -H 'Content-Type: application/json' \
+            -d '{"strategy": "greedy_mc", "seed": 4, "constraints": {"total_budget": 12}}' | jq -r .id)
+          status() { curl -sf "$api/$id" -H 'X-API-Key: demo-viewer' | jq -r .status; }
+          export -f status; export api id
+          timeout 30 bash -c 'until [ "$(status)" = awaiting_approval ]; do sleep 0.5; done'
+          docker restart adie
+          timeout 60 sh -c 'until curl -sf localhost:8000/api/ready; do sleep 1; done'
+          timeout 30 bash -c 'until [ "$(status)" = awaiting_approval ]; do sleep 0.5; done'
+          curl -sf "$api/$id/approval" -H 'X-API-Key: demo-approver' \
+            -H 'Content-Type: application/json' -d '{"approved": true}'
+      - name: Scan the image
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
+            image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --scanners vuln adie:ci
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: Twelve people at once
+        run: |
+          pip install httpx
+          python tests/load/load_test.py http://localhost:8000 --users 12 --seconds 20
       - name: Use the interface in a browser
         env:
           ADIE_BROWSER_URL: http://localhost:8000

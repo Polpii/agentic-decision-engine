@@ -1,11 +1,13 @@
 """Role-based access control with API keys.
 
-``ADIE_API_KEYS`` holds comma-separated ``name:role:key`` entries. When it is unset the service
+``ADIE_API_KEYS`` holds comma-separated ``name:role:key`` entries. A key can be given as
+``sha256=<hex digest>``, so that the configuration does not reveal it. When it is unset the service
 runs in demo mode with the public keys below, and says so through ``/api/meta``.
 """
 
 from __future__ import annotations
 
+import hashlib
 import hmac
 import os
 from dataclasses import dataclass
@@ -55,14 +57,23 @@ class KeyRing:
                     "ADIE_API_KEYS entries must look like name:role:key, with a role among "
                     + ", ".join(ROLES)
                 )
-            self._entries.append((parts[2].encode(), Principal(parts[0], parts[1])))
+            secret, name = parts[2], parts[0]
+            if any(p.name == name for _, p in self._entries):
+                raise ValueError(f"ADIE_API_KEYS names {name!r} twice")  # names separate duties
+            if secret.startswith("sha256="):
+                digest = bytes.fromhex(secret.removeprefix("sha256="))
+                if len(digest) != 32:
+                    raise ValueError(f"the sha256 digest of {name!r} is incomplete")
+            else:
+                digest = hashlib.sha256(secret.encode()).digest()
+            self._entries.append((digest, Principal(name, parts[1])))
         if not self._entries:
             raise ValueError("no API key configured")
 
     def authenticate(self, key: str) -> Principal | None:
-        found = None
+        found, given = None, hashlib.sha256(key.encode()).digest()
         for known, principal in self._entries:  # constant time: always scan every key
-            if hmac.compare_digest(known, key.encode()):
+            if hmac.compare_digest(known, given):
                 found = principal
         return found
 

@@ -22,6 +22,7 @@ from starlette.concurrency import run_in_threadpool
 
 from adie import __version__
 from adie.agents.providers import default_spec, get_reasoner
+from adie.api.limits import BodyLimit, RateLimit
 from adie.api.manager import RunError, RunManager
 from adie.api.store import Store
 from adie.audit.report import AuditReport, AuditRequest, run_audit
@@ -37,6 +38,11 @@ from adie.runtime.mission import MAX_SIZE, MissionConfig
 from adie.strategies.registry import catalogue
 
 MAX_BODY = 4_000_000
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+    "font-src 'self' data:; "
+    "object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+)
 
 
 class RunRequest(MissionConfig):
@@ -71,11 +77,14 @@ def create_app() -> FastAPI:
     keyring, demo = load_keyring()
     store = Store(os.environ.get("ADIE_DB", "var/adie.db"))
     runs = RunManager(store)
+    limiter = RateLimit(int(os.environ.get("ADIE_RATE_LIMIT", "120")))
     results = Path(os.environ.get("ADIE_RESULTS", "results"))
     ui = Path(os.environ.get("ADIE_UI", "frontend/dist"))
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        runs.warm_up()
+        await run_in_threadpool(runs.recover)
         yield
         await run_in_threadpool(runs.close)
         store.close()
@@ -92,8 +101,6 @@ def create_app() -> FastAPI:
     async def guard(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
-        if int(request.headers.get("content-length") or 0) > MAX_BODY:
-            return Response("request too large", 413)
         start = time.perf_counter()
         response = await call_next(request)
         route = request.scope.get("route")
@@ -103,7 +110,11 @@ def create_app() -> FastAPI:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
         response.headers["X-Frame-Options"] = "DENY"
+        if not request.url.path.startswith("/api/docs"):  # that page loads its script elsewhere
+            response.headers["Content-Security-Policy"] = CONTENT_SECURITY_POLICY
         return response
+
+    app.add_middleware(BodyLimit, limit=MAX_BODY)
 
     def authenticate(x_api_key: Annotated[str, Header()] = "") -> Principal:
         principal = keyring.authenticate(x_api_key)
@@ -115,6 +126,9 @@ def create_app() -> FastAPI:
         def check(principal: Annotated[Principal, Depends(authenticate)]) -> Principal:
             if not principal.can(permission):
                 raise HTTPException(403, f"role {principal.role} lacks {permission.value}")
+            if permission is not Permission.READ and (wait := limiter.wait(principal.name)):
+                seconds = str(max(1, round(wait)))
+                raise HTTPException(429, "too many requests", {"Retry-After": seconds})
             return principal
 
         return Depends(check)
@@ -129,7 +143,17 @@ def create_app() -> FastAPI:
 
     @app.get("/api/health")
     def health() -> dict[str, str]:
+        """The process answers."""
         return {"status": "ok", "version": __version__}
+
+    @app.get("/api/ready")
+    def ready() -> dict[str, str]:
+        """The service can do its work: the database accepts writes."""
+        try:
+            store.check()
+        except Exception as exc:
+            raise HTTPException(503, "the database does not accept writes") from exc
+        return {"status": "ready"}
 
     @app.get("/api/meta")
     def meta() -> dict[str, Any]:
