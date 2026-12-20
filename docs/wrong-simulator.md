@@ -64,6 +64,20 @@ list of known causes is then enough whenever the cause is on the list.
 Development 70000 to 70999, judged once on 80000 to 80039. Part 2 is developed on 71000 to 71999 and
 judged once on 90000 to 90039.
 
+## Part 1b, written before the result of part 1 was known
+
+`unforeseen` only knows two families, which makes it easy to beat. A fairer classical rival tries
+every cause of a small language: *nodes that are (failed, isolated, being restored) raise the failure
+rate of (themselves, what they feed, what feeds them, any neighbour, nodes of the same kind, layer or
+group, everyone), for all targets or for one kind of node*. It keeps the cause that best predicts
+held-out incidents, and asks for more evidence because it tries many.
+
+The arm `search` chooses among this language and the two families of `unforeseen`. It is judged once
+on seeds 81000 to 81039, with the marks of part 1.
+
+**Mark 3. There is still room for a model** if `search` loses at least 0.005 to `informed` in at least
+one case, with an interval above zero after Holm correction. Only such cases may be used in part 2.
+
 ## Part 2, only if both marks are met
 
 The model receives the map, the incidents and the misfit of the usual simulator. It proposes an extra
