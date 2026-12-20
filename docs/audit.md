@@ -28,11 +28,12 @@ standard errors.
 
 ## Planned agents
 
-No agent takes part in the audit yet. The auditor is written (`adie.audit.explain`), but the first
-model tried, an untrained one of 4 billion parameters, failed its test
+No agent takes part in the audit. The auditor is written (`adie.audit.explain`), but an open model of 4
+billion parameters added nothing to sentences written by code
 ([details](value-study.md#4-explaining-an-audit)). The two others are planned. Numbers will always
 come from the computation above. The marks below were set on 2026-12-19, and those of the auditor
-were revised the same day, before its first test. Each role is developed on at least 20 cases and judged once on seeds 6000 to 6039, which nothing else may use.
+were revised the same day, before its first test. Each role is developed on at least 20 cases and
+judged once on seeds 6000 to 6039, which nothing else may use.
 
 | Agent | Task | Must be compared with | Passes when |
 |---|---|---|---|
@@ -42,3 +43,29 @@ were revised the same day, before its first test. Each role is developed on at l
 
 If a simple search does as well as an agent, the search stays and the agent only explains the result.
 A person approves every new rule, and sees which legitimate plans it would block.
+
+### What the auditor receives
+
+The first test showed a gap in the request. It asked why an attack matters given the links, but often
+left out the links on its way, so the model made some up. The request was changed after that test.
+**The marks were not.** Results from before and after the change cannot be compared.
+
+| Listed item | Written as | Checked by code |
+|---|---|---|
+| Figure | `{F3}` | It exists, and the finding names the nodes it is about |
+| Strongest route from an entry point to a critical node | `{P1}` | It is cited next to the probability it explains |
+| Tested action | `{A2}` | It is cited next to what it saves or costs. Words such as "harden" or "isolate" need an action that says so |
+
+A finding may name no node that its citations do not concern. Counts of test plans and unused rules
+are no longer in the request, because the fixed sentences already state them.
+
+The strongest route is the single chain of links most likely to carry a failure before its nodes
+recover. It is one route among others, and the probability counts all of them. On 24 development
+systems of 32 nodes, attacked from their four most harmful nodes, the nodes of the route failed in
+that order in 79% of the successful attacks in cybersecurity, 91% in supply chains and 96% in
+infrastructure.
+
+Code cannot tell whether the words around the citations are true. That is what the second mark is for.
+
+`python -m adie.training.audits` writes these requests, each for a different system and without any
+answer. Training uses seeds from 10000, validation from 20000 and development from 60000.

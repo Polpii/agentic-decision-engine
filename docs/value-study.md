@@ -1,8 +1,9 @@
 # What could a language model add?
 
 Before training or paying for a model, we measured how much a better one could gain. In this
-simulator the answer is: very little for decisions. The first model tried as an explainer also
-failed its test. Nothing from this study was added to the product.
+simulator the answer is: very little for decisions. A small
+model that explains audits added nothing to sentences written by code. No model was added to the
+product.
 
 All numbers are mission losses, lower is better, with 95% intervals over worlds. Sections 1 to 3 can
 be reproduced with `python research/value_of_information.py PART`, and their raw missions are in
@@ -84,8 +85,27 @@ An untrained open model of 4 billion parameters (Qwen3.5-4B) failed both on 24 d
 - The wording of one fact contained a figure that the contract then refused. This is corrected. It
   explains some refusals, but not the unsupported statements.
 
-The fixed sentences stay. The agent and its checks remain in `adie.audit.explain` for stronger models,
-and the judging seeds have not been used.
+**Second version.** The request now gives the routes and actions that the model had to guess
+([details](audit.md#what-the-auditor-receives)). The marks did not change, but the task did, so the
+two versions cannot be compared.
+
+| Same untrained model, up to three tries | Valid answers |
+|---|---|
+| 48 development requests, plain prompt | 8 (17%) |
+| 48 development requests, three worked examples in the prompt | 47 (98%) |
+| 48 development requests, three examples and three short rules | 46 (96%) |
+| 100 validation requests, three examples and three short rules | 96 (96%) |
+
+The examples are the model's own answers to training requests, shortened by code where a sentence was
+false. The first mark is within reach without training. The text is the problem. On the validation requests:
+
+- With names and citations masked, the 586 sentences have 25 shapes, and four of them cover 90%.
+- 35 of 460 titles contradict the scale given in the prompt, for example "moderate" for 69%.
+- 15 findings recommend an action on a node that is not on the route they describe.
+
+So up to 11% of the findings have a fault that code can count, and a template filled by code would
+have none. The judgement was not run, and no model was trained for this. The fixed sentences stay, and
+now also name the strongest route.
 
 ## What we take from this
 

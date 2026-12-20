@@ -86,7 +86,8 @@ this picture is open. `experiments/llm-pilot.yaml` is ready to test it, at the c
 
 We measured the ceiling before training anything. With near-ideal inference, the same search gains
 only 0.007 ± 0.011 over greedy Monte Carlo. A perfect reader of realistic incident reports gains about
-0.004, and a small open model failed as an explainer of audits. None of it was added to the product.
+0.004. A small open model that explains audits added nothing to sentences written by code. No model
+was added to the product.
 See [docs/value-study.md](docs/value-study.md).
 
 ## How it works

@@ -148,3 +148,38 @@ def exposures(reached: np.ndarray) -> np.ndarray:
     """Chance that each node is reached by an attack that starts on another node at random."""
     n = len(reached)
     return (reached.sum(axis=0) - np.diag(reached)) / (n - 1)
+
+
+def transmission(system: CompiledSystem) -> np.ndarray:
+    """Chance that a failure crosses each link before its source recovers, [source, target].
+
+    Each step the link carries the failure with probability p and the source recovers with
+    probability r, so it is carried first with probability p / (1 - (1 - p)(1 - r)).
+    """
+    p = -np.expm1(-system.edge_hazard.astype(float) * system.vulnerability)
+    stays = (1 - p) * (1 - system.recovery.astype(float)[:, None])
+    return np.divide(p, 1 - stays, out=np.zeros_like(p), where=p > 0)
+
+
+def strongest_route(chance: np.ndarray, origin: int, target: int) -> list[int]:
+    """The single chain of links most likely to carry a failure, or nothing if there is none.
+
+    It is one route among others: the probability of reaching the target counts all of them.
+    """
+    n = len(chance)
+    best, previous, left = np.zeros(n), np.full(n, -1), np.ones(n, bool)
+    best[origin] = 1
+    while left.any():
+        here = int(np.argmax(np.where(left, best, -1)))
+        if best[here] <= 0 or here == target:
+            break
+        left[here] = False
+        through = best[here] * chance[here]
+        better = left & (through > best)
+        best[better], previous[better] = through[better], here
+    if best[target] <= 0:
+        return []
+    route = [target]
+    while route[-1] != origin:
+        route.append(int(previous[route[-1]]))
+    return route[::-1]

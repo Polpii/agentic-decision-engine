@@ -8,7 +8,14 @@ from typing import Literal
 import numpy as np
 from pydantic import BaseModel, ConfigDict, Field
 
-from adie.audit.attack import AttackSimulator, best_defences, exposures, worst_pair
+from adie.audit.attack import (
+    AttackSimulator,
+    best_defences,
+    exposures,
+    strongest_route,
+    transmission,
+    worst_pair,
+)
 from adie.audit.policy import challenge_policy
 from adie.core.interventions import Action
 from adie.core.model import SystemGraph
@@ -227,6 +234,28 @@ def _findings(r: AuditReport, graph: SystemGraph) -> list[AuditFinding]:
             nodes=worst.entry_points,
         )
     )
+    system = graph.compile()
+    reached, origin, target = max(
+        (
+            (r.reach[system.index[a]][system.index[b]], a, b)
+            for a in worst.entry_points
+            for b in sorted(critical - {a})
+        ),
+        default=(0.0, "", ""),
+    )
+    if reached >= 0.2:
+        route = strongest_route(transmission(system), system.index[origin], system.index[target])
+        nodes = [system.ids[i] for i in route]
+        through = " and ".join(name[i] for i in nodes[1:-1])
+        way = f"through {through}" if through else "the direct link"
+        out.append(
+            AuditFinding(
+                severity="high" if reached >= 0.5 else "medium",
+                text=f"An attack that starts on {name[origin]} reaches {name[target]}, which is "
+                f"critical, in {reached:.0%} of simulations. The strongest route is {way}.",
+                nodes=nodes,
+            )
+        )
     exposed = sorted((n for n in r.nodes if n.node in critical), key=lambda n: -n.exposure)
     if exposed and exposed[0].exposure >= 0.2:
         top = exposed[0]

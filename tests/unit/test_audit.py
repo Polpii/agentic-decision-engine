@@ -1,4 +1,4 @@
-from __future__ import annotations
+import itertools
 
 import numpy as np
 import pytest
@@ -93,6 +93,16 @@ def test_report_is_consistent_and_reproducible(report):
     assert [f.severity for f in report.findings] == sorted(
         (f.severity for f in report.findings), key=["high", "medium", "info"].index
     )
+
+
+def test_the_findings_name_the_strongest_route(chain):
+    system = chain.compile()
+    result = run_audit(AuditRequest(graph=chain, n_sims=100))
+    found = [f for f in result.findings if "strongest route" in f.text]
+    assert len(found) == 1
+    links = list(itertools.pairwise(system.index[i] for i in found[0].nodes))
+    assert links
+    assert all(system.edge_hazard[a, b] > 0 for a, b in links)
 
 
 def test_bypass_is_reported_first(report):

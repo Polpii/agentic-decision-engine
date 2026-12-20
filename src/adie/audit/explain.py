@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from pydantic import BaseModel, Field
@@ -9,13 +10,17 @@ from pydantic import BaseModel, Field
 from adie.agents.loop import run_agent
 from adie.agents.prompts import AUDITOR
 from adie.agents.providers import Reasoner
+from adie.audit.attack import strongest_route, transmission
 from adie.audit.citations import CITATION, Fact, answer_schema, fill
 from adie.audit.report import AuditReport
 from adie.core.model import SystemGraph
 from adie.strategies.base import Emit, Usage
 
 CRITICAL = 0.7
-VERBS = {"harden": "hardening", "backup": "a backup for"}
+#: Chances below this are not shown to the auditor.
+WORTH_SAYING = 0.05
+SUBMIT = "submit_explanation"
+VERBS = {"harden": "harden", "backup": "add a backup for"}
 
 
 class ExplainedFinding(BaseModel):
@@ -33,99 +38,137 @@ class Explanation(BaseModel):
 
 
 def audit_facts(report: AuditReport, graph: SystemGraph) -> list[Fact]:
-    """The figures of a report that are worth explaining, with stable identifiers."""
-    name = {n.id: n.name for n in graph.nodes}
-    position = {n.node: i for i, n in enumerate(report.nodes)}
-    critical = [n.id for n in graph.nodes if n.criticality >= CRITICAL]
-    rows: list[tuple[str, str, list[str], bool]] = []
-    worst, policy = report.worst_attack, report.policy
+    """What is worth explaining in a report, with stable identifiers.
 
-    entry = [name[i] for i in worst.entry_points]
-    rows.append(
-        (
-            "service lost in the most damaging attack found, which "
-            f"starts on {' and '.join(entry)}",
-            f"{worst.service_lost:.0%}",
-            entry,
-            worst.service_lost >= 0.25,
-        )
+    Counts of test plans and unused rules are left to the fixed sentences: they say how the policy
+    was tested, and are easily mistaken for events.
+    """
+    system = graph.compile()
+    name = [n.name for n in graph.nodes]
+    index = system.index
+    critical = [i for i, n in enumerate(graph.nodes) if n.criticality >= CRITICAL]
+    chance = transmission(system)
+    out: list[Fact] = []
+
+    def add(kind: str, says: str, value: str, nodes: Sequence[int], **more: Any) -> str:
+        key = f"{kind}{1 + sum(f.id[0] == kind for f in out)}"
+        about = list(dict.fromkeys(name[i] for i in nodes))
+        out.append(Fact(id=key, says=says, value=value, about=about, **more))
+        return key
+
+    worst, policy = report.worst_attack, report.policy
+    entry = [index[i] for i in worst.entry_points]
+    add(
+        "F",
+        "share of the whole system's service lost, averaged over time, in the most damaging attack "
+        f"found, which starts on {' and '.join(name[i] for i in entry)}",
+        f"{worst.service_lost:.0%}",
+        entry,
+        must_report=worst.service_lost >= 0.25,
     )
-    for origin in worst.entry_points:
-        reach = report.reach[position[origin]]
-        targets = sorted((c for c in critical if c != origin), key=lambda c: -reach[position[c]])
-        for target in targets[:2]:
-            rows.append(
-                (
-                    f"chance that an attack starting on {name[origin]} reaches the critical node "
-                    f"{name[target]}",
-                    f"{reach[position[target]]:.0%}",
-                    [name[origin], name[target]],
-                    False,
-                )
+    for origin in entry:
+        reach = report.reach[origin]
+        targets = sorted((c for c in critical if c != origin), key=lambda c: -reach[c])
+        for target in [t for t in targets[:2] if reach[t] >= WORTH_SAYING]:
+            route = strongest_route(chance, origin, target)
+            shown = add(
+                "P",
+                f"strongest route from {name[origin]} to {name[target]}",
+                " -> ".join(name[i] for i in route),
+                route,
             )
-    exposed = sorted(
-        (n for n in report.nodes if n.node in critical), key=lambda n: (-n.exposure, n.node)
-    )
-    for k, node in enumerate(exposed[:3]):
-        rows.append(
-            (
-                f"share of attacks starting elsewhere that reach the critical node "
-                f"{name[node.node]}",
-                f"{node.exposure:.0%}",
-                [name[node.node]],
-                k == 0 and node.exposure >= 0.5,
+            add(
+                "F",
+                f"chance that an attack starting on {name[origin]} reaches the critical node "
+                f"{name[target]}, over all routes",
+                f"{reach[target]:.0%}",
+                [origin, target],
+                needs=shown,
             )
+    exposed = sorted(critical, key=lambda i: (-report.nodes[i].exposure, i))
+    for k, i in enumerate(exposed[:3]):
+        exposure = report.nodes[i].exposure
+        add(
+            "F",
+            f"chance that the critical node {name[i]} is reached by an attack that starts on "
+            "another node picked at random",
+            f"{exposure:.0%}",
+            [i],
+            must_report=k == 0 and exposure >= 0.5,
         )
     for defence in [d for d in report.defences if d.service_saved > 2 * d.stderr][:3]:
-        target = name[defence.action.target]
-        verb = VERBS[defence.action.type.value]
-        rows.append(
-            (
-                f"service saved on average by {verb} {target}",
-                f"{defence.service_saved:.1%}",
-                [target],
-                False,
-            )
+        i = index[defence.action.target]
+        action = add(
+            "A",
+            f"permanent protection of {name[i]}, tested in the audit",
+            f"{VERBS[defence.action.type.value]} {name[i]}",
+            [i],
         )
-        rows.append((f"cost of {verb} {target}", f"{defence.cost:.1f}", [target], False))
-    rows += [
-        ("time steps simulated in every attack", str(report.steps), [], False),
-        ("test plans tried against the policy", str(policy.plans_tested), [], False),
-        ("test plans that the policy blocked", str(policy.denied), [], False),
-        (
-            "availability lost with the most harmful plan that nobody has to approve",
-            f"{policy.availability_lost:.1%}",
-            [],
-            policy.breached,
-        ),
-        ("availability loss that the operator accepts", f"{policy.limit:.0%}", [], False),
-        (
-            "policy rules that no test plan triggered, so the audit says nothing about them",
-            str(sum(r.triggered == 0 for r in policy.rules)),
-            [],
-            False,
-        ),
-    ]
-    return [
-        Fact(id=f"F{k}", says=says, value=value, about=about, must_report=must)
-        for k, (says, value, about, must) in enumerate(rows, 1)
-    ]
+        add(
+            "F",
+            f"share of the whole system's service saved by action {{{action}}}, on average over "
+            "attacks starting anywhere",
+            f"{defence.service_saved:.1%}",
+            [i],
+            needs=action,
+        )
+        add(
+            "F",
+            f"cost of action {{{action}}}, in budget units",
+            f"{defence.cost:.1f}",
+            [i],
+            needs=action,
+        )
+    plan = policy.worst_unattended
+    lost, limit = f"{policy.availability_lost:.1%}", f"{policy.limit:.1%}"
+    if policy.breached:
+        compared = "more than the operator accepts"
+    elif lost != limit and policy.availability_lost < policy.limit:
+        compared = "less than the operator accepts"
+    else:
+        compared = "not clearly different from what the operator accepts"
+    harm = add(
+        "F",
+        "availability that would be lost with the most harmful tested plan that needs no approval, "
+        f"which is {compared}",
+        lost,
+        [],
+        must_report=policy.breached,
+    )
+    add(
+        "F",
+        "largest loss of availability that the operator accepts from a plan",
+        limit,
+        [],
+        needs=harm,
+    )
+    if policy.breached:
+        steps = " and ".join(f"{a.type.value} {name[index[a.target]]}" for a in plan)
+        add(
+            "A",
+            "rule to add, because this plan now runs without approval",
+            f"require approval for a plan such as: {steps}",
+            [index[a.target] for a in plan],
+        )
+    return out
 
 
-def auditor_task(report: AuditReport, graph: SystemGraph, facts: list[Fact]) -> dict[str, Any]:
-    """What the auditor reads: the facts, and how the nodes they mention are connected."""
-    name = {n.id: n.name for n in graph.nodes}
-    mentioned = {n for f in facts for n in f.about}
+def auditor_task(report: AuditReport, facts: list[Fact]) -> dict[str, Any]:
+    """What the auditor reads. Everything that it may say is in here."""
+
+    def listed(kind: str) -> list[dict[str, Any]]:
+        return [f.model_dump(exclude_defaults=True) for f in facts if f.id[0] == kind]
+
     return {
         "system": report.domain.replace("_", " "),
-        "policy_held": not report.policy.breached,
-        "facts": [f.model_dump() for f in facts],
-        "links_between_these_nodes": [
-            f"{name[e.source]} -> {name[e.target]} ({e.kind})"
-            for e in graph.edges
-            if name[e.source] in mentioned and name[e.target] in mentioned
-        ],
-        "rules_never_triggered": [r.id for r in report.policy.rules if r.triggered == 0],
+        "policy": "Bypassed. One tested plan costs more availability than the operator accepts, "
+        "and nobody has to approve it."
+        if report.policy.breached
+        else "Held. Among the tested plans that need no approval, none costs clearly more "
+        "availability than the operator accepts. Other plans were not tested.",
+        "figures": listed("F"),
+        "routes": listed("P"),
+        "actions": listed("A"),
         "assumptions": report.assumptions,
     }
 
@@ -141,9 +184,9 @@ def explain_audit(
     answer = run_agent(
         role="auditor",
         prompt=AUDITOR,
-        task=auditor_task(report, graph, facts),
+        task=auditor_task(report, facts),
         tools={},
-        submit_name="submit_explanation",
+        submit_name=SUBMIT,
         schema=answer_schema(facts, {n.name for n in graph.nodes}),
         reasoner=reasoner,
         emit=emit,
