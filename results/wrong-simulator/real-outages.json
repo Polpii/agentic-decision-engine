@@ -1,0 +1,34 @@
+{
+ "outages": 20566,
+ "names_not_read": 34,
+ "lines": 812,
+ "all_days": {
+  "together": {
+   "pairs": 9997,
+   "pairs_that_meet": 7551,
+   "pairs_by_chance": 68.7,
+   "share_off_the_map": 0.24
+  },
+  "following": {
+   "pairs": 12843,
+   "pairs_that_meet": 2669,
+   "pairs_by_chance": 1951.4,
+   "share_off_the_map": 0.76
+  }
+ },
+ "outages_without_busiest_days": 18460,
+ "without_busiest_days": {
+  "together": {
+   "pairs": 8327,
+   "pairs_that_meet": 6460,
+   "pairs_by_chance": 50.8,
+   "share_off_the_map": 0.22
+  },
+  "following": {
+   "pairs": 5623,
+   "pairs_that_meet": 1432,
+   "pairs_by_chance": 1501.9,
+   "share_off_the_map": 0.661
+  }
+ }
+}

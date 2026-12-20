@@ -64,7 +64,7 @@ list of known causes is then enough whenever the cause is on the list.
 Development 70000 to 70999, judged once on 80000 to 80039. Part 2 is developed on 71000 to 71999 and
 judged once on 90000 to 90039.
 
-## Part 1b, written before the result of part 1 was known
+## Part 1b, written after the development runs of part 1 and before its judgement was known
 
 `unforeseen` only knows two families, which makes it easy to beat. A fairer classical rival tries
 every cause of a small language: *nodes that are (failed, isolated, being restored) raise the failure

@@ -2,7 +2,7 @@
 
 The plan, the arms and the marks are in docs/wrong-simulator.md.
 
-Usage: python research/wrong_simulator.py [development | judgement]
+Usage: python research/wrong_simulator.py PART, where PART is a key of ``SEEDS``
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_name, "1")  # one thread per worker, before numpy is loaded
 
 import numpy as np
-from incidents import FAMILIES, Fit, calibrated, learn, neighbours, past_incidents
+from incidents import FAMILIES, Fit, calibrated, learn, neighbours, past_incidents, search
 from scipy.stats import t as student
 
 from adie.core.mechanism import Mechanism
@@ -28,7 +28,12 @@ from adie.environments import ENVIRONMENTS
 from adie.runtime.mission import Mission, MissionConfig
 
 OUT = Path(__file__).parents[1] / "results" / "wrong-simulator"
-SEEDS = {"development": (70_000, 10), "judgement": (80_000, 40)}
+SEEDS = {
+    "development": (70_000, 10),
+    "judgement": (80_000, 40),
+    "search-development": (70_100, 6),
+    "search-judgement": (81_000, 40),
+}
 UNCERTAINTY = 0.4
 #: Strength per error and level. The first two were set on development seeds.
 LEVELS = {
@@ -122,6 +127,30 @@ def run(job: tuple[str, int, str, int]) -> dict[str, object]:
     return row | {k: mission(config, truth, *v).loss for k, v in beliefs.items()}
 
 
+def run_search(job: tuple[str, int, str, int]) -> dict[str, object]:
+    """Part 1b: the same question for a systematic search."""
+    error, level, environment, seed = job
+    config = MissionConfig(environment=environment, uncertainty=UNCERTAINTY, seed=seed)
+    start = Mission(config)
+    system, usual = start.world.system, start.estimate
+    truth = true_cause(error, level, system, seed)
+    data = past_incidents(config, truth)
+    fit, others = Fit(usual, data), [f for f in FAMILIES if f != error]
+    _, second = learn(usual, data, others)
+    found, best = search(usual, start.graph, data, others)
+    row: dict[str, object] = {
+        "error": error,
+        "level": level,
+        "environment": environment,
+        "seed": seed,
+        "found": found,
+        "unforeseen": mission(config, truth, calibrated(fit, second), second).loss,
+        "search": mission(config, truth, calibrated(fit, best), best).loss,
+        "informed": mission(config, truth, calibrated(fit, truth), truth).loss,
+    }
+    return row
+
+
 def extra_share(config: MissionConfig, system: CompiledSystem, truth: Mechanism) -> float:
     """Share of failures caused by the extra cause when nobody acts, from the true hazards."""
     data = past_incidents(config, truth, count=40, act=False)
@@ -131,7 +160,7 @@ def extra_share(config: MissionConfig, system: CompiledSystem, truth: Mechanism)
     return float((events * extra).sum() / max((events * (fit.mapped + extra)).sum(), 1e-9))
 
 
-ARMS = ("waiting", "naive", "calibrated", "unforeseen", "library", "informed")
+ARMS = ("waiting", "naive", "calibrated", "unforeseen", "library", "search", "informed")
 
 
 def gaps(rows: list[dict[str, object]], arm: str, reference: str = "informed") -> np.ndarray:
@@ -140,22 +169,24 @@ def gaps(rows: list[dict[str, object]], arm: str, reference: str = "informed") -
 
 def report(rows: list[dict[str, object]]) -> str:
     """Mean loss per arm, and what is lost to ``informed``: mean, 95% interval and p-value."""
-    lines = [f"{'':10}{'share':>6}" + "".join(f"{a:>12}" for a in ARMS)]
+    arms = [a for a in ARMS if a in rows[0]]
+    losers = [a for a in arms if a not in ("waiting", "informed")]
+    lines = [f"{'':10}{'share':>6}" + "".join(f"{a:>12}" for a in arms)]
     cases = sorted({(str(r["error"]), int(str(r["level"]))) for r in rows})
     tests = []
     for error, level in cases:
         part = [r for r in rows if r["error"] == error and int(str(r["level"])) == level]
-        share = np.mean([float(str(r["extra_share"])) for r in part])
-        means = [np.mean([float(str(r[a])) for r in part]) for a in ARMS]
+        share = np.mean([float(str(r.get("extra_share", 0))) for r in part])
+        means = [np.mean([float(str(r[a])) for r in part]) for a in arms]
         lines.append(f"{error:8}{level:2}{share:6.2f}" + "".join(f"{m:12.4f}" for m in means))
-        for arm in ARMS[1:-1]:
+        for arm in losers:
             x = gaps(part, arm)
             error_of_mean = x.std(ddof=1) / len(x) ** 0.5
             half = student.ppf(0.975, len(x) - 1) * error_of_mean
             p = 2 * student.sf(abs(x.mean()) / max(error_of_mean, 1e-12), len(x) - 1)
             tests.append((error, level, arm, x.mean(), half, p))
     lines.append("\nLoss above informed, with Holm correction over the nine cases of an arm")
-    for arm in ARMS[1:-1]:
+    for arm in losers:
         mine = [t for t in tests if t[2] == arm]
         ranked = sorted((t for t in mine if t[1] > 0), key=lambda t: t[5])
         adjusted, worst = {}, 0.0
@@ -173,7 +204,8 @@ def main(part: str, cases: list[tuple[str, int]] | None = None) -> list[dict[str
     cases = cases or [(e, k) for e in LEVELS for k in (1, 2, 3)] + [("storm", 0)]
     jobs = [(e, k, env, first + s) for e, k in cases for s in range(count) for env in ENVIRONMENTS]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) * 5 // 8)) as pool:
-        rows = list(pool.map(run, jobs, chunksize=2))
+        work = run_search if part.startswith("search") else run
+        rows = list(pool.map(work, jobs, chunksize=2))
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / f"{part}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")

@@ -23,11 +23,12 @@ class Mechanism:
     rate: np.ndarray  # chance per step that each group is struck
     impact: np.ndarray  # hazard of the members of a struck group
     rebound: np.ndarray  # [isolated node, neighbour], hazard while the first is isolated
+    strain: np.ndarray  # [node being restored, other node], hazard during the repair
 
     @classmethod
     def none(cls, n: int) -> Mechanism:
         square, empty = np.zeros((n, n), F32), np.zeros(0, F32)
-        return cls(square, np.zeros((0, n), F32), empty, empty, square)
+        return cls(square, np.zeros((0, n), F32), empty, empty, square, square)
 
     @property
     def groups(self) -> int:
@@ -42,6 +43,9 @@ class Mechanism:
         if self.rebound.any():
             isolated = (effects.flow < 1).astype(F32)
             total = total + np.matmul(isolated, self.rebound)
+        if self.strain.any():
+            repaired = (effects.recovery > 0).astype(F32)
+            total = total + np.matmul(repaired, self.strain)
         if self.groups:
             total = total + np.matmul(strikes * self.impact.astype(F32), self.members)
         return total.astype(F32)

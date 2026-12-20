@@ -7,13 +7,15 @@ Hazards add up, so each failure is shared between its possible causes in proport
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, replace
+from functools import partial
 
 import numpy as np
 
 from adie.core.interventions import Action, ActionType
 from adie.core.mechanism import Mechanism
-from adie.core.model import F32, CompiledSystem
+from adie.core.model import F32, CompiledSystem, SystemGraph
 from adie.core.rng import stream
 from adie.core.world import World
 from adie.environments import ENVIRONMENTS
@@ -34,6 +36,7 @@ class Incidents:
     before: np.ndarray  # failed at the start of the step
     after: np.ndarray  # failed at its end
     isolated: np.ndarray
+    restored: np.ndarray
     known: np.ndarray  # failures that the review explains, such as a faulty deployment
 
     def part(self, keep: np.ndarray) -> Incidents:
@@ -52,7 +55,7 @@ def past_incidents(
     env, scenario = ENVIRONMENTS[config.environment], config.scenario()
     entry = [n.id for n in scenario.graph.nodes if n.kind in env.entry_kinds]
     shape = (count, config.steps, len(scenario.graph.nodes))
-    out = Incidents(*(np.zeros(shape, t) for t in (np.int8, np.int8, bool, bool)))
+    out = Incidents(*(np.zeros(shape, t) for t in (np.int8, np.int8, bool, bool, bool)))
     for k in range(count):
         rng = stream(config.seed, "incident", k)
         start = rng.choice(len(entry), len(scenario.initial_failures), replace=False)
@@ -78,7 +81,9 @@ def past_incidents(
                     [Action(type=a, target=ids[i]) for a, i in zip(kinds, down, strict=False)]
                 )
             out.before[k, t] = world.state.failed
-            out.isolated[k, t] = world.current_effects().flow < 1
+            effects = world.current_effects()
+            out.isolated[k, t] = effects.flow < 1
+            out.restored[k, t] = effects.recovery > 0
             for shock in world.advance():
                 out.known[k, t, [world.system.index[x] for x in shock.targets]] = True
             out.after[k, t] = world.state.failed
@@ -107,7 +112,8 @@ class Fit:
     def unmapped(self, m: Mechanism) -> np.ndarray:
         """Hazard of unmapped links and rebounds, without strikes."""
         rebound = self.data.isolated.astype(float) @ m.rebound
-        return ((self.source @ m.links) * self.flow + rebound) * self.scale
+        strain = self.data.restored.astype(float) @ m.strain
+        return ((self.source @ m.links) * self.flow + rebound + strain) * self.scale
 
     def log_likelihood(self, rates: np.ndarray, m: Mechanism) -> float:
         base = self.mapped * rates + self.unmapped(m)
@@ -254,3 +260,81 @@ def learn(system: CompiledSystem, data: Incidents, families: list[str]) -> tuple
     if gains[best] < MIN_GAIN:
         return "none", none
     return best, FAMILIES[best](Fit(system, data))
+
+
+#: What a node does, and the part of a mechanism that carries its effect on others.
+TRIGGERS = {"failed": "links", "isolated": "rebound", "restored": "strain"}
+
+
+def relations(system: CompiledSystem, graph: SystemGraph) -> dict[str, np.ndarray]:
+    feeds = ((system.edge_hazard > 0) | (system.dependency > 0)).astype(float)
+    out = {
+        "itself": np.eye(system.n),
+        "what it feeds": feeds,
+        "what feeds it": feeds.T,
+        "any neighbour": neighbours(system).astype(float),
+        "everyone": 1 - np.eye(system.n),
+    }
+    for name in ("kind", "layer", "group"):
+        values = [getattr(node, name) for node in graph.nodes]
+        same = [[a is not None and a == b for b in values] for a in values]
+        out[f"same {name}"] = np.array(same, float) * (1 - np.eye(system.n))
+    return out
+
+
+def language(system: CompiledSystem, graph: SystemGraph) -> dict[str, tuple[str, np.ndarray]]:
+    """Every cause of the language: the trigger, and who feels it."""
+    kinds = [node.kind for node in graph.nodes]
+    targets = {"any node": np.ones(system.n)} | {
+        f"a {k}": np.array([float(x == k) for x in kinds]) for k in dict.fromkeys(kinds)
+    }
+    return {
+        f"{trigger} -> {relation} -> {target}": (trigger, matrix * mask)
+        for trigger in TRIGGERS
+        for relation, matrix in relations(system, graph).items()
+        for target, mask in targets.items()
+        if not (trigger == "failed" and relation == "itself")  # a failed node cannot fail
+        if (matrix * mask).any()
+    }
+
+
+def learn_sentence(fit: Fit, trigger: str, matrix: np.ndarray, rounds: int = 25) -> Mechanism:
+    """One strength for one cause of the language."""
+    if trigger == "failed":
+        reached = (fit.source @ matrix) * fit.flow * fit.scale
+    else:
+        reached = (getattr(fit.data, trigger).astype(float) @ matrix) * fit.scale
+    exposure = np.where(fit.watched, reached, 0).sum() + 5.0
+    c = 0.05
+    for _ in range(rounds):
+        c = c * (fit.share(fit.mapped + c * reached) * reached).sum() / exposure
+    none = Mechanism.none(fit.system.n)
+    return replace(none, **{TRIGGERS[trigger]: (c * matrix).astype(F32)})
+
+
+def search(
+    system: CompiledSystem, graph: SystemGraph, data: Incidents, families: list[str]
+) -> tuple[str, Mechanism]:
+    """The best of the language and of ``families``, or none. Same test as :func:`learn`."""
+    half = np.arange(len(data.before)) % 2 == 0
+    folds = [(data.part(half), data.part(~half)), (data.part(~half), data.part(half))]
+    fits = [(Fit(system, train), Fit(system, test)) for train, test in folds]
+    none = Mechanism.none(system.n)
+    sentences = language(system, graph)
+    makers: dict[str, Callable[[Fit], Mechanism]] = {f: FAMILIES[f] for f in families}
+    for name, (trigger, matrix) in sentences.items():
+        makers[name] = partial(learn_sentence, trigger=trigger, matrix=matrix)
+
+    def held_out(make: Callable[[Fit], Mechanism] | None) -> float:
+        total = 0.0
+        for train, test in fits:
+            m = make(train) if make else none
+            total += test.log_likelihood(train.rates(m, rounds=12), m)
+        return total
+
+    reference = held_out(None)
+    gains = {name: held_out(make) - reference for name, make in makers.items()}
+    best = max(gains, key=lambda name: gains[name])
+    if gains[best] < MIN_GAIN + np.log(len(makers)):  # many tries find something by luck
+        return "none", none
+    return best, makers[best](Fit(system, data))

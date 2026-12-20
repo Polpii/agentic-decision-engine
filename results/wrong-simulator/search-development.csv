@@ -1,0 +1,181 @@
+error,level,environment,seed,found,unforeseen,search,informed
+storm,1,cybersecurity,70100,failed -> what it feeds -> any node,0.348386,0.297604,0.30232
+storm,1,supply_chain,70100,failed -> everyone -> any node,0.278474,0.30793,0.293597
+storm,1,infrastructure,70100,restored -> same kind -> any node,0.443697,0.44431,0.443973
+storm,1,cybersecurity,70101,none,0.202438,0.202438,0.171858
+storm,1,supply_chain,70101,isolated -> everyone -> any node,0.210553,0.322689,0.326354
+storm,1,infrastructure,70101,isolated -> everyone -> any node,0.276985,0.264897,0.260469
+storm,1,cybersecurity,70102,failed -> what feeds it -> any node,0.359513,0.338507,0.300536
+storm,1,supply_chain,70102,failed -> everyone -> any node,0.231718,0.22314,0.221704
+storm,1,infrastructure,70102,none,0.441211,0.441211,0.449396
+storm,1,cybersecurity,70103,failed -> everyone -> a database,0.362962,0.367167,0.368668
+storm,1,supply_chain,70103,isolated -> everyone -> any node,0.326602,0.314533,0.314533
+storm,1,infrastructure,70103,isolated -> everyone -> any node,0.224511,0.226198,0.180263
+storm,1,cybersecurity,70104,isolated -> any neighbour -> a database,0.284471,0.199589,0.271379
+storm,1,supply_chain,70104,restored -> everyone -> any node,0.250873,0.261997,0.236629
+storm,1,infrastructure,70104,isolated -> everyone -> any node,0.217894,0.215318,0.198434
+storm,1,cybersecurity,70105,none,0.127115,0.127115,0.109285
+storm,1,supply_chain,70105,failed -> everyone -> any node,0.240956,0.220961,0.262324
+storm,1,infrastructure,70105,restored -> itself -> any node,0.18898,0.243166,0.249266
+storm,2,cybersecurity,70100,isolated -> everyone -> any node,0.312983,0.381466,0.318076
+storm,2,supply_chain,70100,isolated -> everyone -> any node,0.377194,0.32408,0.295998
+storm,2,infrastructure,70100,isolated -> everyone -> any node,0.437017,0.429076,0.458097
+storm,2,cybersecurity,70101,none,0.344423,0.344423,0.430243
+storm,2,supply_chain,70101,isolated -> everyone -> any node,0.369427,0.339346,0.415472
+storm,2,infrastructure,70101,isolated -> everyone -> any node,0.299589,0.321738,0.248757
+storm,2,cybersecurity,70102,failed -> everyone -> any node,0.513442,0.53522,0.509736
+storm,2,supply_chain,70102,restored -> everyone -> any node,0.29343,0.290263,0.311713
+storm,2,infrastructure,70102,isolated -> everyone -> any node,0.549221,0.505593,0.505593
+storm,2,cybersecurity,70103,isolated -> everyone -> any node,0.375044,0.362531,0.322081
+storm,2,supply_chain,70103,isolated -> everyone -> any node,0.328228,0.314533,0.350979
+storm,2,infrastructure,70103,isolated -> everyone -> any node,0.236649,0.187946,0.188489
+storm,2,cybersecurity,70104,none,0.204451,0.204451,0.267193
+storm,2,supply_chain,70104,isolated -> everyone -> any node,0.250873,0.228278,0.236629
+storm,2,infrastructure,70104,isolated -> everyone -> any node,0.221286,0.205945,0.224703
+storm,2,cybersecurity,70105,isolated -> everyone -> any node,0.351317,0.329493,0.159843
+storm,2,supply_chain,70105,failed -> everyone -> any node,0.354762,0.363833,0.372569
+storm,2,infrastructure,70105,isolated -> everyone -> any node,0.325916,0.420539,0.318683
+storm,3,cybersecurity,70100,isolated -> everyone -> any node,0.497273,0.505754,0.48165
+storm,3,supply_chain,70100,isolated -> everyone -> any node,0.462969,0.413748,0.438832
+storm,3,infrastructure,70100,isolated -> everyone -> any node,0.576703,0.581399,0.561721
+storm,3,cybersecurity,70101,isolated -> everyone -> any node,0.508796,0.497926,0.567877
+storm,3,supply_chain,70101,isolated -> everyone -> any node,0.430186,0.403227,0.422178
+storm,3,infrastructure,70101,isolated -> everyone -> any node,0.397916,0.39579,0.387139
+storm,3,cybersecurity,70102,isolated -> everyone -> any node,0.579385,0.58455,0.615667
+storm,3,supply_chain,70102,isolated -> everyone -> any node,0.3964,0.371105,0.374638
+storm,3,infrastructure,70102,isolated -> everyone -> any node,0.590235,0.580021,0.576398
+storm,3,cybersecurity,70103,isolated -> everyone -> any node,0.523033,0.483016,0.47021
+storm,3,supply_chain,70103,isolated -> everyone -> any node,0.489584,0.419995,0.433404
+storm,3,infrastructure,70103,isolated -> everyone -> any node,0.55019,0.545497,0.553667
+storm,3,cybersecurity,70104,isolated -> everyone -> any node,0.346646,0.315002,0.324701
+storm,3,supply_chain,70104,isolated -> everyone -> any node,0.395737,0.346213,0.328442
+storm,3,infrastructure,70104,isolated -> everyone -> any node,0.324943,0.315329,0.320503
+storm,3,cybersecurity,70105,isolated -> everyone -> any node,0.3149,0.360025,0.366017
+storm,3,supply_chain,70105,isolated -> everyone -> any node,0.311821,0.441241,0.337321
+storm,3,infrastructure,70105,isolated -> everyone -> any node,0.504471,0.456612,0.439215
+remote,1,cybersecurity,70100,failed -> everyone -> a database,0.328146,0.317167,0.310041
+remote,1,supply_chain,70100,failed -> everyone -> any node,0.246064,0.282926,0.282571
+remote,1,infrastructure,70100,none,0.256797,0.256797,0.263241
+remote,1,cybersecurity,70101,failed -> what it feeds -> a workstation,0.446732,0.235758,0.350555
+remote,1,supply_chain,70101,failed -> everyone -> any node,0.340582,0.357553,0.290069
+remote,1,infrastructure,70101,failed -> everyone -> any node,0.278336,0.278818,0.299465
+remote,1,cybersecurity,70102,failed -> everyone -> any node,0.391102,0.346096,0.417744
+remote,1,supply_chain,70102,failed -> everyone -> any node,0.218275,0.233318,0.214198
+remote,1,infrastructure,70102,failed -> everyone -> any node,0.500041,0.368042,0.342393
+remote,1,cybersecurity,70103,failed -> everyone -> any node,0.372065,0.357755,0.245
+remote,1,supply_chain,70103,failed -> everyone -> any node,0.371072,0.397707,0.373666
+remote,1,infrastructure,70103,none,0.197264,0.197264,0.247446
+remote,1,cybersecurity,70104,isolated -> any neighbour -> a database,0.260896,0.260896,0.222639
+remote,1,supply_chain,70104,failed -> everyone -> any node,0.251366,0.27425,0.259404
+remote,1,infrastructure,70104,none,0.217894,0.217894,0.210405
+remote,1,cybersecurity,70105,none,0.215131,0.215131,0.143796
+remote,1,supply_chain,70105,failed -> everyone -> any node,0.288565,0.272546,0.277502
+remote,1,infrastructure,70105,none,0.179811,0.179811,0.304819
+remote,2,cybersecurity,70100,failed -> everyone -> a database,0.265777,0.270763,0.374219
+remote,2,supply_chain,70100,failed -> everyone -> any node,0.296691,0.294479,0.30817
+remote,2,infrastructure,70100,failed -> everyone -> any node,0.302182,0.298826,0.308832
+remote,2,cybersecurity,70101,failed -> everyone -> any node,0.514817,0.400032,0.284636
+remote,2,supply_chain,70101,failed -> everyone -> any node,0.372316,0.391322,0.314658
+remote,2,infrastructure,70101,failed -> everyone -> any node,0.291628,0.246553,0.307475
+remote,2,cybersecurity,70102,failed -> everyone -> a control,0.511414,0.545205,0.45347
+remote,2,supply_chain,70102,failed -> everyone -> any node,0.228004,0.253987,0.251788
+remote,2,infrastructure,70102,failed -> everyone -> any node,0.537067,0.543302,0.465244
+remote,2,cybersecurity,70103,failed -> everyone -> any node,0.437764,0.443209,0.363844
+remote,2,supply_chain,70103,failed -> everyone -> a component,0.403875,0.400508,0.36979
+remote,2,infrastructure,70103,failed -> everyone -> any node,0.232312,0.267265,0.227583
+remote,2,cybersecurity,70104,failed -> everyone -> any node,0.322634,0.316088,0.272428
+remote,2,supply_chain,70104,failed -> everyone -> any node,0.30005,0.343393,0.332839
+remote,2,infrastructure,70104,failed -> everyone -> any node,0.312273,0.294929,0.221994
+remote,2,cybersecurity,70105,failed -> everyone -> a database,0.170462,0.223323,0.210509
+remote,2,supply_chain,70105,failed -> everyone -> any node,0.259214,0.287584,0.269631
+remote,2,infrastructure,70105,failed -> everyone -> any node,0.38461,0.511386,0.490608
+remote,3,cybersecurity,70100,failed -> everyone -> any node,0.508914,0.449589,0.489427
+remote,3,supply_chain,70100,storm,0.549296,0.549296,0.550981
+remote,3,infrastructure,70100,failed -> everyone -> any node,0.492192,0.406576,0.543026
+remote,3,cybersecurity,70101,failed -> everyone -> any node,0.667539,0.645283,0.686676
+remote,3,supply_chain,70101,storm,0.519978,0.519978,0.511093
+remote,3,infrastructure,70101,failed -> everyone -> any node,0.366974,0.325467,0.304081
+remote,3,cybersecurity,70102,failed -> everyone -> any node,0.536239,0.46594,0.473505
+remote,3,supply_chain,70102,failed -> everyone -> any node,0.467092,0.318583,0.295393
+remote,3,infrastructure,70102,failed -> everyone -> any node,0.555035,0.531889,0.504999
+remote,3,cybersecurity,70103,failed -> everyone -> any node,0.517965,0.530832,0.518536
+remote,3,supply_chain,70103,failed -> everyone -> any node,0.493464,0.450139,0.466384
+remote,3,infrastructure,70103,storm,0.483413,0.483413,0.515601
+remote,3,cybersecurity,70104,failed -> same layer -> any node,0.433173,0.399951,0.419876
+remote,3,supply_chain,70104,storm,0.361263,0.361263,0.379012
+remote,3,infrastructure,70104,storm,0.616426,0.616426,0.360811
+remote,3,cybersecurity,70105,failed -> everyone -> any node,0.492574,0.420051,0.307813
+remote,3,supply_chain,70105,storm,0.412927,0.412927,0.321547
+remote,3,infrastructure,70105,storm,0.447412,0.447412,0.468346
+rebound,1,cybersecurity,70100,isolated -> any neighbour -> any node,0.40495,0.336867,0.247943
+rebound,1,supply_chain,70100,isolated -> any neighbour -> any node,0.333248,0.264955,0.275403
+rebound,1,infrastructure,70100,isolated -> any neighbour -> any node,0.280813,0.24718,0.24718
+rebound,1,cybersecurity,70101,isolated -> any neighbour -> any node,0.59299,0.202476,0.202476
+rebound,1,supply_chain,70101,isolated -> any neighbour -> any node,0.371185,0.323501,0.334414
+rebound,1,infrastructure,70101,isolated -> any neighbour -> any node,0.334571,0.264999,0.250251
+rebound,1,cybersecurity,70102,isolated -> any neighbour -> any node,0.485189,0.439662,0.380555
+rebound,1,supply_chain,70102,isolated -> any neighbour -> any node,0.190169,0.221704,0.221704
+rebound,1,infrastructure,70102,isolated -> any neighbour -> any node,0.356749,0.439755,0.439755
+rebound,1,cybersecurity,70103,isolated -> any neighbour -> any node,0.437298,0.370817,0.37515
+rebound,1,supply_chain,70103,isolated -> any neighbour -> any node,0.380752,0.328228,0.312908
+rebound,1,infrastructure,70103,isolated -> any neighbour -> any node,0.190398,0.24699,0.24699
+rebound,1,cybersecurity,70104,isolated -> any neighbour -> any node,0.486229,0.200249,0.200249
+rebound,1,supply_chain,70104,isolated -> any neighbour -> any node,0.242713,0.236629,0.236629
+rebound,1,infrastructure,70104,isolated -> any neighbour -> any node,0.217107,0.220498,0.220498
+rebound,1,cybersecurity,70105,isolated -> any neighbour -> any node,0.493421,0.191915,0.191915
+rebound,1,supply_chain,70105,isolated -> any neighbour -> any node,0.261201,0.260472,0.260472
+rebound,1,infrastructure,70105,isolated -> any neighbour -> any node,0.357615,0.179671,0.179671
+rebound,2,cybersecurity,70100,isolated -> any neighbour -> any node,0.525943,0.301929,0.316225
+rebound,2,supply_chain,70100,isolated -> any neighbour -> any node,0.298783,0.280077,0.280077
+rebound,2,infrastructure,70100,isolated -> any neighbour -> any node,0.268383,0.255624,0.255624
+rebound,2,cybersecurity,70101,isolated -> any neighbour -> any node,0.649969,0.202476,0.207079
+rebound,2,supply_chain,70101,isolated -> any neighbour -> any node,0.362563,0.323444,0.323444
+rebound,2,infrastructure,70101,isolated -> any neighbour -> any node,0.389171,0.242604,0.238788
+rebound,2,cybersecurity,70102,isolated -> any neighbour -> any node,0.4558,0.363595,0.315038
+rebound,2,supply_chain,70102,isolated -> any neighbour -> any node,0.251804,0.175236,0.21774
+rebound,2,infrastructure,70102,isolated -> any neighbour -> any node,0.390532,0.318273,0.3462
+rebound,2,cybersecurity,70103,isolated -> any neighbour -> any node,0.406385,0.369374,0.386639
+rebound,2,supply_chain,70103,isolated -> any neighbour -> any node,0.369979,0.373307,0.361673
+rebound,2,infrastructure,70103,isolated -> any neighbour -> any node,0.262153,0.171253,0.171253
+rebound,2,cybersecurity,70104,isolated -> any neighbour -> any node,0.446078,0.188884,0.195389
+rebound,2,supply_chain,70104,isolated -> any neighbour -> any node,0.241832,0.242713,0.242713
+rebound,2,infrastructure,70104,isolated -> any neighbour -> any node,0.222394,0.220498,0.21479
+rebound,2,cybersecurity,70105,isolated -> any neighbour -> any node,0.365379,0.291212,0.291212
+rebound,2,supply_chain,70105,isolated -> any neighbour -> any node,0.318353,0.221997,0.221997
+rebound,2,infrastructure,70105,isolated -> any neighbour -> any node,0.447167,0.245105,0.245105
+rebound,3,cybersecurity,70100,isolated -> any neighbour -> any node,0.472248,0.254953,0.349479
+rebound,3,supply_chain,70100,isolated -> any neighbour -> any node,0.303966,0.280077,0.280077
+rebound,3,infrastructure,70100,isolated -> any neighbour -> any node,0.292241,0.271105,0.255624
+rebound,3,cybersecurity,70101,storm,0.563134,0.563134,0.202476
+rebound,3,supply_chain,70101,isolated -> any neighbour -> any node,0.314445,0.323444,0.305697
+rebound,3,infrastructure,70101,isolated -> any neighbour -> any node,0.343204,0.254666,0.27278
+rebound,3,cybersecurity,70102,isolated -> any neighbour -> any node,0.540376,0.423482,0.351945
+rebound,3,supply_chain,70102,isolated -> any neighbour -> any node,0.186229,0.21774,0.21774
+rebound,3,infrastructure,70102,isolated -> any neighbour -> any node,0.415519,0.318676,0.439755
+rebound,3,cybersecurity,70103,storm,0.330404,0.330404,0.38735
+rebound,3,supply_chain,70103,isolated -> any neighbour -> any node,0.479703,0.328228,0.314533
+rebound,3,infrastructure,70103,isolated -> any neighbour -> any node,0.256308,0.173911,0.220708
+rebound,3,cybersecurity,70104,isolated -> any neighbour -> any node,0.510238,0.188884,0.188884
+rebound,3,supply_chain,70104,isolated -> any neighbour -> any node,0.233565,0.232556,0.242713
+rebound,3,infrastructure,70104,isolated -> any neighbour -> any node,0.183302,0.220498,0.220498
+rebound,3,cybersecurity,70105,storm,0.386626,0.386626,0.20929
+rebound,3,supply_chain,70105,isolated -> any neighbour -> any node,0.263177,0.238976,0.238976
+rebound,3,infrastructure,70105,isolated -> any neighbour -> any node,0.339101,0.245105,0.245105
+storm,0,cybersecurity,70100,failed -> what it feeds -> any node,0.293675,0.252832,0.293675
+storm,0,supply_chain,70100,none,0.290081,0.290081,0.290081
+storm,0,infrastructure,70100,none,0.248339,0.248339,0.248339
+storm,0,cybersecurity,70101,none,0.202438,0.202438,0.202438
+storm,0,supply_chain,70101,failed -> everyone -> any node,0.245859,0.236447,0.245859
+storm,0,infrastructure,70101,none,0.26369,0.26369,0.26369
+storm,0,cybersecurity,70102,failed -> what feeds it -> any node,0.359513,0.425758,0.359513
+storm,0,supply_chain,70102,failed -> everyone -> any node,0.221704,0.244484,0.221704
+storm,0,infrastructure,70102,none,0.360881,0.360881,0.360881
+storm,0,cybersecurity,70103,failed -> everyone -> any node,0.361691,0.352845,0.361691
+storm,0,supply_chain,70103,none,0.312908,0.312908,0.312908
+storm,0,infrastructure,70103,none,0.238503,0.238503,0.238503
+storm,0,cybersecurity,70104,isolated -> any neighbour -> a database,0.260896,0.266232,0.260896
+storm,0,supply_chain,70104,restored -> everyone -> any node,0.236629,0.238903,0.236629
+storm,0,infrastructure,70104,none,0.210055,0.210055,0.210055
+storm,0,cybersecurity,70105,none,0.117601,0.117601,0.117601
+storm,0,supply_chain,70105,failed -> everyone -> any node,0.260472,0.244453,0.253623
+storm,0,infrastructure,70105,none,0.230756,0.230756,0.230756
