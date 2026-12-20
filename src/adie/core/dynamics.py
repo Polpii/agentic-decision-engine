@@ -33,11 +33,18 @@ def failure_probability(
     edge_hazard: np.ndarray | None = None,
     hazard_scale: float | np.ndarray = 1.0,
     edge_scale: float | np.ndarray = 1.0,
+    extra: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Probability that each healthy node fails during the next step."""
+    """Probability that each healthy node fails during the next step.
+
+    ``extra`` is hazard from causes that are not on the map, see :mod:`adie.core.mechanism`.
+    """
     edges = system.edge_hazard if edge_hazard is None else edge_hazard
     pressure = np.matmul(failed * effects.flow, edges) * effects.flow * F32(edge_scale)
-    total = (system.hazard * F32(hazard_scale) + pressure) * system.vulnerability * effects.hazard
+    inside = system.hazard * F32(hazard_scale) + pressure
+    if extra is not None:
+        inside = inside + extra
+    total = inside * system.vulnerability * effects.hazard
     if system.load_coupling:
         total = total * (1 + F32(system.load_coupling) * np.matmul(failed, system.peers))
     return -np.expm1(-total)
@@ -52,6 +59,7 @@ def step(
     edge_hazard: np.ndarray | None = None,
     hazard_scale: float | np.ndarray = 1.0,
     edge_scale: float | np.ndarray = 1.0,
+    extra: np.ndarray | None = None,
 ) -> State:
     """Advance one step.
 
@@ -66,6 +74,7 @@ def step(
         edge_hazard=edge_hazard,
         hazard_scale=hazard_scale,
         edge_scale=edge_scale,
+        extra=extra,
     )
     p_recover = np.minimum(system.recovery + effects.recovery, F32(0.95))
     failed = np.where(state.failed > 0, uniforms >= p_recover, uniforms < p_fail).astype(F32)

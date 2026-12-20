@@ -9,6 +9,7 @@ import numpy as np
 
 from adie.core.dynamics import State, step
 from adie.core.interventions import Action, Persistent, PlanEffects, plan_cost, plan_key
+from adie.core.mechanism import Mechanism
 from adie.core.model import F32, CompiledSystem
 from adie.core.objective import ObjectiveWeights, cvar
 from adie.core.rng import stream
@@ -89,6 +90,7 @@ class PlanSimulator:
         seed: int,
         hazard_scale: float = 1.0,
         edge_scale: float = 1.0,
+        mechanism: Mechanism | None = None,
     ) -> None:
         self.system = system
         self.belief = belief.astype(F32)
@@ -102,6 +104,7 @@ class PlanSimulator:
         self.seed = seed
         self.hazard_scale = hazard_scale
         self.edge_scale = edge_scale
+        self.mechanism = mechanism
         self.rollouts = 0
         self._cache: dict[tuple[tuple[str, ...], int, str], PlanEvaluation] = {}
         self._noise: dict[tuple[int, str], tuple[np.ndarray, np.ndarray, np.ndarray]] = {}
@@ -151,15 +154,24 @@ class PlanSimulator:
             return (x @ system.weight).swapaxes(0, 1).reshape(c, n_sims)
 
         lift = (None, slice(None), None, slice(None))  # (plan, n) -> (ensemble, plan, sim, n)
+        strikes = None
+        if self.mechanism:
+            shape = (self.horizon, ENSEMBLE, 1, n_sims // ENSEMBLE, self.mechanism.groups)
+            draws = stream(self.seed, "strikes", channel, n_sims).random(shape, F32)
+            strikes = self.mechanism.strikes(draws)
         for t in range(self.horizon):
+            now, extra = effects.at(t).reshape(lift), None
+            if self.mechanism and strikes is not None:
+                extra = self.mechanism.hazard(state.failed, now, strikes[t])
             state = step(
                 system,
                 state,
-                effects.at(t).reshape(lift),
+                now,
                 uniforms[t],
                 edge_hazard=edges,
                 hazard_scale=self.hazard_scale,
                 edge_scale=self.edge_scale,
+                extra=extra,
             )
             risk[t], service[t] = per_sim(state.failed), per_sim(state.service)
             node += state.failed.mean(axis=(0, 2))

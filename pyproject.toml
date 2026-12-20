@@ -27,10 +27,12 @@ dependencies = [
 [project.optional-dependencies]
 anthropic = ["langchain-anthropic>=1.3"]
 ollama = ["langchain-ollama>=1.0"]
+openai = ["langchain-openai>=1.0"]
 browser = ["playwright>=1.50", "pytest>=9"]
 dev = [
   "langchain-anthropic>=1.3",
   "langchain-ollama>=1.0",
+  "langchain-openai>=1.0",
   "mypy>=1.19",
   "pytest>=9",
   "pytest-cov>=7",
@@ -61,7 +63,7 @@ ignore = ["S101", "S311", "RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S"]
-"research/value_of_information.py" = ["E402"]  # thread limits come before numpy
+"research/*.py" = ["E402"]  # thread limits come before numpy
 
 [tool.mypy]
 python_version = "3.12"
@@ -74,5 +76,5 @@ no_implicit_optional = true
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
-module = ["scipy.*", "networkx.*", "langchain_anthropic.*", "langchain_ollama.*"]
+module = ["scipy.*", "networkx.*", "langchain_anthropic.*", "langchain_ollama.*", "langchain_openai.*"]
 ignore_missing_imports = true

@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from adie.core.dynamics import State, failure_probability, step
 from adie.core.interventions import Action, ActionType, Effects, Persistent, PlanEffects
+from adie.core.mechanism import Mechanism
 from adie.core.model import F32, CompiledSystem, SystemGraph
 from adie.core.rng import stream
 
@@ -82,8 +83,11 @@ class World:
         epoch_len: int,
         uncertainty: float,
         seed: int,
+        mechanism: Mechanism | None = None,
     ) -> None:
         self.system = graph.compile()
+        self.mechanism = mechanism
+        self._strikes = stream(seed, "strikes")
         self.sensors = SensorModel.from_uncertainty(uncertainty)
         self.epoch_len = epoch_len
         self.shocks = sorted(shocks, key=lambda s: s.step)
@@ -122,13 +126,18 @@ class World:
         for s in struck:
             self.hazard_scale *= s.hazard_scale
             self.edge_scale *= s.edge_scale
+        effects, extra = self.current_effects(), None
+        if self.mechanism:
+            struck_groups = self.mechanism.strikes(self._strikes.random(self.mechanism.groups))
+            extra = self.mechanism.hazard(self.state.failed, effects, struck_groups)
         self.state = step(
             self.system,
             self.state,
-            self.current_effects(),
+            effects,
             self._uniforms[self.t],
             hazard_scale=self.hazard_scale,
             edge_scale=self.edge_scale,
+            extra=extra,
         )
         for s in struck:
             for target in s.targets:
@@ -158,9 +167,11 @@ class BeliefFilter:
     def __init__(self, system: CompiledSystem, sensors: SensorModel, prior: float = 0.05) -> None:
         self.system, self.sensors = system, sensors
         self.p = np.full(system.n, prior, F32)
+        self.mechanism: Mechanism | None = None
 
     def predict(self, effects: Effects) -> None:
-        p_fail = failure_probability(self.system, self.p, effects)
+        extra = self.mechanism.expected(self.p, effects) if self.mechanism else None
+        p_fail = failure_probability(self.system, self.p, effects, extra=extra)
         p_recover = np.minimum(self.system.recovery + effects.recovery, 0.95)
         self.p = (self.p * (1 - p_recover) + (1 - self.p) * p_fail).astype(F32)
 
