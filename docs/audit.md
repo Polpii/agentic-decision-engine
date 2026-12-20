@@ -30,8 +30,11 @@ standard errors.
 
 No agent takes part in the audit. The auditor is written (`adie.audit.explain`), but an open model of 4
 billion parameters added nothing to sentences written by code
-([details](value-study.md#4-explaining-an-audit)). The two others are planned. Numbers will always
-come from the computation above. The marks below were set on 2026-12-19, and those of the auditor
+([details](value-study.md#4-explaining-an-audit)). The attacker's **search** is now built and judged
+([`adie.audit.attacker`](../src/adie/audit/attacker.py), [study](attacker.md)): at a tight simulation
+budget it finds a more damaging pair than the two best singles, random pairs and a greedy search, so
+by the rule below no model is added — on these meaning-free systems there is nothing for one to use.
+The policy author is still planned. Numbers will always come from the computation above. The marks below were set on 2026-12-19, and those of the auditor
 were revised the same day, before its first test. Each role is developed on at least 20 cases and
 judged once on seeds 6000 to 6039, which nothing else may use.
 
