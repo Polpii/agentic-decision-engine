@@ -13,7 +13,8 @@ COPY requirements.lock ./
 RUN pip install --no-cache-dir --require-hashes -r requirements.lock
 COPY pyproject.toml README.md ./
 COPY src ./src
-RUN pip install --no-cache-dir --no-deps .
+RUN pip install --no-cache-dir --no-deps . \
+ && python -m pip uninstall -y setuptools pip wheel  # build tools, not needed to run
 COPY results ./results
 COPY experiments ./experiments
 COPY --from=ui /ui/dist ./frontend/dist
