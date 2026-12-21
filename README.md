@@ -27,6 +27,7 @@ nothing else used. Negative results are reported as plainly as positive ones.
 | Would a better model help? | **Barely.** Near-ideal inference gains 0.007 ± 0.011. A perfect reader of incident reports gains about 0.004. | [Value study](docs/value-study.md) |
 | What if the simulator misses a cause? | **Planning can become worse than doing nothing**, and a systematic search fixes it **without a language model**. | [Figure below](#what-if-the-simulator-is-wrong) |
 | Do real failures leave the map? | **Yes.** In 20,566 public power-grid outages, 76% of linked pairs hit lines with no common substation. | [Real outages](docs/wrong-simulator.md) |
+| Do hidden causes written blind by other agents leave room for an AI reader? | **No.** Knowing them exactly gains only 0.0008 (95% CI −0.0027 to +0.0043), and a search that learns them from 20 incidents does worse than ignoring them. | [24 blind systems](docs/meaningful-causes.md) |
 | Can a search find worse attacks with fewer simulations? | **Yes, modestly.** It beats greedy, the two best singles and random pairs, using about 7% fewer simulations. | [Attacker study](docs/attacker.md) |
 
 The whole argument, with methods and limits, is in the [technical report](docs/report.md).

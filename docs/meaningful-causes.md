@@ -90,6 +90,54 @@ forward search beside the language. The held-out test still decides what is kept
 
 # Results
 
-_Filled after the judgement run._
+Judged once on 2026-12-21: 24 systems, 240 worlds, ten per system. Extra loss above `informed`,
+per system, with 95% t-intervals over systems:
 
-One cause of the bank ties two parts that the map already links (the cold-store response in Northgate Kitchens). It is kept as written.
+| Arm | Extra loss | 95% interval |
+|---|--:|--:|
+| waiting | +0.0313 | +0.0219 to +0.0407 |
+| naive | **+0.0008** | −0.0027 to +0.0043 |
+| search | +0.0053 | +0.0012 to +0.0095 |
+
+- **Mark 1 is not met.** Read at the strength their authors gave them, the hidden causes cost a
+  planner that ignores them almost nothing. Knowing them exactly would gain 0.0008.
+- **Mark 2 is met, for the wrong reason.** What separates `search` from `informed` is not a cause
+  left unfound: the search does worse than ignoring the causes altogether, by 0.0045 (interval
+  0.0000 to 0.0090). It adds about one cause per world, mostly a generic group of parts that failed
+  together in the twenty incidents (in 116 of 240 worlds), and planning with it costs more than it
+  saves.
+- **A reader has nothing to win here.** Its ceiling is what perfect knowledge of the causes gains,
+  0.0008, which is not distinguishable from zero. Part B could at best help the search avoid its own
+  mistakes, which ignoring the causes already does. By the letter of the plan part B may run, but it
+  could not show what it was meant to show, so it is not worth running on these systems.
+
+## Exploratory, after the judgement
+
+These two runs were decided after seeing the result. They use no new seeds and change no mark.
+
+| Question | Run | Answer |
+|---|---|---|
+| Where does the search lose? | Rates fitted to the incidents, no extra cause, on the judged worlds | Fitting rates costs +0.0011 (−0.0021 to +0.0044) over `naive`. The added causes cost +0.0034 (−0.0001 to +0.0069) on top. |
+| Were the causes simply too weak? | Every hazard three times stronger, on the development worlds | `naive` still loses only +0.0044 (−0.0053 to +0.0141). `search` still does worse, +0.0127 above `informed`. |
+
+## What we take from this
+
+- **Before asking whether a model can find a hidden cause, check that knowing it changes a
+  decision.** Here it hardly did. A planner that acts on what it observes, every six steps, absorbs
+  causes that strike groups of parts or link two of them. The causes that mattered in the
+  [wrong-simulator study](wrong-simulator.md) were about the side effects of the planner's own
+  actions on every neighbour, which it keeps triggering.
+- **Learning from few incidents can do harm.** With twenty incidents, the search's held-out test
+  admitted causes that made decisions worse. A cause should be judged on what it does to decisions,
+  not only on how well it predicts failures.
+- **The next fair test of a reader** needs hidden causes that change decisions: errors about what
+  actions do. That is a new study with a new plan.
+
+## Limits
+
+- The authors are one family of model, the same as the assistant that built the search.
+- Strength comes from words through a fixed table. Other readings of "rare" or "severe" would give
+  other numbers, though three times stronger changed nothing.
+- Parameters of the maps are drawn, not measured. One uncertainty level, 24 steps, one planner.
+- One cause of the bank ties two parts that the map already links (the cold-store response in
+  Northgate Kitchens). It is kept as written.

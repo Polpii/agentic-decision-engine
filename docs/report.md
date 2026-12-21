@@ -7,7 +7,7 @@
 We built ADIE, an engine that simulates failures spreading through connected systems (enterprise
 networks, supply chains, cloud platforms) and lets classical optimisers, language-model agents and
 hybrids of both try to stop them under uncertainty, behind a policy gate and human approval. Using
-it, we ran five studies. Each fixed its plan and pass marks before any result and was judged once on
+it, we ran six studies. Each fixed its plan and pass marks before any result and was judged once on
 seeds used nowhere else. The results point one way. **When the world carries no meaning a reader
 could use, a well-designed search does what agents were expected to do.** A hybrid agentic system
 matched greedy Monte Carlo but did not beat it, at a higher cost. Near-ideal inference raised the
@@ -15,7 +15,9 @@ ceiling for a better model by only 0.007 ± 0.011. When the simulator missed a c
 planning could end worse than doing nothing. A search over 160 to 178 simple causes, fitted to twenty
 past incidents, repaired most of this without a language model. Public records of 20,566
 power-grid outages show that real failures do leave the map. Finally, a budgeted search found more
-damaging attacks than greedy search while running fewer simulations. We argue that work showing
+damaging attacks than greedy search while running fewer simulations. Last, 24 systems whose hidden
+causes were written in words by agents that never saw the code left no room for a reader: knowing
+the causes exactly gained 0.0008. We argue that work showing
 language models correcting simulators or planning under uncertainty should report such a search as a
 baseline. We also describe what a fair test of their remaining advantage, knowing what things are,
 would require.
@@ -123,6 +125,22 @@ greedy search (+0.0037, +0.0007 to +0.0073) and random pairs (+0.0757). It used 
 rollouts. The effect is concentrated: on most systems every good method finds the same pair, and at
 larger budgets greedy catches up.
 
+### 4.6 Hidden causes written by others
+
+Six fresh agents, given only the brief, wrote 24 systems (586 parts) and 122 hidden causes with a
+meaning: a shared river, a shared software agent, a shared union. Their words were turned into
+hazards by a table fixed in advance, and 240 worlds were judged once.
+
+| Arm | Extra loss above a planner that knows the causes | 95% interval |
+|---|--:|--:|
+| Doing nothing | +0.0313 | +0.0219 to +0.0407 |
+| Ignoring the causes | +0.0008 | −0.0027 to +0.0043 |
+| Learning them with the search | +0.0053 | +0.0012 to +0.0095 |
+
+Knowing the causes would hardly change a decision, so a reader, however good, has almost nothing to
+win. Learning them from twenty incidents made decisions worse. Exploratory runs found the same with
+every hazard three times stronger.
+
 ## 5. Related work
 
 - **Language models judging simulators.** Hwang et al. (2026), *SIRIS: Can LLMs Tell When Simulation
@@ -159,9 +177,12 @@ meaning. Their node names are labels, and their hidden causes are drawn at rando
 knowing that two plants share a river, or two services share a library, cannot help, because nothing
 in the world works that way.
 
-A fair test of that advantage needs systems and hidden causes written in words by people or agents
-who have not seen the method, with the same search as the rival. We wrote the [brief](scenario-brief.md)
-for that test. It is the next study, and it will have its own plan.
+We then built that test (4.6): systems and hidden causes written in words by agents that had not
+seen the method. It answered a prior question first. Knowing those causes barely changed a decision,
+because a planner that acts on what it observes absorbs causes that strike groups of parts. The causes
+that mattered were errors about what the planner's own actions do. A fair test of a reader therefore
+needs hidden causes of that kind, and a measure of what they do to decisions, not only to the
+prediction of failures.
 
 ## 7. Limits
 
@@ -183,8 +204,10 @@ python research/value_of_information.py planner        # 4.2, also: facts, repor
 python research/wrong_simulator.py judgement            # 4.3, also: search-judgement
 python research/real_outages.py                         # 4.4, needs the public outage pages
 python research/attacker_study.py judgement             # 4.5
+python research/meaningful.py judgement                 # 4.6
 python research/figures.py                              # the figure
 ```
 
 Detailed plans and results: [research protocol](research-protocol.md),
-[value study](value-study.md), [wrong simulator](wrong-simulator.md), [attacker](attacker.md).
+[value study](value-study.md), [wrong simulator](wrong-simulator.md), [attacker](attacker.md),
+[hidden causes with a meaning](meaningful-causes.md).

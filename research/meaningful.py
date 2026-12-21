@@ -36,6 +36,9 @@ from adie.runtime.mission import Mission, MissionConfig
 BANK = Path(__file__).parent / "meaningful" / "systems"
 OUT = Path(__file__).parents[1] / "results" / "meaningful"
 SEEDS = {"check": (92_900, 1), "development": (92_000, 2), "judgement": (93_000, 10)}
+#: Exploratory parts, run after the judgement and reported as such. They use no new seeds.
+EXPLORE = {"calibrated": "judgement", "stronger": "development"}
+STRONGER = 3.0  # hazards of every hidden cause, times this, in the "stronger" part
 
 #: How the words of a cause become numbers. Fixed before any simulation was run.
 RATE = {"rare": 0.006, "occasional": 0.02, "frequent": 0.06}  # chance per step of a shared strike
@@ -114,7 +117,7 @@ def combine(a: Mechanism, b: Mechanism) -> Mechanism:
     )
 
 
-def true_cause(system: dict, compiled: CompiledSystem) -> Mechanism:
+def true_cause(system: dict, compiled: CompiledSystem, scale: float = 1.0) -> Mechanism:
     """The hidden causes as the world applies them, by the fixed table above."""
     n, out = compiled.n, Mechanism.none(compiled.n)
     for cause in system["causes"]:
@@ -130,11 +133,12 @@ def true_cause(system: dict, compiled: CompiledSystem) -> Mechanism:
                 none,
                 members=members,
                 rate=np.array([RATE[frequency]], F32),
-                impact=np.array([IMPACT[severity]], F32),
+                impact=np.array([IMPACT[severity] * scale], F32),
             )
         else:
             square = np.zeros((n, n), F32)
-            strength = (LINK if cause["shape"] == "chain" else REBOUND)[severity] * OFTEN[frequency]
+            table = LINK if cause["shape"] == "chain" else REBOUND
+            strength = table[severity] * OFTEN[frequency] * scale
             square[parts[0], parts[1:]] = strength
             field = "links" if cause["shape"] == "chain" else "rebound"
             part = replace(none, **{field: square})
@@ -199,7 +203,7 @@ def worlds(part: str) -> list[tuple[int, int]]:
     return [(i, first + s) for i in range(len(bank())) for s in range(count)]
 
 
-def run(job: tuple[int, int]) -> dict[str, object]:
+def run(job: tuple[int, int], part: str = "") -> dict[str, object]:
     index, seed = job
     system = bank()[index]
     graph = to_graph(system)
@@ -213,9 +217,15 @@ def run(job: tuple[int, int]) -> dict[str, object]:
     )
     start = Mission(config)
     compiled, usual = start.world.system, start.estimate
-    truth = true_cause(system, compiled)
+    truth = true_cause(system, compiled, STRONGER if part == "stronger" else 1.0)
     data = past_incidents(config, truth)
     fit, none = Fit(usual, data), Mechanism.none(compiled.n)
+    if part == "calibrated":  # where does the search's loss come from: rates or causes?
+        return {
+            "system": system["key"],
+            "seed": seed,
+            "calibrated": mission(config, truth, calibrated(fit, none), none).loss,
+        }
     chosen, found = search_many(usual, graph, data)
     row: dict[str, object] = {
         "system": system["key"],
@@ -269,15 +279,16 @@ def report(rows: list[dict[str, object]]) -> str:
 
 
 def main(part: str) -> list[dict[str, object]]:
-    jobs = worlds(part)
+    jobs = worlds(EXPLORE.get(part, part))
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) * 5 // 8)) as pool:
-        rows = list(pool.map(run, jobs, chunksize=1))
+        rows = list(pool.map(partial(run, part=part), jobs, chunksize=1))
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / f"{part}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(report(rows))
+    if part != "calibrated":
+        print(report(rows))
     return rows
 
 
