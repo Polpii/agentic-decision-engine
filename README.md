@@ -237,3 +237,7 @@ CI runs these on every pull request, with a scan for known vulnerabilities. It a
 image, starts it, restarts it during a mission, puts twelve people on it at once and uses the
 interface in a browser.
 Pushes to `main` publish the image.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
