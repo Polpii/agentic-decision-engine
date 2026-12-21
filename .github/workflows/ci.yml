@@ -112,6 +112,18 @@ jobs:
           timeout 30 bash -c 'until [ "$(status)" = awaiting_approval ]; do sleep 0.5; done'
           curl -sf "$api/$id/approval" -H 'X-API-Key: demo-approver' \
             -H 'Content-Type: application/json' -d '{"approved": true}'
+      - name: Serve it over HTTPS behind the reverse proxy
+        run: |
+          docker network create adie-net && docker network connect adie-net adie
+          docker run -d --name https --network adie-net -p 8443:443 -p 8080:80 \
+            -v "$PWD/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.10-alpine
+          timeout 60 sh -c 'until curl -skf https://localhost:8443/api/ready; do sleep 1; done'
+          curl -skI https://localhost:8443/ | grep -qi '^strict-transport-security:'
+          curl -sI http://localhost:8080/ | grep -qi '^location: https://'
+          id=$(curl -skf https://localhost:8443/api/runs -H 'X-API-Key: demo-analyst' \
+            -H 'Content-Type: application/json' -d '{"auto_approve": true}' | jq -r .id)
+          curl -skfN --max-time 120 "https://localhost:8443/api/runs/$id/events" \
+            -H 'X-API-Key: demo-analyst' | grep -q '"type":"run_finished"'
       - name: Scan the image
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \

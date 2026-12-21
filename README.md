@@ -16,6 +16,21 @@ It runs offline and free of charge. By default the agents reason with a **surrog
 fixed rules behind the same interface as a language model. Connect Claude or a local Ollama model to
 use a real one.
 
+## Findings at a glance
+
+Each study fixed its plan and its pass marks before any result, and was judged once on seeds that
+nothing else used. Negative results are reported as plainly as positive ones.
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Do hybrid agentic systems decide better than classical search? | **No.** The hybrid matches greedy Monte Carlo (−0.0008, 95% CI −0.0030 to +0.0014) and costs more. Tools matter more than the number of agents. | [3,600 missions](#result-of-the-main-study) |
+| Would a better model help? | **Barely.** Near-ideal inference gains 0.007 ± 0.011. A perfect reader of incident reports gains about 0.004. | [Value study](docs/value-study.md) |
+| What if the simulator misses a cause? | **Planning can become worse than doing nothing**, and a systematic search fixes it **without a language model**. | [Figure below](#what-if-the-simulator-is-wrong) |
+| Do real failures leave the map? | **Yes.** In 20,566 public power-grid outages, 76% of linked pairs hit lines with no common substation. | [Real outages](docs/wrong-simulator.md) |
+| Can a search find worse attacks with fewer simulations? | **Yes, modestly.** It beats greedy, the two best singles and random pairs, using about 7% fewer simulations. | [Attacker study](docs/attacker.md) |
+
+The whole argument, with methods and limits, is in the [technical report](docs/report.md).
+
 ## Quick start
 
 You need Python 3.12 or later and Node 22.
@@ -78,6 +93,10 @@ reasoner, and **not** how well a language model decides.
 - **No strategy is safe.** Even the hybrid ended worse than doing nothing in 36% of missions, mostly
   because spending counts as a loss. Without the spending term it would be 9%.
 
+![The Research page of the interface: mean loss per strategy with intervals, and each strategy against the hybrid](docs/images/research.png)
+
+*The interface shows the study with its intervals, next to the missions that produced it.*
+
 The method, its limits and the raw data are in [docs/research-protocol.md](docs/research-protocol.md)
 and [results/uncertainty-study](results/uncertainty-study/report.md). Whether a language model changes
 this picture is open. `experiments/llm-pilot.yaml` is ready to test it, at the cost of API calls.
@@ -102,8 +121,30 @@ simulated world causes of failure that the planner does not know.
 - A systematic search over simple causes, fitted to twenty past incidents, repairs this **without a
   language model**.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">
+  <img alt="As the hidden overload gets stronger, a planner that trusts the map loses more than one that does nothing, while a systematic search stays close to a planner that knows the cause" src="docs/images/wrong-simulator-light.svg">
+</picture>
+
 The plan was written before the results, and each part was judged once on reserved seeds. See
-[docs/wrong-simulator.md](docs/wrong-simulator.md).
+[docs/wrong-simulator.md](docs/wrong-simulator.md). The figure is drawn from the committed results by
+`python research/figures.py`.
+
+## Finding the worst attack with few simulations
+
+The audit needs the pair of entry points whose attack does the most damage. Measuring every pair
+is costly, so we tested a budgeted search. It proposes pairs whose entry points reach *different*
+critical nodes, then gives more simulations to the best ones in rounds. At the same tight budget,
+on 40 reserved systems:
+
+| Against | Extra damage found | 95% interval |
+|---|--:|--:|
+| Two best single entry points | +0.0069 | +0.0023 to +0.0122 |
+| Greedy search | +0.0037 | +0.0007 to +0.0073 |
+| Random pairs | +0.0757 | +0.0582 to +0.0949 |
+
+It wins while simulating less. The win is modest: on most systems every good method finds the same
+pair, and with a larger budget greedy catches up. See [docs/attacker.md](docs/attacker.md).
 
 ## How it works
 
@@ -169,7 +210,8 @@ reports measured tokens, and an estimated cost when the price is known. Other se
 ## Before you expose it
 
 Without configuration the server runs in demo mode with public keys and listens on your machine
-only. Set `ADIE_API_KEYS` to use your own keys. Nobody can approve a plan from a run they started.
+only. Set `ADIE_API_KEYS` to use your own keys. For HTTPS, set `ADIE_DOMAIN` and run
+`docker compose --profile https up`: Caddy obtains and renews the certificate. Nobody can approve a plan from a run they started.
 
 Open missions, with the answers people gave, survive a restart or a crash. Back up with
 `adie backup FILE`. What is protected, and what you must add yourself, is in

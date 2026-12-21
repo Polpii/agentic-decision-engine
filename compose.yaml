@@ -9,6 +9,19 @@ services:
     volumes: ["adie-data:/app/var"]
     restart: unless-stopped
 
+  # HTTPS in front of the service: docker compose --profile https up
+  https:
+    image: caddy:2.10-alpine
+    profiles: [https]
+    depends_on: [adie]
+    ports: ["80:80", "443:443"]
+    environment:
+      ADIE_DOMAIN: ${ADIE_DOMAIN:-localhost}
+    volumes:
+      - "./deploy/Caddyfile:/etc/caddy/Caddyfile:ro"
+      - "caddy-data:/data"
+    restart: unless-stopped
+
   prometheus:
     image: prom/prometheus:v3.5.0
     profiles: [observability]
@@ -17,3 +30,4 @@ services:
 
 volumes:
   adie-data:
+  caddy-data:
