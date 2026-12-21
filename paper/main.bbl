@@ -1,0 +1,79 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aguilar~Mart{\'i}n(2026)]{aguilar2026verified}
+Javier Aguilar~Mart{\'i}n.
+\newblock When a verified world model still loses: Play-adequacy vs
+  prediction-accuracy in {LLM}-synthesized code world models.
+\newblock \emph{arXiv preprint arXiv:2607.14169}, 2026.
+
+\bibitem[Elmachtoub and Grigas(2022)]{elmachtoub2022smart}
+Adam~N. Elmachtoub and Paul Grigas.
+\newblock Smart ``predict, then optimize''.
+\newblock \emph{Management Science}, 68\penalty0 (1):\penalty0 9--26, 2022.
+
+\bibitem[Grimm et~al.(2020)Grimm, Barreto, Singh, and Silver]{grimm2020value}
+Christopher Grimm, Andr{\'e} Barreto, Satinder Singh, and David Silver.
+\newblock The value equivalence principle for model-based reinforcement
+  learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2020.
+
+\bibitem[Holt et~al.(2025)Holt, Ruiz~Luyten, Berthon, et~al.]{holt2025gsim}
+Samuel Holt, Max Ruiz~Luyten, Antonin Berthon, et~al.
+\newblock {G-Sim}: Generative simulations with large language models and
+  gradient-free calibration.
+\newblock \emph{arXiv preprint arXiv:2506.09272}, 2025.
+
+\bibitem[Hwang et~al.(2026)Hwang, Cho, Zhang, et~al.]{hwang2026siris}
+Jinwoo Hwang, Sukmin Cho, Tao Zhang, et~al.
+\newblock {SIRIS}: Can {LLMs} tell when simulation errors matter in {AI}-driven
+  systems research.
+\newblock \emph{arXiv preprint arXiv:2611.10329}, 2026.
+
+\bibitem[Lambert et~al.(2020)Lambert, Amos, Yadan, and
+  Calandra]{lambert2020objective}
+Nathan Lambert, Brandon Amos, Omry Yadan, and Roberto Calandra.
+\newblock Objective mismatch in model-based reinforcement learning.
+\newblock In \emph{Proceedings of the 2nd Conference on Learning for Dynamics
+  and Control}, 2020.
+
+\bibitem[Mao et~al.(2026)Mao, Wen, Zhao, et~al.]{mao2026errors}
+Yuchen Mao, Zhihao Wen, Yiwen Zhao, et~al.
+\newblock Which world-model errors matter for training language agents?
+\newblock \emph{arXiv preprint arXiv:2611.36982}, 2026.
+
+\bibitem[Wang et~al.(2026)Wang, Fan, and Huang]{wang2026drpe}
+Linhao Wang, Yiyan Fan, and Dongjin Huang.
+\newblock Not all errors matter: Decision-relevant prediction error predicts
+  planning quality.
+\newblock \emph{arXiv preprint arXiv:2609.32322}, 2026.
+
+\bibitem[Wilder et~al.(2019)Wilder, Dilkina, and Tambe]{wilder2019melding}
+Bryan Wilder, Bistra Dilkina, and Milind Tambe.
+\newblock Melding the data-decisions pipeline: Decision-focused learning for
+  combinatorial optimization.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2019.
+
+\bibitem[Yang et~al.(2026)Yang, Song, Kim, et~al.]{yang2026overreliance}
+Hoyeol Yang, Woojung Song, Taewon Kim, et~al.
+\newblock Agents' overreliance on unreliable tools.
+\newblock \emph{arXiv preprint arXiv:2609.05587}, 2026.
+
+\bibitem[Zhou et~al.(2019)Zhou, Dobson, Wang, et~al.]{zhou2019influence}
+Kai Zhou, Ian Dobson, Zhaoyu Wang, et~al.
+\newblock A {M}arkovian influence graph formed from utility line outage data to
+  mitigate large cascades.
+\newblock \emph{arXiv preprint arXiv:1902.00686}, 2019.
+
+\bibitem[Zhou et~al.(2026)Zhou, Yuan, Luo, et~al.]{zhou2026agentrobustbench}
+Xiaolin Zhou, Aojie Yuan, Zheng Luo, et~al.
+\newblock {AgentRobustBench}: A sim-to-real benchmark and domain-randomized
+  {RL} recipe for tool-use agents.
+\newblock \emph{arXiv preprint arXiv:2605.11928}, 2026.
+
+\end{thebibliography}
