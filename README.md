@@ -149,6 +149,11 @@ pair, and with a larger budget greedy catches up. See [docs/attacker.md](docs/at
 
 ## How it works
 
+![A failure spreads from part to part on the left; the engine isolates one bridge and the right side of the network stays healthy](docs/images/cascade.svg)
+
+*A failure spreads from part to part. The engine isolates one bridge, and the right side never fails.
+Every decision like this one is tested in simulation first.*
+
 ```mermaid
 flowchart LR
   D[Connectors and ETL] --> G[System graph]

@@ -101,5 +101,6 @@ def test_strategies_are_compared_side_by_side(page) -> None:
 def test_research_page_says_that_no_language_model_took_part(page) -> None:
     page.goto(f"{URL}/#research")
     expect(page.get_by_text("No language model took part.")).to_be_visible()
-    assert page.locator(".rank-row").count() > 0
+    # The rows arrive with the data, after the fixed text: wait for them.
+    expect(page.locator(".rank-row").first).to_be_visible()
     assert fits(page)
