@@ -142,7 +142,10 @@ jobs:
         run: |
           pip install "playwright>=1.50" "pytest>=9"
           playwright install --with-deps chromium
-          pytest --noconftest tests/browser
+          pytest --noconftest tests/browser --junitxml=browser.xml || {
+            docker logs --tail 60 adie 2>&1 | python .github/scripts/annotate.py browser.xml Browser
+            exit 1
+          }
       - name: Publish
         if: github.event_name == 'push'
         shell: bash  # with pipefail
