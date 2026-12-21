@@ -53,7 +53,8 @@ def past_incidents(
 ) -> Incidents:
     """Earlier incidents on the same system, with other luck and simple manual reactions."""
     env, scenario = ENVIRONMENTS[config.environment], config.scenario()
-    entry = [n.id for n in scenario.graph.nodes if n.kind in env.entry_kinds]
+    custom = config.graph is not None  # a system described by someone else: any part may fail first
+    entry = [n.id for n in scenario.graph.nodes if custom or n.kind in env.entry_kinds]
     shape = (count, config.steps, len(scenario.graph.nodes))
     out = Incidents(*(np.zeros(shape, t) for t in (np.int8, np.int8, bool, bool, bool)))
     for k in range(count):
