@@ -1,0 +1,387 @@
+{
+ "name": "IEEE 39-bus New England system",
+ "source": "MATPOWER data/case39.m (github.com/MATPOWER/matpower); topology, bus types and real demand only",
+ "buses": [
+  {
+   "bus": 1,
+   "type": "load",
+   "demand_mw": 97.6
+  },
+  {
+   "bus": 2,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 3,
+   "type": "load",
+   "demand_mw": 322.0
+  },
+  {
+   "bus": 4,
+   "type": "load",
+   "demand_mw": 500.0
+  },
+  {
+   "bus": 5,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 6,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 7,
+   "type": "load",
+   "demand_mw": 233.8
+  },
+  {
+   "bus": 8,
+   "type": "load",
+   "demand_mw": 522.0
+  },
+  {
+   "bus": 9,
+   "type": "load",
+   "demand_mw": 6.5
+  },
+  {
+   "bus": 10,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 11,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 12,
+   "type": "load",
+   "demand_mw": 8.53
+  },
+  {
+   "bus": 13,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 14,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 15,
+   "type": "load",
+   "demand_mw": 320.0
+  },
+  {
+   "bus": 16,
+   "type": "load",
+   "demand_mw": 329.0
+  },
+  {
+   "bus": 17,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 18,
+   "type": "load",
+   "demand_mw": 158.0
+  },
+  {
+   "bus": 19,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 20,
+   "type": "load",
+   "demand_mw": 680.0
+  },
+  {
+   "bus": 21,
+   "type": "load",
+   "demand_mw": 274.0
+  },
+  {
+   "bus": 22,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 23,
+   "type": "load",
+   "demand_mw": 247.5
+  },
+  {
+   "bus": 24,
+   "type": "load",
+   "demand_mw": 308.6
+  },
+  {
+   "bus": 25,
+   "type": "load",
+   "demand_mw": 224.0
+  },
+  {
+   "bus": 26,
+   "type": "load",
+   "demand_mw": 139.0
+  },
+  {
+   "bus": 27,
+   "type": "load",
+   "demand_mw": 281.0
+  },
+  {
+   "bus": 28,
+   "type": "load",
+   "demand_mw": 206.0
+  },
+  {
+   "bus": 29,
+   "type": "load",
+   "demand_mw": 283.5
+  },
+  {
+   "bus": 30,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 31,
+   "type": "slack",
+   "demand_mw": 9.2
+  },
+  {
+   "bus": 32,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 33,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 34,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 35,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 36,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 37,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 38,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 39,
+   "type": "generator",
+   "demand_mw": 1104.0
+  }
+ ],
+ "lines": [
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   39
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   25
+  ],
+  [
+   2,
+   30
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   18
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   14
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   6,
+   31
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   39
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   10,
+   13
+  ],
+  [
+   10,
+   32
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   14,
+   15
+  ],
+  [
+   15,
+   16
+  ],
+  [
+   16,
+   17
+  ],
+  [
+   16,
+   19
+  ],
+  [
+   16,
+   21
+  ],
+  [
+   16,
+   24
+  ],
+  [
+   17,
+   18
+  ],
+  [
+   17,
+   27
+  ],
+  [
+   19,
+   20
+  ],
+  [
+   19,
+   33
+  ],
+  [
+   20,
+   34
+  ],
+  [
+   21,
+   22
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   22,
+   35
+  ],
+  [
+   23,
+   24
+  ],
+  [
+   23,
+   36
+  ],
+  [
+   25,
+   26
+  ],
+  [
+   25,
+   37
+  ],
+  [
+   26,
+   27
+  ],
+  [
+   26,
+   28
+  ],
+  [
+   26,
+   29
+  ],
+  [
+   28,
+   29
+  ],
+  [
+   29,
+   38
+  ]
+ ]
+}

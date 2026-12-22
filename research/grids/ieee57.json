@@ -1,0 +1,605 @@
+{
+ "name": "IEEE 57-bus system",
+ "source": "MATPOWER data/case57.m (github.com/MATPOWER/matpower); topology, bus types and real demand only",
+ "buses": [
+  {
+   "bus": 1,
+   "type": "slack",
+   "demand_mw": 55.0
+  },
+  {
+   "bus": 2,
+   "type": "generator",
+   "demand_mw": 3.0
+  },
+  {
+   "bus": 3,
+   "type": "generator",
+   "demand_mw": 41.0
+  },
+  {
+   "bus": 4,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 5,
+   "type": "load",
+   "demand_mw": 13.0
+  },
+  {
+   "bus": 6,
+   "type": "generator",
+   "demand_mw": 75.0
+  },
+  {
+   "bus": 7,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 8,
+   "type": "generator",
+   "demand_mw": 150.0
+  },
+  {
+   "bus": 9,
+   "type": "generator",
+   "demand_mw": 121.0
+  },
+  {
+   "bus": 10,
+   "type": "load",
+   "demand_mw": 5.0
+  },
+  {
+   "bus": 11,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 12,
+   "type": "generator",
+   "demand_mw": 377.0
+  },
+  {
+   "bus": 13,
+   "type": "load",
+   "demand_mw": 18.0
+  },
+  {
+   "bus": 14,
+   "type": "load",
+   "demand_mw": 10.5
+  },
+  {
+   "bus": 15,
+   "type": "load",
+   "demand_mw": 22.0
+  },
+  {
+   "bus": 16,
+   "type": "load",
+   "demand_mw": 43.0
+  },
+  {
+   "bus": 17,
+   "type": "load",
+   "demand_mw": 42.0
+  },
+  {
+   "bus": 18,
+   "type": "load",
+   "demand_mw": 27.2
+  },
+  {
+   "bus": 19,
+   "type": "load",
+   "demand_mw": 3.3
+  },
+  {
+   "bus": 20,
+   "type": "load",
+   "demand_mw": 2.3
+  },
+  {
+   "bus": 21,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 22,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 23,
+   "type": "load",
+   "demand_mw": 6.3
+  },
+  {
+   "bus": 24,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 25,
+   "type": "load",
+   "demand_mw": 6.3
+  },
+  {
+   "bus": 26,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 27,
+   "type": "load",
+   "demand_mw": 9.3
+  },
+  {
+   "bus": 28,
+   "type": "load",
+   "demand_mw": 4.6
+  },
+  {
+   "bus": 29,
+   "type": "load",
+   "demand_mw": 17.0
+  },
+  {
+   "bus": 30,
+   "type": "load",
+   "demand_mw": 3.6
+  },
+  {
+   "bus": 31,
+   "type": "load",
+   "demand_mw": 5.8
+  },
+  {
+   "bus": 32,
+   "type": "load",
+   "demand_mw": 1.6
+  },
+  {
+   "bus": 33,
+   "type": "load",
+   "demand_mw": 3.8
+  },
+  {
+   "bus": 34,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 35,
+   "type": "load",
+   "demand_mw": 6.0
+  },
+  {
+   "bus": 36,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 37,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 38,
+   "type": "load",
+   "demand_mw": 14.0
+  },
+  {
+   "bus": 39,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 40,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 41,
+   "type": "load",
+   "demand_mw": 6.3
+  },
+  {
+   "bus": 42,
+   "type": "load",
+   "demand_mw": 7.1
+  },
+  {
+   "bus": 43,
+   "type": "load",
+   "demand_mw": 2.0
+  },
+  {
+   "bus": 44,
+   "type": "load",
+   "demand_mw": 12.0
+  },
+  {
+   "bus": 45,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 46,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 47,
+   "type": "load",
+   "demand_mw": 29.7
+  },
+  {
+   "bus": 48,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 49,
+   "type": "load",
+   "demand_mw": 18.0
+  },
+  {
+   "bus": 50,
+   "type": "load",
+   "demand_mw": 21.0
+  },
+  {
+   "bus": 51,
+   "type": "load",
+   "demand_mw": 18.0
+  },
+  {
+   "bus": 52,
+   "type": "load",
+   "demand_mw": 4.9
+  },
+  {
+   "bus": 53,
+   "type": "load",
+   "demand_mw": 20.0
+  },
+  {
+   "bus": 54,
+   "type": "load",
+   "demand_mw": 4.1
+  },
+  {
+   "bus": 55,
+   "type": "load",
+   "demand_mw": 6.8
+  },
+  {
+   "bus": 56,
+   "type": "load",
+   "demand_mw": 7.6
+  },
+  {
+   "bus": 57,
+   "type": "load",
+   "demand_mw": 6.7
+  }
+ ],
+ "lines": [
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   15
+  ],
+  [
+   1,
+   16
+  ],
+  [
+   1,
+   17
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   3,
+   15
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   4,
+   18
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   7,
+   29
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   9,
+   11
+  ],
+  [
+   9,
+   12
+  ],
+  [
+   9,
+   13
+  ],
+  [
+   9,
+   55
+  ],
+  [
+   10,
+   12
+  ],
+  [
+   10,
+   51
+  ],
+  [
+   11,
+   13
+  ],
+  [
+   11,
+   41
+  ],
+  [
+   11,
+   43
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   12,
+   16
+  ],
+  [
+   12,
+   17
+  ],
+  [
+   13,
+   14
+  ],
+  [
+   13,
+   15
+  ],
+  [
+   13,
+   49
+  ],
+  [
+   14,
+   15
+  ],
+  [
+   14,
+   46
+  ],
+  [
+   15,
+   45
+  ],
+  [
+   18,
+   19
+  ],
+  [
+   19,
+   20
+  ],
+  [
+   20,
+   21
+  ],
+  [
+   21,
+   22
+  ],
+  [
+   22,
+   23
+  ],
+  [
+   22,
+   38
+  ],
+  [
+   23,
+   24
+  ],
+  [
+   24,
+   25
+  ],
+  [
+   24,
+   26
+  ],
+  [
+   25,
+   30
+  ],
+  [
+   26,
+   27
+  ],
+  [
+   27,
+   28
+  ],
+  [
+   28,
+   29
+  ],
+  [
+   29,
+   52
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   31,
+   32
+  ],
+  [
+   32,
+   33
+  ],
+  [
+   32,
+   34
+  ],
+  [
+   34,
+   35
+  ],
+  [
+   35,
+   36
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   36,
+   40
+  ],
+  [
+   37,
+   38
+  ],
+  [
+   37,
+   39
+  ],
+  [
+   38,
+   44
+  ],
+  [
+   38,
+   48
+  ],
+  [
+   38,
+   49
+  ],
+  [
+   39,
+   57
+  ],
+  [
+   40,
+   56
+  ],
+  [
+   41,
+   42
+  ],
+  [
+   41,
+   43
+  ],
+  [
+   41,
+   56
+  ],
+  [
+   42,
+   56
+  ],
+  [
+   44,
+   45
+  ],
+  [
+   46,
+   47
+  ],
+  [
+   47,
+   48
+  ],
+  [
+   48,
+   49
+  ],
+  [
+   49,
+   50
+  ],
+  [
+   50,
+   51
+  ],
+  [
+   52,
+   53
+  ],
+  [
+   53,
+   54
+  ],
+  [
+   54,
+   55
+  ],
+  [
+   56,
+   57
+  ]
+ ]
+}
