@@ -1,0 +1,15 @@
+# Open models as decision makers. Plan and marks: docs/open-models.md.
+# One copy per reasoner, named open-models-<label>.yaml, changing only `name` and `reasoner`.
+# Free of API fees, but it needs a vLLM server on our own graphics cards:
+#   pip install "adie[openai]"
+#   set ADIE_OPENAI_URL=http://<gpu-server>:8000/v1
+#   adie experiment experiments/open-models-<label>.yaml
+name: open-models-surrogate
+question: Does the main result hold when an open language model reasons instead of the rules?
+environments: [cybersecurity, supply_chain, infrastructure]
+uncertainty: [0.4]
+seeds: 30
+first_seed: 85000 # judgement; develop on 75000 to 75999 first
+strategies: [noop, greedy_mc, llm_only, single_agent, multi_agent, hybrid]
+treatment: hybrid
+reasoner: surrogate # then openai:<model name as served by vLLM>

@@ -39,8 +39,8 @@ from adie.strategies.registry import AGENTIC, STRATEGIES
 NUMERIC = (
     "uncertainty", "seed", "loss", "failed_share", "peak_failed_share", "availability",
     "final_availability", "spent", "decisions", "actions", "violations_proposed",
-    "plans_corrected", "approvals_requested", "decision_latency_ms", "rollouts", "llm_calls",
-    "input_tokens", "output_tokens", "cost_usd",
+    "plans_corrected", "approvals_requested", "agent_fallbacks", "decision_latency_ms", "rollouts",
+    "llm_calls", "input_tokens", "output_tokens", "cost_usd",
 )  # fmt: skip
 
 

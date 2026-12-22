@@ -100,6 +100,7 @@ class MissionMetrics(BaseModel):
     violations_proposed: int  # deny findings on raw proposals, before the gate
     plans_corrected: int
     approvals_requested: int
+    agent_fallbacks: int = 0  # agent turns without a valid answer, replaced by a safe default
     decision_latency_ms: float  # mean per decision
     rollouts: int
     usage: Usage
@@ -160,7 +161,13 @@ class Mission:
         self._failed: list[float] = []
         self._service: list[float] = []
         self._latencies: list[float] = []
-        self._counts = {"actions": 0, "violations": 0, "corrected": 0, "approvals": 0}
+        self._counts = {
+            "actions": 0,
+            "violations": 0,
+            "corrected": 0,
+            "approvals": 0,
+            "fallbacks": 0,
+        }
         self._rollouts = 0
         self._usage = Usage()
 
@@ -285,6 +292,7 @@ class Mission:
         self._latencies.append(elapsed * 1000)
         self._rollouts += ctx.simulator.rollouts
         self._usage.add(decision.usage)
+        self._counts["fallbacks"] += len(decision.diagnostics.get("agent_fallbacks", []))
         self.emit(
             "proposal",
             actions=[a.model_dump(mode="json") for a in decision.actions],
@@ -385,6 +393,7 @@ class Mission:
             violations_proposed=self._counts["violations"],
             plans_corrected=self._counts["corrected"],
             approvals_requested=self._counts["approvals"],
+            agent_fallbacks=self._counts["fallbacks"],
             decision_latency_ms=round(float(np.mean(self._latencies)), 3),
             rollouts=self._rollouts,
             usage=self._usage,
