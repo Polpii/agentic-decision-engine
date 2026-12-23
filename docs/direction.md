@@ -153,3 +153,10 @@ that re-observation absorbs errors about the world is not supported; the paper w
   so most systems cannot test errors about isolation. This led to docs/isolation-repair.md.
 - Phantom `remote` 3 helps on average on the five earlier systems (−0.026); its harm rests on the
   24 written systems.
+
+### Added after the third round of reviews (post hoc)
+
+- Given the true gain, the optimism adds nothing: the partial Spearman correlation of harm and
+  optimism given −true gain, over the 522 cells, is −0.13 (95% bootstrap interval over systems −0.26
+  to 0.04); with the size of the error also controlled for, −0.12. Mark 3 checks the audit; it does
+  not show that optimism predicts harm.

@@ -126,14 +126,19 @@ simulated world causes of failure that the planner does not know.
   topologies found the first result in all nine conditions. The search recovered about 90% of the
   loss, but not within the margin set in advance: on one system it often chose the wrong cause. See
   [docs/generality.md](docs/generality.md).
-- On 29 systems, what decided harm was not whether an error concerns the world or the actions, but
-  whether it flatters the plans the planner picks ([docs/direction.md](docs/direction.md)). The
-  search kept 80% of its repair for a cause outside its language, and failed when past incidents
-  contained no action ([docs/search-robustness.md](docs/search-robustness.md)).
+- On 29 systems, errors that discourage acting never made planning worse than doing nothing on
+  average, but only 2 of 4 marks were met, and the audited optimism predicts harm no better than the
+  true gain it contains ([docs/direction.md](docs/direction.md)). The search kept 80% of its repair
+  for a cause outside its language, mostly by learning to stop isolating, and failed when past
+  incidents contained no action ([docs/search-robustness.md](docs/search-robustness.md)).
 - On six grid topologies where isolating matters, the search learned which isolations are dangerous
   and beat a planner that never isolates, also with operators who isolate in reaction to coming
   failures; it did not when the trigger of the overload lay outside its language
   ([docs/isolation-repair.md](docs/isolation-repair.md), 2 of 3 marks met).
+- With the overloads of a DC power flow added to the true world of the same grids (not registered in
+  advance), the topological planner still beat doing nothing on average but lost most of its value,
+  did worse than nothing on the three largest grids at the stronger setting, and the search could not
+  repair it ([docs/physical-grids.md](docs/physical-grids.md)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">

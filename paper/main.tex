@@ -27,17 +27,17 @@ A planner that optimises against a wrong simulator picks the plans the simulator
 protective actions against cascading failures, we ask which simulator errors make planning worse than
 doing nothing, and whether past incidents can repair them. A known bound gives a necessary condition:
 the simulator must favour the chosen plan over inaction more than the truth does. In an open testbed
-where the true world, the planner's simulator and the incidents are under control, we audit this
-optimism at every decision of a closed-loop planner. In a pre-registered study on 29 systems that
-crosses three hidden mechanisms, missing from the simulator or present only in it, errors classed in
-advance as discouraging action never made planning worse than doing nothing on average, while a phantom
-set of links did on 26 systems. Only two of its four marks were met: the overload that motivated the
-work did not hurt on average, and isolation, the action these errors concern, was worth something on
-only three of the systems. On six public grid topologies where it is, a held-out likelihood search over
-readable causes repaired overloads that follow only some isolations, beating a planner that never
-isolates, also when past operators isolated in reaction to coming failures; it did not when the trigger
-of the overload lay outside its language. Code, dated plans and every result, failed marks included,
-are public.
+we audit this optimism at every decision of a closed-loop planner. In a pre-registered study on 29
+systems, errors classed in advance as discouraging action never made planning worse than doing nothing
+on average, but only two of four marks were met, and the test was weak: isolation, the action these
+errors concern, was worth something on only three systems, and once the true gain is accounted for the
+measured optimism predicts nothing more about harm. On six public grids where isolating matters, a
+held-out likelihood search over readable causes learned which isolations are dangerous from twenty
+incidents when its language contained the trigger, and not otherwise. In a further study, not
+registered in advance, the same grids were given the overloads of a DC power flow: the topological
+planner kept beating doing nothing on average but lost most of its value, did worse than nothing on the
+three largest grids at the stronger setting, and the search could not repair it. Code, dated plans and
+every result, failed marks included, are public.
 \end{abstract}
 
 \section{Introduction}
@@ -65,13 +65,16 @@ Our contributions are empirical:
   \item A pre-registered study on 29 systems that separates errors about the world from errors
         about actions, and errors that flatter acting from errors that discourage it, with the error
         term of the bound audited at every decision. Errors that discourage acting cost value but
-        never made planning worse than doing nothing; measured optimism, not the kind or size of the
-        error, predicted harm (Section~\ref{sec:direction}).
+        never made planning worse than doing nothing on average; the measured optimism correlates with
+        harm, but no more than the true gain it contains (Section~\ref{sec:direction}).
   \item A map of where a classical repair works: a held-out likelihood search over readable causes,
         tested with its exact cause removed, a cause outside its language, targeted, reactive or
         absent actions in past incidents, few incidents, and no hidden cause; and a pre-registered
         test, on six grid topologies, of whether it learns the mechanism or only to stop isolating
         (Section~\ref{sec:search}).
+  \item A study, not registered in advance, on the same grids with the overloads of a DC power flow
+        in the true world and a topological planner, with the share of demand not served
+        (Section~\ref{sec:physics}).
   \item Two negative results: hidden causes written in words by agents that never saw the code were
         worth almost nothing to a planner that knows them (Section~\ref{sec:knowledge}), and real
         outage records show that failures pair beyond the local map, which says nothing about errors
@@ -101,8 +104,10 @@ harden, back up or restore components, at a cost, within a budget. The \emph{mis
 \]
 where $\overline{F}$ is the criticality-weighted share of failed components and $\overline{S}$ the
 weighted share of service delivered, both averaged over the 24 steps, and $B$ the share of the budget
-spent. Doing nothing scores between about $0.1$ and $0.6$ depending on the system and its first
-failures; a good plan gains a few hundredths. Planners minimise $0.75$ times the mean plus $0.25$
+spent. Doing nothing scores between about $0.1$ and $0.6$ on most systems, and from $0.03$ to $0.83$ on
+the grids of Sections~\ref{sec:search} and~\ref{sec:physics}, depending on the first failures; a good
+plan gains a few hundredths. The loss has no physical unit; Section~\ref{sec:physics} also reports the
+share of demand not served. Planners minimise $0.75$ times the mean plus $0.25$
 times the CVaR$_{90}$ of the simulated loss.
 
 \paragraph{Sensors.} Sensor uncertainty $u$ sets several imperfections at once: false negatives
@@ -167,8 +172,10 @@ itself make planning worse than doing nothing.
 Each study in Sections~\ref{sec:cost} to~\ref{sec:knowledge} wrote its arms, measures and pass marks
 in a dated document of the public repository before the run that decides them. The two studies
 written after reviews of an earlier version (Sections~\ref{sec:direction} and~\ref{sec:search}) were
-also pushed before their judgement, so the host records when they existed; for the earlier ones the
-dates are those of the commits. Development uses its own seed ranges; each judgement uses a range
+also pushed before their judgement, so the host records when they existed, but only hours before; for
+the earlier ones the dates are those of the commits. The study of Section~\ref{sec:physics} was not
+registered in advance: its settings were chosen on development seeds and it was run once on new ones,
+but its analyses were not fixed before the run. Development uses its own seed ranges; each judgement uses a range
 that nothing else touches and is run once. Comparisons are paired on identical worlds with common
 random numbers and reported with 95\% $t$ intervals, with Holm correction where several tests share a
 question. Where we claim generality we treat systems, not worlds, as the unit. Analyses decided after
@@ -191,6 +198,33 @@ the same planner: \emph{naive} uses the map; \emph{calibrated} adds the fitted r
 adds the true mechanism at its true strength to the fitted rates; \emph{waiting} never acts.
 \emph{Informed} is a reference, not an oracle: with no hidden mechanism it loses $0.007 \pm 0.006$ to
 \emph{naive}, the price of the fitted rates. The later studies use no fitted rates.
+Table~\ref{tab:arms} lists the arms and measures of all studies.
+
+\begin{table}[t]
+  \centering
+  \caption{Arms and measures. Every planning arm is the same planner; only its simulator differs.}
+  \label{tab:arms}
+  \footnotesize
+  \begin{tabular}{lll}
+    \toprule
+    Name & What it is & Used in \\
+    \midrule
+    Waiting, doing nothing & never acts & all \\
+    Naive, trusting the map & simulator with the mapped system only & all \\
+    Calibrated & naive plus failure rates fitted to incidents & \S\ref{sec:cost} \\
+    Informed & calibrated plus the true mechanism & \S\ref{sec:cost}, \S\ref{sec:general} \\
+    Reference & naive plus the true mechanism, no fitted rates & \S\ref{sec:direction}, \S\ref{sec:search} \\
+    Never & naive with isolation forbidden & \S\ref{sec:direction}, \S\ref{sec:search}, \S\ref{sec:physics} \\
+    Phantom & naive plus a mechanism the world does not have & \S\ref{sec:direction}, \S\ref{sec:physics} \\
+    Search & naive plus the cause chosen from incidents & \S\ref{sec:search}, \S\ref{sec:physics} \\
+    \midrule
+    Harm & loss of an arm minus loss of doing nothing; positive is worse & \\
+    Regret & loss of an arm minus loss of the reference or informed arm & \\
+    Recovered & share of the regret of naive that the search removes & \\
+    Optimism & $b(\varnothing) - b(\hat a)$ summed over the executed decisions & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \section{What a missing cause costs}
 \label{sec:cost}
@@ -243,7 +277,9 @@ with the same random numbers. Summed over the mission this gives the measured op
 $b(\varnothing) - b(\hat a)$, and the size of the error, the mean of $|b|$ over the two plans. We judged
 20 worlds per system. Before any run, a missing \emph{rebound} and a phantom \emph{remote} (whose links
 isolation cuts) were classed as flattering acting, and a phantom \emph{rebound} and a missing
-\emph{remote} as discouraging it; \emph{storm}, whose sign was unclear, enters no mark.
+\emph{remote} as discouraging it. \emph{Storm} enters no mark; that decision was taken after a timing
+run on three systems had shown its audited error with signs opposite to what one would guess, and the
+plan records it.
 
 \paragraph{Results.} With no error, planning beat doing nothing by $0.030 \pm 0.011$, with systems
 as the unit (Figure~\ref{fig:direction}). Two of the four marks were met.
@@ -260,12 +296,14 @@ direction for \emph{rebound} ($+0.031 \pm 0.014$) but not for \emph{remote}, who
 more regret than its phantom ones ($-0.076 \pm 0.019$). Regret and harm against doing nothing are
 different quantities, and the bound speaks only of the second.
 
-\emph{Mark 3, met, but weaker than it looks.} Over the 522 cells of system, mechanism, direction and
+\emph{Mark 3, met, but explained by the accounting.} Over the 522 cells of system, mechanism, direction and
 strength, harm correlates with the measured optimism (Spearman $0.51$) more than with the size of the
-error ($0.10$; difference $0.35$ to $0.48$, bootstrap over systems). Three caveats. First, the measured
+error ($0.10$; difference $0.35$ to $0.48$, bootstrap over systems). This says less than it seems. First, the measured
 optimism is the believed gain minus the gain under the true mechanism, and the latter is itself an
-estimate of the harm: it correlates with harm at $0.83$, which checks the audit rather than predicting
-anything. Second, the size of the error includes offsets common to both plans; against the unsigned
+estimate of the harm: it correlates with harm at $0.83$. Once it is accounted for, the optimism adds
+nothing: the partial Spearman correlation of harm and optimism given the true gain is $-0.13$ (95\%
+bootstrap interval over systems $-0.26$ to $0.04$; analysis added after the reviews). The mark checks
+the audit rather than showing that optimism predicts harm. Second, the size of the error includes offsets common to both plans; against the unsigned
 optimism $|b(\varnothing)-b(\hat a)|$ the correlation is $0.30$, so the sign matters, but less than the
 comparison with size suggests. Third, the pooled correlation mixes mechanisms: within one mechanism and
 direction it ranges from $0.07$ to $0.83$, and at the level of single worlds it is $0.28$. What the
@@ -459,6 +497,9 @@ beat it too, on three variants, with the six systems as units and Holm correctio
 Two of the three marks were met (Table~\ref{tab:isolation}). When only generators are overloaded, the
 search beat never isolating by $0.018 \pm 0.014$ with random operators and $0.022 \pm 0.014$ with reactive
 ones, keeping 67\% and 83\% of the value of isolating and isolating as often as the reference planner.
+The two variants share their worlds and their hidden overload and differ only in the incidents, so
+they are one finding under two policies of the past operators, not two; with six systems and
+one-sided tests on five degrees of freedom it is a thin one.
 When the trigger lay outside the language, it did not ($-0.002 \pm 0.029$): it kept 6\% of that value,
 and recovered a third of what trusting the map lost. With the overload on every neighbour, never
 isolating was as good as knowing the cause, and so was the search. With reactive operators and no hidden
@@ -483,6 +524,78 @@ operators' actions confound with failure; the false discoveries cost $0.002 \pm 
     Generators only, reactive     & $+0.059 \pm 0.038$ & $+0.026 \pm 0.018$ & $+0.005 \pm 0.012$ & 3.1 / 3.4 & met \\
     Every neighbour, reactive     & $+0.172 \pm 0.071$ & $-0.001 \pm 0.010$ & $+0.000 \pm 0.000$ & 0.0 / 0.0 & -- \\
     None, reactive                & $0$                & $+0.052 \pm 0.026$ & $+0.002 \pm 0.008$ & 5.8 / 6.5 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{A world with power flows}
+\label{sec:physics}
+
+On a real grid the overload that follows the loss of a bus is set by how power flows redistribute,
+which reaches lines far from the bus, not by a hazard on its neighbours~\cite{hines2010topological}.
+This study, asked for by the reviews and \emph{not registered in advance}, gives the six grids of
+Section~\ref{sec:search} their electrical data from MATPOWER (line reactances, generator outputs and
+capacities, demand) and adds to the true world the overloads of a DC power flow, while every planner
+keeps the topological simulator of the earlier studies.
+
+\paragraph{Design.} A bus that has failed or is isolated leaves the network with its lines, demand
+and generation. In each remaining island, generation is scaled to the demand, or demand is shed in
+proportion where the island cannot produce enough; a DC power flow gives the flow on every line. A
+line rated at twice its flow in the intact grid (with a floor for lightly loaded lines) adds to the
+hazard of both its end buses $k$ times its overload above the rating. We use $k = 0$, the same
+worlds without physics as a control, and $k = 0.1$ and $0.4$. A first setting ($k = 0.5$ and $2$,
+ratings 1.5 times the intact flows) made every grid collapse in a pilot world and was dropped; the
+settings were then chosen on the loss of doing nothing in 18 development worlds, before any planner
+ran on the 30 new worlds per grid that we report. The arms are \emph{waiting}; \emph{naive}, greedy
+Monte Carlo with the map, audited at every decision against the same simulator with the power flow;
+\emph{never}, the map with isolation forbidden; \emph{phantom}, the map plus a phantom \emph{rebound}
+at full strength, an error that discourages isolating; and the search of Section~\ref{sec:search}
+over twenty incidents with random or reactive operators. No planner knows the physics: a planner
+whose simulator ran the power flow was too slow to run. We also record the share of demand not
+served, averaged over the mission.
+
+\paragraph{Results.} Table~\ref{tab:physics} gives the comparisons, with the six grids as units.
+\begin{itemize}
+  \item \emph{Planning still beat doing nothing on average}, but its value fell as the overloads
+        grew: by $0.127$, $0.066$ and $0.026$ of mission loss, or from 61\% to 32\% of demand not
+        served without physics and from 74\% to 60\% at $k = 0.4$. At $k = 0.4$ it did worse than
+        doing nothing on the three largest grids ($+0.011$ to $+0.018$) and in 93 of 180 worlds.
+  \item \emph{The bound's condition held, its size did not rank harm.} With physics, in 101 of the
+        104 worlds where planning lost more than $0.02$ to doing nothing, the audited optimism was
+        positive. But across worlds, harm and optimism were uncorrelated (Spearman $0.00$ and
+        $-0.01$), while harm and the true gain correlated at $0.57$ and $0.40$.
+  \item \emph{Discouraging isolation stayed safe on average.} The planner with the phantom
+        overload never isolated, lost value against \emph{naive} ($0.058$ without physics,
+        $0.016$ at $k = 0.4$), and still beat doing nothing on average, though at $k = 0.4$ not on
+        four grids. Its audited optimism was positive ($+0.036$): it moved the budget to other
+        actions that the power flow made worth less.
+  \item \emph{The repair did not help.} The search, whose language cannot express a power flow,
+        mostly chose \emph{isolated $\to$ everyone} (89 and 81 of 180 worlds) and cut the isolations from
+        about six per mission to three or two, but isolation was still worth something here, so it did worse than trusting the
+        map, by $0.016 \pm 0.009$ at $k = 0.1$ (on all six grids) and $0.004 \pm 0.014$ at $k = 0.4$,
+        and no reliable amount better than never isolating. Without physics it found a cause in 157
+        of 180 worlds, all false, at a cost of $0.002 \pm 0.014$.
+\end{itemize}
+Errors of the simulator about flows flattered acting, eroded the value of planning, and on the
+largest grids made it worse than doing nothing; the search could not repair them. These grids remain
+models: the dynamics besides the overloads are the topological ones, an isolated bus loses all its
+lines, and nobody operates a grid by isolating buses.
+
+\begin{table}[t]
+  \centering
+  \caption{Six grids whose true world adds the overloads of a DC power flow, 30 worlds each, with
+  the same worlds without overloads as a control ($k = 0$). Losses, means and 95\% intervals over the
+  six grids; demand not served by doing nothing and by \emph{naive}. Not registered in advance.}
+  \label{tab:physics}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lcrrrrr}
+    \toprule
+    $k$ & Demand not served & Naive $-$ nothing & Naive $-$ never & Phantom $-$ naive & Search $-$ naive & Search $-$ never \\
+    \midrule
+    0   & 61\% $\to$ 32\% & $-0.127 \pm 0.084$ & $-0.065 \pm 0.024$ & $+0.058 \pm 0.023$ & $+0.002 \pm 0.014$ & $-0.063 \pm 0.018$ \\
+    0.1 & 69\% $\to$ 49\% & $-0.066 \pm 0.071$ & $-0.033 \pm 0.029$ & $+0.032 \pm 0.026$ & $+0.016 \pm 0.009$ & $-0.017 \pm 0.028$ \\
+    0.4 & 74\% $\to$ 60\% & $-0.026 \pm 0.060$ & $-0.013 \pm 0.020$ & $+0.016 \pm 0.022$ & $+0.004 \pm 0.014$ & $-0.009 \pm 0.016$ \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -543,15 +656,20 @@ another~\cite{ross2012agnostic}, and predictions that change what they predict a
 performative~\cite{perdomo2020performative}. Recent work makes the decision-relevance point for learned
 world models~\cite{wang2026drpe,aguilar2026verified} and for simulators used to train language
 agents~\cite{mao2026errors}. We do not propose a method against these failures; we measure, in one
-domain, which errors trigger them, and show that the measured optimism of the bound is a useful
-diagnostic.
+domain, which errors trigger them; the measured optimism of the bound is useful only in the sense
+that it bounds the harm; beyond the true gain it predicts nothing
+(Section~\ref{sec:direction}). Calibrating a simulator with an explicit model discrepancy term is the
+statistical answer to the same problem~\cite{kennedy2001bayesian}.
 
 \paragraph{Cascades and their data.} Models of cascading blackouts, with power flows~\cite{carreras2004complex,nedic2006criticality}
 or between interdependent networks~\cite{dobson2007complex,buldyrev2010catastrophic}, study how
 failures spread; topological models can mislead about
 power-grid vulnerability~\cite{hines2010topological}. Protective removal of components can stop or
 worsen a cascade~\cite{motter2004cascade}; in grids, controlled islanding~\cite{senroy2006decision} is
-its real counterpart, and topology control is learned in the L2RPN challenges~\cite{marot2020learning}; and in power networks removing a line can destabilise others,
+its real counterpart, switching lines out to relieve flows is optimised in transmission
+switching~\cite{fisher2008optimal}, interaction models learn which line outages lead to which from
+simulated cascades~\cite{qi2015interaction}, and topology control is learned in the L2RPN
+challenges~\cite{marot2020learning}; and in power networks removing a line can destabilise others,
 the physical analogue of \emph{rebound}~\cite{witthaut2012braess}. Utility outage data show propagation
 that is local in an influence graph but not on the grid~\cite{hines2017cascading,zhou2019influence}, and
 give statistics of cascade size~\cite{dobson2012estimating,dobson2016obtaining}. Inferring who
@@ -569,34 +687,40 @@ search plays the structural role without a model, as a baseline that such work c
 
 \section{Limitations}
 
-All decision worlds are simulated, including on the IEEE topologies, whose parameters are drawn once
-per grid; only the outage records are real. The strengths of \emph{rebound} are large, and its
-neighbourhood is topological, whereas real overloads after a protective action spread through the
-physics of the network. Incident timelines are complete and exact. The search's language contains
-\emph{rebound} exactly; Section~\ref{sec:search} tests two causes outside it, one per study.
-The audit of Section~\ref{sec:direction} values the plans actually executed, not every candidate, and
-with the planner's own belief rather than the true state. One planner is audited; the replication over
-planners uses the earlier measures. The audit needs the true mechanism, which a real operator does not
-have, and the direction of each error was classed by hand. The blind causes were written by agents of one model family. No
-language model was run. Effects are small in absolute terms: planning is worth about $0.03$ of mission
-loss, and isolating is worth something on only a few systems, which limits what any error about
-isolation can cost. 24 of the 29 systems were written by language-model agents and weigh most in the
-averages over systems.
+All decision worlds are simulated; only the outage records are real. On the grids, the parameters
+other than the electrical ones are drawn once per grid, the spread besides the overloads is
+topological, an isolated bus loses all its lines, and the power flow is DC with ratings set by a rule;
+operators switch lines and shed load rather than isolate buses. No planner that knows the power flow
+was run, so Section~\ref{sec:physics} cannot say how much value the topological planner leaves. The
+strengths of \emph{rebound} are large and set by hand. Incident timelines are complete and exact. The
+search's language contains \emph{rebound} exactly; Sections~\ref{sec:search} and~\ref{sec:physics}
+test three causes outside it, and it repaired none of them well. The audit values the plans actually
+executed, not every candidate, with the planner's own belief rather than the true state; it needs the
+true mechanism, which a real operator does not have, and beyond the true gain its optimism predicts
+nothing about harm. One planner is audited. The direction of each error was classed by hand, and the
+phantom overload, classed as discouraging, had a positive audited optimism in the world with power
+flows. 24 of the 29 systems were written by language-model agents of one model family and weigh most in
+the averages over systems; isolating was worth something on only three of them. Effects are small in
+mission loss (planning is worth about $0.03$ on the 29 systems), though on the grids they amount to tens
+of points of demand served. The studies were designed one after another, each after seeing the
+results of the previous ones, and no correction spans their marks; the plans were pushed only hours
+before their judgements, and the study of Section~\ref{sec:physics} was not registered at all.
 
 \section{Conclusion}
 
-Across 29 systems, the errors of a simulator that made planning worse than doing nothing were those
-that flattered the plans the planner picked, as a known bound requires; errors that discouraged acting
-cost value but, on average, never that. The marks that failed matter as much: regret was not larger in
-the flattering direction, and the overload that motivated this work did not hurt on average, because on
-most of these systems isolating is worth little and errors about it cannot cost much. The audited
-optimism is close to the harm it bounds, and what the planner can see of it, its own believed gain, does
-not predict harm. Where isolating matters, a likelihood search over readable causes learned which
-isolations are dangerous from twenty incidents, even when past operators acted in reaction to coming
-failures, and did better than giving up isolation; when the trigger lay outside its language, it did no
-better than giving up. The practical reading is modest: the question to ask of a simulator is less how
-wrong it is than whether its errors favour the plans it recommends over doing nothing, and that can only
-be checked against the outcomes of acting, recorded in a language rich enough to say what triggers them.
+A known bound says that planning against a wrong simulator can do worse than doing nothing only when
+the simulator flatters the chosen plan. Our studies support the condition and little more. Across 29
+systems, errors that discouraged acting cost value but never, on average, made planning worse than
+doing nothing; in a world with power flows, nearly every world where planning did clearly worse than
+nothing had a positive audited optimism. But the size of that optimism did not rank harm beyond the
+true gain it contains, the error that motivated the work did not hurt on average, and most of the
+systems could not test errors about isolation because isolating was worth little there. Where
+isolating matters, a likelihood search over readable causes learned which isolations are dangerous when
+its language could say what triggers them, and did no better than giving up isolation, or worse, when
+it could not, as with overloads that follow a power flow. The practical reading is modest: ask of a
+simulator whether its errors favour the plans it recommends over doing nothing, check it against
+recorded outcomes of acting, and expect a repair from incidents to work only if the language of causes
+can express what really triggers the failures.
 
 \paragraph{Reproducibility.} Code, plans with their dates, result files with the commit that produced
 them, and the scripts behind every number are at

@@ -1,0 +1,9 @@
+{
+  "part": "pilot",
+  "seeds": [
+    92000,
+    92000
+  ],
+  "commit": "d38b3e70f29c73f02edd059cd0f79714df0e5fe4",
+  "uncommitted_changes": false
+}

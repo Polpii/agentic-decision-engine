@@ -1,4 +1,4 @@
-\begin{thebibliography}{54}
+\begin{thebibliography}{57}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -77,6 +77,12 @@ Amir-massoud Farahmand, Andr{\'e} Barreto, and Daniel Nikovski.
 \newblock Value-aware loss function for model-based reinforcement learning.
 \newblock In \emph{Proceedings of the 20th International Conference on
   Artificial Intelligence and Statistics}, 2017.
+
+\bibitem[Fisher et~al.(2008)Fisher, O'Neill, and Ferris]{fisher2008optimal}
+Emily~B. Fisher, Richard~P. O'Neill, and Michael~C. Ferris.
+\newblock Optimal transmission switching.
+\newblock \emph{IEEE Transactions on Power Systems}, 23\penalty0 (3):\penalty0
+  1346--1355, 2008.
 
 \bibitem[Gomez~Rodriguez et~al.(2010)Gomez~Rodriguez, Leskovec, and
   Krause]{gomez2010inferring}
@@ -168,6 +174,12 @@ Michael Kearns and Satinder Singh.
 \newblock Near-optimal reinforcement learning in polynomial time.
 \newblock \emph{Machine Learning}, 49:\penalty0 209--232, 2002.
 
+\bibitem[Kennedy and O'Hagan(2001)]{kennedy2001bayesian}
+Marc~C. Kennedy and Anthony O'Hagan.
+\newblock Bayesian calibration of computer models.
+\newblock \emph{Journal of the Royal Statistical Society: Series B},
+  63\penalty0 (3):\penalty0 425--464, 2001.
+
 \bibitem[Kidambi et~al.(2020)Kidambi, Rajeswaran, Netrapalli, and
   Joachims]{kidambi2020morel}
 Rahul Kidambi, Aravind Rajeswaran, Praneeth Netrapalli, and Thorsten Joachims.
@@ -232,6 +244,13 @@ Juan Perdomo, Tijana Zrnic, Celestine Mendler-D{\"u}nner, and Moritz Hardt.
 Marek Petrik, Mohammad Ghavamzadeh, and Yinlam Chow.
 \newblock Safe policy improvement by minimizing robust baseline regret.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2016.
+
+\bibitem[Qi et~al.(2015)Qi, Sun, and Mei]{qi2015interaction}
+Junjian Qi, Kai Sun, and Shengwei Mei.
+\newblock An interaction model for simulation and mitigation of cascading
+  failures.
+\newblock \emph{IEEE Transactions on Power Systems}, 30\penalty0 (2):\penalty0
+  804--819, 2015.
 
 \bibitem[Ross and Bagnell(2012)]{ross2012agnostic}
 St{\'e}phane Ross and J.~Andrew Bagnell.
