@@ -3,193 +3,276 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
-\title{Search Before Models: What Language Agents Add\\to Decisions About Cascading Failures}
-\author{Paul-Peter Arslan\\Independent researcher}
+\newtheorem{proposition}{Proposition}
+
+\title{Wrong About One's Own Actions: When Planning With a\\Misspecified Simulator Is Worse Than Doing Nothing}
+\author{Paul-Peter Arslan\\Institute for Future Technologies}
 \date{December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Language-model agents are increasingly proposed for operational decisions under uncertainty, and for
-repairing the simulators those decisions rely on. We ask what they add once a well-designed classical
-rival is in the room. We built an open testbed that simulates failures spreading through connected
-systems and lets classical optimisers, tool-using agents and hybrids try to contain them behind a
-policy gate. Six studies, each with its plan and pass marks fixed before any result and judged once on
-reserved seeds, give a consistent picture. A hybrid agentic system matched greedy Monte Carlo search
-but did not beat it, at higher cost. Near-ideal inference bounded the gain of a better reasoner at
-$0.007 \pm 0.011$. When the simulator missed a cause of failures, errors about the side effects of
-the planner's own actions made planning worse than doing nothing, and a search over 160 to 178 simple
-causes fitted to twenty incidents repaired most of the damage without any language model. Public
-records of 20{,}566 power-line outages show that real failures do leave the map: 76\% of linked
-outage pairs within an hour, beyond chance, involve lines with no common substation. Finally, 122
-hidden causes written in words by agents that never saw the code barely changed a decision: knowing
-them exactly gained $0.0008$ (95\% CI $-0.0027$ to $+0.0043$), so no reader, however capable, could
-have helped. We conclude that studies of language models that plan with, or correct, simulators should
-report a classical search baseline and first check that the knowledge at stake changes decisions.
-Code, plans and every run are public.
+Planners that protect connected systems from cascading failures rely on simulators that always leave
+some cause out. We ask which omissions matter, whether classical learning from past incidents can
+repair them, and what would be left for a language model, which is often proposed for this role. In
+a testbed with hidden state, noisy sensors and Monte Carlo planning, we hide three kinds of cause
+from the planner: groups of components that fail together, links missing from the map, and overloads
+that the planner's own protective actions cause. Errors about the world cost little; the error about
+the effect of actions made planning worse than doing nothing, by $0.063 \pm 0.022$ in mission loss.
+A pre-registered replication over three planners, three noise levels and two public IEEE grid
+topologies confirms this in all nine conditions, although its size depends on the system and is nil on
+one of five systems. An elementary bound explains the pattern: the
+cost of a simulator error depends on how unevenly it falls on the actions being compared, not on its
+size. A held-out likelihood search over 160 to 178 simple causes, fitted to twenty past incidents,
+repaired most of the damage without any language model, but not within the margin we had set in
+advance: on one system it often mistook the overload for components failing together. Public records of 20{,}566 power-line
+outages confirm that real failures leave the map: 76\% of linked outage pairs within an hour, beyond
+chance, involve lines with no common substation. Finally, 122 hidden causes written in words by
+agents that never saw the code barely changed any decision, so even a perfect reader of their meaning
+would have gained almost nothing. Plans, code and every run are public.
 \end{abstract}
 
 \section{Introduction}
 
-Agentic systems are proposed for decisions such as which server to isolate, which supplier to
-replace, or which line to reinforce. These decisions are taken under uncertainty, with a simulator
-that is never quite right, and the hope is that a language model brings judgement that classical
-methods lack: reading incident reports, guessing hidden causes, choosing better plans.
+Decisions about cascading failures, such as which server to isolate, which line to switch off or which
+supplier to replace, are planned against a simulator of how failures spread. The simulator is never
+quite right. Two questions follow for anyone who builds such a planner: which errors of the simulator
+actually change decisions, and how should they be found and fixed? Language models are increasingly
+proposed for the second task, reading incident reports and proposing the causes a simulator
+misses~\cite{holt2025gsim,hwang2026siris}.
 
-We test that hope in a setting where the alternatives are strong and the comparisons are fair. Our
-contributions are:
+We study both questions in an open testbed where the true world, the planner's simulator and the
+data available to repair it are under control. Our contributions are:
 \begin{itemize}
-  \item An open testbed for decisions about cascading failures, with hidden state, noisy sensors,
-        Monte Carlo planning with common random numbers, tool-using agents and a deterministic policy
-        gate (Section~\ref{sec:testbed}), and a protocol in which every study fixes its plan and
-        marks before running and is judged once on reserved seeds (Section~\ref{sec:protocol}).
-  \item Evidence that, in this setting, agentic orchestration does not beat good classical search,
-        and that the measurable ceiling for a better reasoner is small (Sections~\ref{sec:main},
-        \ref{sec:ceiling}).
-  \item A controlled study of simulator misspecification showing that errors about the effects of
-        one's own actions are the costly ones, and that a classical structure search repairs most of
-        them without a language model (Section~\ref{sec:wrong}).
-  \item Empirical evidence from real outage records that failures travel off the map
-        (Section~\ref{sec:outages}).
-  \item A blind test in which 24 systems and 122 meaningful hidden causes were written by agents that
-        never saw the code. Knowing the causes barely changed decisions, which leaves no room for a
-        reader (Section~\ref{sec:meaningful}).
+  \item A controlled comparison of three kinds of simulator omission. Omitting causes that act on
+        the world cost little; omitting the side effects of the planner's own actions made planning
+        worse than doing nothing (Section~\ref{sec:cost}).
+  \item A pre-registered replication of this result over three planners, three levels of sensor
+        noise and two public grid topologies, where it held in all nine conditions
+        (Section~\ref{sec:general}).
+  \item An elementary bound that explains the pattern: what matters is the spread of the error
+        across the actions compared (Section~\ref{sec:bound}).
+  \item Evidence that a classical structure search with a held-out likelihood test repairs most of
+        the damage from twenty incidents, without a language model (Section~\ref{sec:search}), and
+        that real outages do travel off the map (Section~\ref{sec:outages}).
+  \item A blind test of what remains for a language model: 122 causes with a meaning, written by
+        agents that never saw the code, barely changed decisions (Section~\ref{sec:llm}).
 \end{itemize}
-Most of these results are negative or boundary results. We report them because they bound claims
-that are easy to make without a classical baseline, and because concurrent work reaches the same
-conclusion from other directions (Section~\ref{sec:related}).
+Every study fixed its plan and pass marks in a committed document before the run that decides it,
+and was judged once on seeds reserved for it.
 
-\section{Testbed}
-\label{sec:testbed}
+\section{Setting}
+\label{sec:setting}
 
-\paragraph{Systems.} A system is a directed graph. Each link carries two separate couplings: the
-per-step chance that a failed source makes its target fail, and the share of the target's service
-lost while the source delivers nothing. This expresses malware (high spread, low dependency), supply
-chains (the reverse) and infrastructure (both, with load shifting within redundancy groups). Three
-generated environments, an enterprise network, a supply chain and a cloud platform, provide worlds of
-14 to 80 nodes; custom systems can be imported.
+\paragraph{Systems and dynamics.} A system is a directed graph of $n$ components. At each step a
+working component $j$ fails with probability $1-e^{-h_j}$, where its hazard
+\[
+  h_j = s_j\Big(\eta_j + f_j \sum_i x_i f_i\, w_{ij} + m_j(x, a)\Big)
+\]
+adds a base hazard $\eta_j$ and the spread from failed components $x_i$ along mapped links of
+strength $w_{ij}$. The factor $s_j$ grows with the load of failed peers and shrinks when $j$ is
+hardened, and $f_j<1$ when $j$ is isolated. Failed components recover at their own rate, and each link also carries a dependency: the
+share of the target's service lost while its source delivers nothing. The term $m_j(x,a)$ is the
+\emph{mechanism}, hazard from causes beyond the map, which may depend on the state $x$ and on the
+actions $a$.
 
-\paragraph{Missions.} A mission lasts 24 steps, with a decision every 6. The true state is hidden;
-sensors observe part of it with noise, and a belief filter estimates what has failed. Actions isolate,
-harden, back up or restore nodes, at a cost. The mission loss combines service lost, weighted by
-criticality, with the cost of the actions taken. Shocks may strike during a mission.
+\paragraph{Missions.} A mission lasts 24 steps, with a decision every 6. Sensors observe part of the
+state with noise, and a belief filter estimates what has failed. Actions isolate, harden, back up or
+restore components, at a cost. The mission loss combines the service lost, weighted by criticality,
+with the cost of the actions taken; doing nothing has no cost.
 
-\paragraph{Decision makers.} Classical strategies are runbook rules, greedy Monte Carlo, integer
-programming and cross-entropy search. Agentic strategies are a reasoner alone (one call, no tools), a
-single tool-using agent and a multi-agent team, built on LangGraph; a hybrid adds the optimisers and a
-computed arbiter. Agents call simulation tools and never do the arithmetic; deterministic policy rules
-decide what may execute, and critical plans wait for a person. A clairvoyant planner that sees the true
-state is a non-deployable reference. All strategies meet the same worlds with the same random numbers.
+\paragraph{Planners.} Greedy Monte Carlo adds the action with the best simulated gain until none
+helps; cross-entropy search optimises whole plans~\cite{rubinstein1999cross}; integer programming
+solves a knapsack over simulated single-action gains. All evaluate plans with common random numbers
+under the planner's own simulator, and a deterministic policy gate decides what may execute.
+
+\paragraph{What the simulator leaves out.} The true world adds one mechanism that the planner's
+simulator lacks:
+\emph{storm}, three hidden groups of five components struck together at random;
+\emph{remote}, failures travelling along links missing from the map; and
+\emph{rebound}, neighbours of an isolated component failing more often, as when load shifts after a
+protective action. Each has three strengths. \emph{Storm} and \emph{remote} act whatever the planner
+does. \emph{Rebound} exists only when the planner acts.
+
+\subsection{Which errors matter: a simple bound}
+\label{sec:bound}
+
+Write $J(a)$ for the true expected loss of a plan $a$ and $\hat J(a) = J(a) + b(a)$ for its value
+under the planner's simulator, so that $b$ is the simulator's error on that plan. Let
+$\hat a = \arg\min_{a\in A} \hat J(a)$ over the candidate plans $A$, which include doing nothing,
+written $\varnothing$.
+
+\begin{proposition}
+\label{prop:spread}
+For every $a\in A$, $J(\hat a) - J(a) \le b(a) - b(\hat a)$. In particular
+$J(\hat a) - \min_A J \le \max_A b - \min_A b$, and planning does worse than doing nothing only if
+$b(\hat a) < b(\varnothing)$: the simulator is more optimistic about the chosen plan than about
+inaction.
+\end{proposition}
+\begin{proof}
+$J(\hat a) = \hat J(\hat a) - b(\hat a) \le \hat J(a) - b(\hat a) = J(a) + b(a) - b(\hat a)$. Take
+$a = \arg\min_A J$ for the second claim and $a = \varnothing$ for the third.
+\end{proof}
+
+The bound is elementary, but it separates the two kinds of omission. An error that adds the same
+hazard whatever the plan shifts every $\hat J(a)$ by a similar amount and leaves the ranking nearly
+intact, however large it is. An error carried by the actions themselves, such as \emph{rebound}, is
+zero for inaction and negative for exactly the plans that isolate. A planner then picks the plans its
+simulator flatters most. The bound concerns a single choice under exact expectations; the missions
+below repeat choices under noise and partial observation.
 
 \section{Protocol}
 \label{sec:protocol}
 
-Every study below fixed its arms, measures and pass marks in a committed document before the run that
-decides them. Development, tuning and training use their own seed ranges; each judgement uses a range
-that nothing else touches, and is run once. Comparisons are paired on identical worlds, reported with
-95\% intervals, with Holm correction where several tests share a question. Changes made after looking
-at data are marked as such, and exploratory runs are labelled. Roles that fail their marks are not
-built.
+Each study committed its arms, measures and pass marks before the run that decides them, in the
+public repository. Development uses its own seed ranges; each judgement uses a range that nothing else
+touches and is run once. Comparisons are paired on identical worlds with common random numbers,
+reported with 95\% $t$ intervals, with Holm correction where several tests share a question. Changes
+made after looking at data, and exploratory runs, are labelled as such.
 
-\section{Results}
+\paragraph{Learning from incidents.} Planners that learn see twenty past incidents on the same system,
+each a full timeline of failures and actions, as a good incident review would give. A per-component
+correction of the mapped hazard is fitted by expectation--maximisation for a Poisson model in which a
+failure means at least one event. The arms differ only in the simulator behind the same planner:
+\emph{naive} uses the map; \emph{calibrated} adds the fitted rates; \emph{informed} adds the true
+mechanism at its true strength; \emph{waiting} never acts.
 
-\subsection{Agentic orchestration against classical search}
-\label{sec:main}
+\section{What an omission costs}
+\label{sec:cost}
 
-We ran 3{,}600 missions on unseen worlds: 3 environments, 3 levels of sensor uncertainty, 40 seeds and
-10 strategies. In this study the agents reasoned with an offline rule-based surrogate behind the same
-interface as a language model, so it measures what the orchestration adds around a simple reasoner,
-not how well a language model decides.
+We ran 1{,}200 missions per arm on three generated environments (an enterprise network, a supply chain
+and a cloud platform, 32 components each), with greedy Monte Carlo at sensor uncertainty 0.4
+(Figure~\ref{fig:wrong}). With \emph{rebound} at full strength, the planner that trusts its map lost
+$0.093 \pm 0.026$ against the informed planner and did worse than doing nothing, by $0.039 \pm 0.018$
+at medium strength and $0.063 \pm 0.022$ at full strength. Its isolations kept triggering the effect
+it could not see. \emph{Remote} at full strength, where the missing links explain about half of all
+failures, cost $0.049 \pm 0.019$; \emph{storm} cost no reliable amount. Fitting failure rates to the
+incidents without the true cause made \emph{rebound} worse than not learning at all ($0.385$ against
+$0.346$ at medium strength): the fit blamed the components themselves for failures that the planner's
+actions had caused.
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.48\linewidth]{figures/main-study.pdf}\hfill
-  \includegraphics[width=0.48\linewidth]{figures/wrong-simulator.pdf}
-  \caption{\textbf{Left:} mean mission loss over 3{,}600 missions with 95\% intervals; the dashed
-  line is doing nothing. \textbf{Right:} extra loss over a planner that knows the true cause, when
-  isolating a node overloads its neighbours and the planner's simulator does not know it (120 missions
-  per point). Trusting the map ends above doing nothing; a search without a language model stays
-  close to zero.}
-  \label{fig:main}
+  \includegraphics[width=0.48\linewidth]{figures/wrong-simulator.pdf}\hfill
+  \includegraphics[width=0.48\linewidth]{figures/generality.pdf}
+  \caption{\textbf{Left:} extra loss over the informed planner as the hidden overload
+  (\emph{rebound}) grows, 120 missions per point. Trusting the map ends above doing nothing; the
+  systematic search of Section~\ref{sec:search} stays close to zero. \textbf{Right:} the same
+  comparison at full strength in the nine conditions of the replication (three planners, three noise
+  levels), each over 200 worlds on five systems; 95\% intervals.}
+  \label{fig:wrong}
 \end{figure}
 
-The hybrid's loss (0.269) matched greedy Monte Carlo: the paired difference was $-0.0008$ (95\% CI
-$-0.0030$ to $+0.0014$), at 110K rather than 64K rollouts per mission (Figure~\ref{fig:main}, left).
-The reasoner alone did worse than doing nothing (0.335 against 0.308). Given simulation tools, the same
-reasoner came within 0.006 of greedy search with a sixth of its rollouts, and splitting the work among
-several agents did not help. No strategy was safe: even the hybrid ended worse than doing nothing in
-36\% of missions, mostly because spending counts as a loss.
+\section{Does it hold elsewhere?}
+\label{sec:general}
 
-\subsection{The ceiling for a better reasoner}
-\label{sec:ceiling}
+The study above used one planner, one noise level and generated graphs. A second study, planned and
+committed before it ran, repeated the comparison with greedy Monte Carlo, cross-entropy search and
+integer programming, at sensor uncertainty 0.2, 0.4 and 0.6, on the three environments and on two
+public grid topologies: the IEEE 39-bus New England system~\cite{athay1979practical} and the IEEE 57-bus
+system, both from MATPOWER~\cite{zimmerman2011matpower}. A bus becomes a component; its kind
+(generator, load or transfer) and its criticality follow from the bus type and real demand, and the
+other parameters are drawn by a rule fixed in the plan. These grids test whether the result depends
+on the shape of generated graphs, not whether it predicts power-system behaviour.
 
-Before training or paying for a model, we bounded what a better one could gain (Table~\ref{tab:ceiling}).
-Replacing the planner's simplified beliefs with near-ideal inference, worlds sampled from everything the
-sensors had shown under the exact generating model, gained $0.007 \pm 0.011$ over greedy search. Giving
-the engine true facts before each decision, as a perfect reader of realistic incident reports would,
-gained $0.004 \pm 0.002$: authors who are sometimes wrong, not reading, limit the value. Asking the
-operator about the two most decision-relevant nodes failed its pre-registered mark on whole missions,
-because sensors deliver much the same information a few steps later. An untrained open model of
-4 billion parameters asked to explain audit findings failed its marks in a first test; with worked
-examples its answers became valid, but up to 11\% of its findings still had faults that code could
-count, so sentences filled by code were kept.
+Each of the nine conditions was judged on 200 worlds (Table~\ref{tab:general}). The pre-registered
+marks were that, with \emph{rebound} at full strength, trusting the map loses to doing nothing in at
+least seven conditions after Holm correction and on each grid alone; that the search stays within
+0.010 of the informed planner in at least seven; and that \emph{rebound} costs more than \emph{storm}
+and \emph{remote} in at least seven. Each mark is reported below, met or not.
+
+The first mark was met in all nine conditions, each with Holm-corrected $p < 10^{-4}$: trusting the
+map lost to doing nothing by $0.082$ to $0.107$. On each grid alone, with the nine conditions averaged
+per world, it lost by $0.120 \pm 0.018$ (39 buses) and $0.102 \pm 0.019$ (57 buses). The third mark
+was also met in all nine: against the informed planner, \emph{rebound} cost $0.092$ to $0.141$,
+\emph{remote} $0.030$ to $0.059$ and \emph{storm} $0.005$ to $0.011$. The second mark was not met.
+The search's gap to the informed planner ranged from $0.001$ to $0.019$, so on average it recovered
+about 90\% of what trusting the map lost, but the upper end of its interval was below $0.010$ in only
+one condition.
+
+The size of the effect depended on the system (lower part of Table~\ref{tab:general}). On the supply
+chain, trusting the map cost nothing against doing nothing ($-0.002 \pm 0.013$); on the enterprise
+network it cost $0.214 \pm 0.021$. An analysis we had not planned locates the failure of the search
+in the same system. There it chose a group cause, components failing together, instead of a cause
+triggered by isolation in 165 of 360 worlds, against at most 36 of 360 on the other environments and
+none on the grids. When the search chose a cause triggered by isolation, its gap averaged $0.0002$
+over 1{,}593 worlds; when it chose a group cause, $0.10$ over 207. Twenty incidents do not always
+separate two causes that explain them almost equally well, and the held-out test is the weak point
+of the repair.
 
 \begin{table}[t]
   \centering
-  \caption{Change in mission loss against greedy Monte Carlo, the product's planner (95\% intervals). Negative is better.}
-  \label{tab:ceiling}
-  \begin{tabular}{lr}
+  \caption{Replication with \emph{rebound} at full strength: loss of trusting the map minus loss of
+  doing nothing, and loss of the search minus loss of the informed planner, over 200 worlds per
+  condition (95\% intervals); the lower part splits the same runs by system.}
+  \label{tab:general}
+  \small
+  \begin{tabular}{llrr}
     \toprule
-    Source of advantage & Change in loss \\
+    Planner & Noise & Trust map $-$ do nothing & Search $-$ informed \\
     \midrule
-    Near-ideal inference, same search (180 missions) & $-0.007 \pm 0.011$ \\
-    Perfect reader of realistic incident reports (180 missions) & $-0.004 \pm 0.002$ \\
-    Two questions to the operator before each decision (360 missions) & $-0.002 \pm 0.004$ \\
-    Clairvoyant: true state and parameters (reference) & $-0.027 \pm 0.012$ \\
+    Greedy Monte Carlo   & 0.2 & $+0.096 \pm 0.016$ & $+0.007 \pm 0.006$ \\
+                         & 0.4 & $+0.089 \pm 0.014$ & $+0.019 \pm 0.009$ \\
+                         & 0.6 & $+0.094 \pm 0.014$ & $+0.014 \pm 0.007$ \\
+    Cross-entropy        & 0.2 & $+0.090 \pm 0.015$ & $+0.001 \pm 0.008$ \\
+                         & 0.4 & $+0.086 \pm 0.014$ & $+0.011 \pm 0.008$ \\
+                         & 0.6 & $+0.082 \pm 0.013$ & $+0.014 \pm 0.007$ \\
+    Integer programming  & 0.2 & $+0.107 \pm 0.016$ & $+0.012 \pm 0.007$ \\
+                         & 0.4 & $+0.104 \pm 0.015$ & $+0.017 \pm 0.009$ \\
+                         & 0.6 & $+0.103 \pm 0.015$ & $+0.012 \pm 0.007$ \\
+    \midrule
+    \multicolumn{4}{l}{\emph{By system, nine conditions averaged per world (40 worlds each)}} \\
+    Enterprise network   &     & $+0.214 \pm 0.021$ & $+0.060 \pm 0.022$ \\
+    Supply chain         &     & $-0.002 \pm 0.013$ & $+0.001 \pm 0.003$ \\
+    Cloud platform       &     & $+0.039 \pm 0.018$ & $-0.000 \pm 0.003$ \\
+    IEEE 39-bus          &     & $+0.120 \pm 0.018$ & $+0.001 \pm 0.002$ \\
+    IEEE 57-bus          &     & $+0.102 \pm 0.019$ & $-0.003 \pm 0.003$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\subsection{When the simulator is wrong}
-\label{sec:wrong}
+\section{Repairing the simulator without a language model}
+\label{sec:search}
 
-Real simulators leave causes out. We gave the world hidden causes that the planner's simulator lacks,
-at three strengths each: groups of nodes struck together (\emph{storm}), unmapped links
-(\emph{remote}), and neighbours overloaded while a node is isolated (\emph{rebound}). Planners could
-learn from twenty past incidents. Arms ranged from a planner that trusts its map to one that knows the
-true cause, with 1{,}200 missions per arm in the judgement.
+If a list of known mechanisms includes the right one, choosing among them by held-out likelihood is
+enough: a learner that picks among \emph{storm}, \emph{remote} and \emph{rebound} recognised
+\emph{rebound} in 345 of 360 worlds and closed every gap to the informed planner within noise. The
+question is what happens when nobody listed the cause.
 
-\paragraph{Errors about one's own actions cost most.} With \emph{rebound} at full strength, the planner
-that trusts its map lost $0.093 \pm 0.026$ against the informed planner, and did worse than doing
-nothing by $0.039 \pm 0.018$ at medium strength and $0.063 \pm 0.022$ at full strength
-(Figure~\ref{fig:main}, right). Its isolations kept triggering the very effect it could not see.
-Fitting failure rates to the incidents without the true cause made matters worse than not learning
-at all.
+We therefore defined a small language of causes, read as a sentence: \emph{components that are}
+(failed, isolated, being restored) \emph{raise the hazard of} (themselves, what they feed, what feeds
+them, any neighbour, components of the same kind, layer or group, everyone) \emph{for} (all targets, or
+one kind of component). On our systems it holds 160 to 178 candidates. For each, one strength is
+fitted by expectation--maximisation on half of the incidents and scored on the other half, both
+ways. The best candidate is kept only if its held-out log-likelihood gain exceeds
+$3 + \log K$ for $K$ candidates tried, since many tries find something by luck. The search sees
+neither the true mechanism nor its family.
 
-\paragraph{A classical search repairs most of it.} A learner choosing among the three cause families
-by held-out log-likelihood recognised \emph{rebound} in 345 of 360 worlds and closed every gap to the
-informed planner within noise. A systematic search over a language of 160 to 178 simple causes (what a
-node does, to whom, and which kind feels it), with a held-out test and a penalty for the number of
-candidates, left a reliable gap in only one of nine cases: unmapped links between random nodes at full
-strength ($0.047 \pm 0.016$). Since those links are random, no knowledge of what the nodes are could
-have suggested them. Any study that shows a language model correcting a simulator should include such
-a search.
+On 1{,}200 new judged missions per arm, the search left a reliable gap to the informed planner in
+only one of nine cases: unmapped links between random components at full strength
+($0.047 \pm 0.016$). Its gaps for \emph{rebound} were $-0.000 \pm 0.004$, $-0.002 \pm 0.004$ and
+$0.016 \pm 0.013$ across strengths, against $0.052$ to $0.076$ for a learner restricted to the two
+wrong families. The one remaining case gives no opening to a language model: those links join
+components drawn at random, so nothing in their names or roles hints at them. In the replication of
+Section~\ref{sec:general}, the search was less reliable on one of five systems, where it often chose
+the wrong family. The language contains \emph{rebound} exactly; Section~\ref{sec:llm} tests causes
+written by others.
 
-\subsection{Real failures leave the map}
+\section{Real failures leave the map}
 \label{sec:outages}
 
 To check that off-map causes are not an artefact of our design, we analysed 20{,}566 automatic outages
 of transmission lines from the public records of the Bonneville Power Administration, 1999--2025.
 Pairs of outages on different lines were counted when close in time, and chance was removed by
-shifting records to other years at the same season.
+shifting records to other years at the same season (Table~\ref{tab:outages}).
 
 \begin{table}[h]
   \centering
@@ -206,20 +289,30 @@ shifting records to other years at the same season.
   \end{tabular}
 \end{table}
 
-A simulator that spreads failures only along physical links cannot produce these pairs
-(Table~\ref{tab:outages}), consistent with influence graphs learned from outage data rather than
-topology~\cite{zhou2019influence}. Substations are read from line names, so a shared one can be missed.
+A simulator that spreads failures only along physical links cannot produce these pairs, consistent
+with influence graphs learned from outage data rather than topology~\cite{zhou2019influence}.
+Substations are read from line names, so a shared one can be missed. The records do not say which
+protective actions were taken, so they say nothing about \emph{rebound}.
 
-\subsection{Hidden causes written blind}
-\label{sec:meaningful}
+\section{What is left for a language model?}
+\label{sec:llm}
 
-The hidden causes above were drawn at random, so knowing what parts \emph{are} could not help. The
-remaining hope for a language model is meaning: knowing that two plants share a river, or two services
-a library. To test it fairly, six fresh agents, given only a brief and no access to the code, each wrote
-four systems in words: 24 systems in twelve domains, 586 parts and 122 hidden causes, each with a
-shape (\emph{together}, \emph{chain} or \emph{response}), a frequency and a severity in words. A table
-fixed before any simulation turned words into hazards. Part B, a language-model reader proposing causes
-from the text, was planned but conditioned on this part.
+\paragraph{Causes with a meaning, written blind.} The causes above were random, so knowing what
+components \emph{are} could not help. The remaining case for a language model is meaning: knowing that
+two plants share a river, or two services a library. Six fresh agents, given a brief and no access to
+the code, each wrote four systems in words: 24 systems in twelve domains, 586 components and 122
+hidden causes, each with a shape (together, chain or response), a frequency and a severity in words.
+A table fixed before any simulation turned words into hazards.
+
+Over 240 judged worlds, a planner that ignores the causes lost only $0.0008$ more than one that knows
+them exactly (95\% interval over the 24 systems $-0.0027$ to $+0.0043$), against $0.031$ for doing
+nothing (Figure~\ref{fig:meaningful}). The ceiling for any reader of these causes is therefore
+indistinguishable from zero, and the planned language-model reader was not run. A forward version of
+the search did slightly \emph{worse} than ignoring the causes ($+0.0045$, $0.0000$ to $+0.0090$): it
+mostly added generic groups of components that had failed together in the incidents. An exploratory
+run with every hazard three times stronger changed neither conclusion. A planner that re-observes
+every six steps absorbs causes that strike groups or join two components; what it cannot absorb is a
+wrong belief about what its own actions do, as Proposition~\ref{prop:spread} predicts.
 
 \begin{figure}[t]
   \centering
@@ -229,77 +322,124 @@ from the text, was planned but conditioned on this part.
   \label{fig:meaningful}
 \end{figure}
 
-Over 240 judged worlds, a planner that ignores the causes lost only $0.0008$ more than one that knows
-them exactly (95\% CI $-0.0027$ to $+0.0043$), against $0.031$ for doing nothing
-(Figure~\ref{fig:meaningful}). The ceiling for any reader is therefore indistinguishable from zero. A
-forward version of the search, adding causes while they improved the held-out likelihood, did
-\emph{worse} than ignoring them ($+0.0045$, 95\% CI $0.0000$ to $+0.0090$): it mostly added generic
-groups of parts that had failed together in the incidents, which misled its plans. An exploratory run
-with every hazard three times stronger changed neither conclusion. A planner that acts on what it
-observes every six steps absorbs causes that strike groups of parts or link two of them; what it cannot
-absorb, as Section~\ref{sec:wrong} showed, is a wrong belief about what its own actions do. We did not
-run Part B: it could not have shown what it was meant to show.
-
-\subsection{A budgeted attacker}
-
-The testbed's audit needs the pair of entry points whose attack does most damage. At a tight budget of
-80 rollouts per node, a search that proposes pairs reaching different critical nodes and spends
-simulations on the best in rounds found more damage on 40 reserved systems than the two strongest single
-entry points ($+0.0069$, bootstrap 95\% CI $+0.0023$ to $+0.0122$), greedy search ($+0.0037$, $+0.0007$
-to $+0.0073$) and random pairs ($+0.0757$), with about 7\% fewer rollouts. The effect is concentrated
-in the minority of systems where the strongest singles overlap, and greedy catches up at larger budgets.
-As in the other studies, a search was enough and no model was added.
+\paragraph{Agents as planners.} The testbed also runs language agents as decision makers. In an
+earlier study of 3{,}600 missions with an offline rule-based reasoner in place of the model, a hybrid
+of agents and optimisers matched greedy Monte Carlo ($-0.0008$, 95\% CI $-0.0030$ to $+0.0014$) at
+higher cost, and better inference bounded the gain of a better reasoner at $0.007 \pm 0.011$
+(Appendix~\ref{app:agents}). Because that study used no real model, it bounds what orchestration adds
+around a simple reasoner, not what a language model decides. A study with three open-weight models,
+with its plan and marks committed, is listed under limitations.
 
 \section{Related work}
 \label{sec:related}
 
-\paragraph{Decision-relevant model errors.} Model-based reinforcement learning has long noted that
-models trained for likelihood need not be good for control~\cite{lambert2020objective} and proposed
-models that are equivalent only in value~\cite{grimm2020value}; decision-focused learning trains
-predictors through the decisions they induce~\cite{wilder2019melding,elmachtoub2022smart}. Concurrent
-work makes the same point for modern world models: error on decision-relevant dimensions predicts
-planning quality far better than total error~\cite{wang2026drpe}; language-model-synthesised code world
-models can be fully accurate on observed transitions yet lose at play because they omit rare pivotal
-rules~\cite{aguilar2026verified}; and which simulator errors matter for training language agents
-depends on how they change the learning signal~\cite{mao2026errors}. Our results add a planning setting
-with hidden state, a classical structure search as rival, real outage data, and causes written blind.
+\paragraph{Model errors that matter for decisions.} Model-based reinforcement learning has long noted
+that models trained for likelihood need not be good for control~\cite{lambert2020objective} and has
+proposed models that are equivalent only in value~\cite{grimm2020value}; decision-focused learning
+trains predictors through the decisions they induce~\cite{wilder2019melding,elmachtoub2022smart}.
+Robust planning guards against a set of possible transition models~\cite{iyengar2005robust,nilim2005robust}.
+Concurrent work makes the point for modern world models: error on decision-relevant dimensions predicts
+planning quality far better than total error~\cite{wang2026drpe}; synthesised code world models can be
+accurate on observed transitions yet lose because they omit rare pivotal rules~\cite{aguilar2026verified};
+and which simulator errors matter for training language agents depends on how they change the learning
+signal~\cite{mao2026errors}. We add a controlled contrast between errors on the world and errors on the
+effects of actions, a bound that separates them, and its replication across planners and topologies.
 
-\paragraph{Language models and wrong simulators.} Frontier models that identify a simulator's
-limitation often still make the wrong design choice~\cite{hwang2026siris}; agents adopt corrupted tool
-outputs and rarely warn users~\cite{yang2026overreliance}, which our trusting planner mirrors in
-planning; perturbations of transitions hurt tool-using agents far more than perturbations of
-observations~\cite{zhou2026agentrobustbench}, matching our finding that errors about actions cost most.
-Language models have been used to propose simulator structure that is then calibrated on
-data~\cite{holt2025gsim}; our search plays that structural role without a model, which isolates what a
-model would contribute.
+\paragraph{Learning cascades from events.} Inferring who influences whom from timed events is classical,
+from diffusion networks~\cite{gomez2010inferring} to multivariate Hawkes
+processes~\cite{zhou2013learning}; influence graphs learned from utility outage data capture
+propagation that topology misses~\cite{zhou2019influence}. Models of cascading blackouts and of
+interdependent networks study how failures spread~\cite{dobson2007complex,buldyrev2010catastrophic}.
+Our search is a small instance of this tradition, restricted to a language of readable causes so that
+its result can be compared with a cause a person or a model would propose.
+
+\paragraph{Language models, planning and simulators.} Language models have been used as world models
+for planning~\cite{hao2023reasoning,guan2023leveraging}, and their limits as planners argue for pairing
+them with external verifiers~\cite{kambhampati2024llms}. They have been used to propose simulator
+structure that is then calibrated on data~\cite{holt2025gsim}; frontier models that identify a
+simulator's limitation often still make the wrong design choice~\cite{hwang2026siris}; agents adopt
+corrupted tool outputs~\cite{yang2026overreliance}; and perturbing transitions hurts tool-using agents
+more than perturbing observations~\cite{zhou2026agentrobustbench}, in line with our finding that
+errors about actions cost most. Our search plays the structural role without a model, which isolates
+what a model would have to add.
 
 \section{Limitations}
 
-All decision worlds are simulated; their parameters are plausible, not measured, and only the outage
-records are real. The main study used a rule-based reasoner; language models were bounded by ceilings
-rather than run in thousands of missions. The search's language contains \emph{rebound} exactly, and its
-author also wrote the random causes. The blind scenarios were written by agents of the same model family
-as the assistant that helped build the search, though they saw neither the search nor its language;
-human-written causes may differ. Hidden causes in the blind study were strong or weak only through a
-fixed table of words. One uncertainty level and one planner were used in the misspecification studies.
+All decision worlds are simulated; their parameters are plausible, not measured, including on the IEEE
+topologies, and only the outage records are real. Incident timelines are complete and exact, which
+real reviews are not. The search's language contains \emph{rebound} exactly, and its author also wrote
+the random causes. The blind scenarios were written by agents of one model family, the same as the
+assistant that helped build the search, though they saw neither the search nor its language; causes
+written by people may differ. The agentic comparison used a rule-based reasoner; a study with three
+open-weight models is planned, with its marks committed, and will run when our hardware allows. Its
+result will be added to this report whatever it is.
 
 \section{Conclusion}
 
-Across six pre-registered studies, the language model's possible edge shrank whenever a fair classical
-rival was present. Two practical rules follow. Report a classical search baseline whenever a language
-model plans with, or corrects, a simulator. And before asking whether a model can find a hidden cause,
-check that knowing the cause changes a decision: the costly errors in our studies were about what the
-planner's own actions do, and a fair test of a language-model reader needs causes of that kind.
+A simulator's errors do not matter in proportion to their size. In our studies, missing causes that act
+on the world cost little, because a planner that re-observes absorbs them, while a wrong belief about
+the side effects of the planner's own actions made planning worse than doing nothing. A simple search
+over readable causes, judged on held-out incidents, repaired most of that damage from twenty
+incidents, though not reliably on every system. For work that proposes language models to correct simulators, this suggests two checks:
+whether the knowledge at stake changes decisions, which for us it mostly did not, and whether a
+classical search over candidate causes already recovers it.
 
 \paragraph{Reproducibility.} Code, plans with their dates, result files and the scripts that produce
-every number are at \url{https://github.com/Polpii/agentic-decision-engine}, under
-\texttt{docs/} and \texttt{results/}.
+every number are at \url{https://github.com/Polpii/agentic-decision-engine}, under \texttt{docs/},
+\texttt{research/} and \texttt{results/}.
 
-\paragraph{Use of AI tools.} The blind scenarios of Section~\ref{sec:meaningful} were written by
-language-model agents, as described. An AI coding assistant helped write the software and draft this
-text; the author designed the studies, checked the results and takes responsibility for the content.
+\paragraph{Use of AI tools.} The blind scenarios of Section~\ref{sec:llm} were written by
+language-model agents, as described. An AI coding assistant helped write the software and draft and
+edit this text. The author designed the studies, checked every result and takes responsibility for the
+content.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
+
+\appendix
+
+\section{Agents as decision makers}
+\label{app:agents}
+
+We ran 3{,}600 missions on unseen worlds: 3 environments, 3 levels of sensor uncertainty (0.1, 0.4,
+0.7), 40 seeds and 10 strategies. Agentic strategies, built on LangGraph, were a reasoner alone (one
+call, no tools), a single tool-using agent, a multi-agent team, and a hybrid that adds the optimisers
+and a computed arbiter. Agents call simulation tools and never do the arithmetic. The reasoner was an
+offline rule-based stand-in behind the same interface as a language model.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.5\linewidth]{figures/main-study.pdf}
+  \caption{Mean mission loss over 3{,}600 missions with 95\% intervals; the dashed line is doing
+  nothing.}
+  \label{fig:main}
+\end{figure}
+
+The hybrid's loss (0.269) matched greedy Monte Carlo, the paired difference being $-0.0008$ (95\% CI
+$-0.0030$ to $+0.0014$), at 110K rather than 64K rollouts per mission (Figure~\ref{fig:main}). The
+reasoner alone did worse than doing nothing (0.335 against 0.308). Given simulation tools, the same
+reasoner came within 0.006 of greedy search with a sixth of its rollouts, and splitting the work among
+several agents did not help.
+
+Before running a real model, we bounded what a better one could gain (Table~\ref{tab:ceiling}).
+Near-ideal inference, worlds sampled from everything the sensors had shown under the exact generating
+model, gained $0.007 \pm 0.011$ over greedy search. Giving the planner true facts before each decision,
+as a perfect reader of realistic incident reports would, gained $0.004 \pm 0.002$.
+
+\begin{table}[h]
+  \centering
+  \caption{Change in mission loss against greedy Monte Carlo (95\% intervals). Negative is better.}
+  \label{tab:ceiling}
+  \begin{tabular}{lr}
+    \toprule
+    Source of advantage & Change in loss \\
+    \midrule
+    Near-ideal inference, same search (180 missions) & $-0.007 \pm 0.011$ \\
+    Perfect reader of realistic incident reports (180 missions) & $-0.004 \pm 0.002$ \\
+    Two questions to the operator before each decision (360 missions) & $-0.002 \pm 0.004$ \\
+    Clairvoyant: true state and parameters (reference) & $-0.027 \pm 0.012$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \end{document}

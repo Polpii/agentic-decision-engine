@@ -116,6 +116,38 @@ def meaningful() -> None:
     plt.close(fig)
 
 
+def generality() -> None:
+    """Full-strength rebound in the nine conditions of the replication."""
+    data = [
+        r for r in rows(RESULTS / "generality" / "judgement.csv")
+        if r["error"] == "rebound" and int(r["level"]) == 3
+    ]  # fmt: skip
+    names = {"greedy_mc": "Greedy", "cem": "Cross-entropy", "milp": "Integer prog."}
+    cells = [(p, u) for p in names for u in ("0.2", "0.4", "0.6")]
+    series = [
+        ("Trusts the map, vs. doing nothing", "naive", "waiting", ORANGE, 0.17),
+        ("Search, vs. informed planner", "search", "informed", BLUE, -0.17),
+    ]
+    fig, ax = plt.subplots(figsize=(3.4, 2.6))
+    for label, arm, reference, color, shift in series:
+        for y, (p, u) in enumerate(cells):
+            part = [r for r in data if r["planner"] == p and r["uncertainty"] == u]
+            m, h = interval(np.array([float(r[arm]) - float(r[reference]) for r in part]))
+            ax.errorbar([m], [y + shift], xerr=[h], color=color, marker="o", markersize=3.5,
+                        linewidth=0, elinewidth=1.5, capsize=0,
+                        label=label if y == 0 else None)  # fmt: skip
+    ax.axvline(0, color="#b8b8b8", linewidth=0.8)
+    ax.set_yticks(range(len(cells)), [f"{names[p]}, noise {u}" for p, u in cells])
+    ax.invert_yaxis()
+    ax.set_xlabel("Difference in mission loss")
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1)
+    fig.tight_layout()
+    fig.savefig(OUT / "generality.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main_study() -> None:
     """Mean mission loss per strategy over 3,600 missions."""
     names = {
@@ -146,6 +178,6 @@ def main_study() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for draw in (wrong_simulator, meaningful, main_study):
+    for draw in (wrong_simulator, generality, meaningful, main_study):
         draw()
         print(f"wrote paper/figures/{draw.__name__.replace('_', '-')}.pdf")
