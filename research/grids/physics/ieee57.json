@@ -1,0 +1,740 @@
+{
+ "name": "IEEE 57-bus system",
+ "source": "MATPOWER data/case57.m (github.com/MATPOWER/matpower); line reactances, generator output and capacity, real demand",
+ "buses": [
+  {
+   "bus": 1,
+   "demand_mw": 55.0,
+   "output_mw": 128.9,
+   "capacity_mw": 575.88
+  },
+  {
+   "bus": 2,
+   "demand_mw": 3.0,
+   "output_mw": 0.0,
+   "capacity_mw": 100.0
+  },
+  {
+   "bus": 3,
+   "demand_mw": 41.0,
+   "output_mw": 40.0,
+   "capacity_mw": 140.0
+  },
+  {
+   "bus": 4,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 5,
+   "demand_mw": 13.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 6,
+   "demand_mw": 75.0,
+   "output_mw": 0.0,
+   "capacity_mw": 100.0
+  },
+  {
+   "bus": 7,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 8,
+   "demand_mw": 150.0,
+   "output_mw": 450.0,
+   "capacity_mw": 550.0
+  },
+  {
+   "bus": 9,
+   "demand_mw": 121.0,
+   "output_mw": 0.0,
+   "capacity_mw": 100.0
+  },
+  {
+   "bus": 10,
+   "demand_mw": 5.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 11,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 12,
+   "demand_mw": 377.0,
+   "output_mw": 310.0,
+   "capacity_mw": 410.0
+  },
+  {
+   "bus": 13,
+   "demand_mw": 18.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 14,
+   "demand_mw": 10.5,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 15,
+   "demand_mw": 22.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 16,
+   "demand_mw": 43.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 17,
+   "demand_mw": 42.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 18,
+   "demand_mw": 27.2,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 19,
+   "demand_mw": 3.3,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 20,
+   "demand_mw": 2.3,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 21,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 22,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 23,
+   "demand_mw": 6.3,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 24,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 25,
+   "demand_mw": 6.3,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 26,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 27,
+   "demand_mw": 9.3,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 28,
+   "demand_mw": 4.6,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 29,
+   "demand_mw": 17.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 30,
+   "demand_mw": 3.6,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 31,
+   "demand_mw": 5.8,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 32,
+   "demand_mw": 1.6,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 33,
+   "demand_mw": 3.8,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 34,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 35,
+   "demand_mw": 6.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 36,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 37,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 38,
+   "demand_mw": 14.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 39,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 40,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 41,
+   "demand_mw": 6.3,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 42,
+   "demand_mw": 7.1,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 43,
+   "demand_mw": 2.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 44,
+   "demand_mw": 12.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 45,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 46,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 47,
+   "demand_mw": 29.7,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 48,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 49,
+   "demand_mw": 18.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 50,
+   "demand_mw": 21.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 51,
+   "demand_mw": 18.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 52,
+   "demand_mw": 4.9,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 53,
+   "demand_mw": 20.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 54,
+   "demand_mw": 4.1,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 55,
+   "demand_mw": 6.8,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 56,
+   "demand_mw": 7.6,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 57,
+   "demand_mw": 6.7,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  }
+ ],
+ "lines": [
+  {
+   "from": 1,
+   "to": 2,
+   "susceptance": 35.714286
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "susceptance": 11.764706
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "susceptance": 27.322404
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "susceptance": 7.575758
+  },
+  {
+   "from": 4,
+   "to": 6,
+   "susceptance": 6.756757
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "susceptance": 9.803922
+  },
+  {
+   "from": 6,
+   "to": 8,
+   "susceptance": 5.780347
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "susceptance": 19.80198
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "susceptance": 5.955926
+  },
+  {
+   "from": 9,
+   "to": 11,
+   "susceptance": 11.792453
+  },
+  {
+   "from": 9,
+   "to": 12,
+   "susceptance": 3.389831
+  },
+  {
+   "from": 9,
+   "to": 13,
+   "susceptance": 6.329114
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "susceptance": 23.041475
+  },
+  {
+   "from": 13,
+   "to": 15,
+   "susceptance": 11.50748
+  },
+  {
+   "from": 1,
+   "to": 15,
+   "susceptance": 10.989011
+  },
+  {
+   "from": 1,
+   "to": 16,
+   "susceptance": 4.854369
+  },
+  {
+   "from": 1,
+   "to": 17,
+   "susceptance": 9.259259
+  },
+  {
+   "from": 3,
+   "to": 15,
+   "susceptance": 18.867925
+  },
+  {
+   "from": 4,
+   "to": 18,
+   "susceptance": 4.127383
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "susceptance": 15.600624
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "susceptance": 14.044944
+  },
+  {
+   "from": 10,
+   "to": 12,
+   "susceptance": 7.92393
+  },
+  {
+   "from": 11,
+   "to": 13,
+   "susceptance": 13.661202
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "susceptance": 17.241379
+  },
+  {
+   "from": 12,
+   "to": 16,
+   "susceptance": 12.300123
+  },
+  {
+   "from": 12,
+   "to": 17,
+   "susceptance": 5.586592
+  },
+  {
+   "from": 14,
+   "to": 15,
+   "susceptance": 18.281536
+  },
+  {
+   "from": 18,
+   "to": 19,
+   "susceptance": 1.459854
+  },
+  {
+   "from": 19,
+   "to": 20,
+   "susceptance": 2.304147
+  },
+  {
+   "from": 20,
+   "to": 21,
+   "susceptance": 1.287498
+  },
+  {
+   "from": 21,
+   "to": 22,
+   "susceptance": 8.547009
+  },
+  {
+   "from": 22,
+   "to": 23,
+   "susceptance": 65.789474
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "susceptance": 3.90625
+  },
+  {
+   "from": 24,
+   "to": 25,
+   "susceptance": 1.659032
+  },
+  {
+   "from": 24,
+   "to": 26,
+   "susceptance": 21.141649
+  },
+  {
+   "from": 26,
+   "to": 27,
+   "susceptance": 3.937008
+  },
+  {
+   "from": 27,
+   "to": 28,
+   "susceptance": 10.48218
+  },
+  {
+   "from": 28,
+   "to": 29,
+   "susceptance": 17.035775
+  },
+  {
+   "from": 7,
+   "to": 29,
+   "susceptance": 15.432099
+  },
+  {
+   "from": 25,
+   "to": 30,
+   "susceptance": 4.950495
+  },
+  {
+   "from": 30,
+   "to": 31,
+   "susceptance": 2.012072
+  },
+  {
+   "from": 31,
+   "to": 32,
+   "susceptance": 1.324503
+  },
+  {
+   "from": 32,
+   "to": 33,
+   "susceptance": 27.777778
+  },
+  {
+   "from": 32,
+   "to": 34,
+   "susceptance": 1.049318
+  },
+  {
+   "from": 34,
+   "to": 35,
+   "susceptance": 12.820513
+  },
+  {
+   "from": 35,
+   "to": 36,
+   "susceptance": 18.621974
+  },
+  {
+   "from": 36,
+   "to": 37,
+   "susceptance": 27.322404
+  },
+  {
+   "from": 37,
+   "to": 38,
+   "susceptance": 9.910803
+  },
+  {
+   "from": 37,
+   "to": 39,
+   "susceptance": 26.385224
+  },
+  {
+   "from": 36,
+   "to": 40,
+   "susceptance": 21.459227
+  },
+  {
+   "from": 22,
+   "to": 38,
+   "susceptance": 33.898305
+  },
+  {
+   "from": 11,
+   "to": 41,
+   "susceptance": 1.335113
+  },
+  {
+   "from": 41,
+   "to": 42,
+   "susceptance": 2.840909
+  },
+  {
+   "from": 41,
+   "to": 43,
+   "susceptance": 2.427184
+  },
+  {
+   "from": 38,
+   "to": 44,
+   "susceptance": 17.094017
+  },
+  {
+   "from": 15,
+   "to": 45,
+   "susceptance": 9.596929
+  },
+  {
+   "from": 14,
+   "to": 46,
+   "susceptance": 13.605442
+  },
+  {
+   "from": 46,
+   "to": 47,
+   "susceptance": 14.705882
+  },
+  {
+   "from": 47,
+   "to": 48,
+   "susceptance": 42.918455
+  },
+  {
+   "from": 48,
+   "to": 49,
+   "susceptance": 7.751938
+  },
+  {
+   "from": 49,
+   "to": 50,
+   "susceptance": 7.8125
+  },
+  {
+   "from": 50,
+   "to": 51,
+   "susceptance": 4.545455
+  },
+  {
+   "from": 10,
+   "to": 51,
+   "susceptance": 14.044944
+  },
+  {
+   "from": 13,
+   "to": 49,
+   "susceptance": 5.235602
+  },
+  {
+   "from": 29,
+   "to": 52,
+   "susceptance": 5.347594
+  },
+  {
+   "from": 52,
+   "to": 53,
+   "susceptance": 10.162602
+  },
+  {
+   "from": 53,
+   "to": 54,
+   "susceptance": 4.310345
+  },
+  {
+   "from": 54,
+   "to": 55,
+   "susceptance": 4.415011
+  },
+  {
+   "from": 11,
+   "to": 43,
+   "susceptance": 6.535948
+  },
+  {
+   "from": 44,
+   "to": 45,
+   "susceptance": 8.05153
+  },
+  {
+   "from": 40,
+   "to": 56,
+   "susceptance": 0.83682
+  },
+  {
+   "from": 41,
+   "to": 56,
+   "susceptance": 1.821494
+  },
+  {
+   "from": 42,
+   "to": 56,
+   "susceptance": 2.824859
+  },
+  {
+   "from": 39,
+   "to": 57,
+   "susceptance": 0.738007
+  },
+  {
+   "from": 56,
+   "to": 57,
+   "susceptance": 3.846154
+  },
+  {
+   "from": 38,
+   "to": 49,
+   "susceptance": 5.649718
+  },
+  {
+   "from": 38,
+   "to": 48,
+   "susceptance": 20.746888
+  },
+  {
+   "from": 9,
+   "to": 55,
+   "susceptance": 8.298755
+  }
+ ]
+}
