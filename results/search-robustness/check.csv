@@ -1,0 +1,233 @@
+system,seed,variant,found,waiting,naive,reference,search
+cybersecurity,77900,best case,isolated -> any neighbour -> any node,0.34216,0.543685,0.261377,0.261377
+cybersecurity,77900,exact cause removed,storm,0.34216,0.543685,0.261377,0.423285
+cybersecurity,77900,cause outside the language,storm,0.34216,0.696972,0.261377,0.594325
+cybersecurity,77900,targeted isolations,isolated -> any neighbour -> any node,0.34216,0.543685,0.261377,0.261377
+cybersecurity,77900,no actions in incidents,failed -> same layer -> a database,0.34216,0.543685,0.261377,0.543685
+cybersecurity,77900,ten incidents,isolated -> any neighbour -> any node,0.34216,0.543685,0.261377,0.261377
+cybersecurity,77900,five incidents,isolated -> any neighbour -> any node,0.34216,0.543685,0.261377,0.261377
+cybersecurity,77900,no hidden cause,none,0.34216,0.21148,0.21148,0.21148
+supply_chain,77900,best case,isolated -> any neighbour -> any node,0.211412,0.179893,0.179893,0.179893
+supply_chain,77900,exact cause removed,isolated -> what it feeds -> any node,0.211412,0.179893,0.179893,0.179893
+supply_chain,77900,cause outside the language,storm,0.211412,0.179893,0.179893,0.211412
+supply_chain,77900,targeted isolations,isolated -> any neighbour -> any node,0.211412,0.179893,0.179893,0.179893
+supply_chain,77900,no actions in incidents,failed -> same layer -> a hospital,0.211412,0.179893,0.179893,0.179893
+supply_chain,77900,ten incidents,isolated -> any neighbour -> any node,0.211412,0.179893,0.179893,0.179893
+supply_chain,77900,five incidents,isolated -> any neighbour -> any node,0.211412,0.179893,0.179893,0.179893
+supply_chain,77900,no hidden cause,none,0.211412,0.179893,0.179893,0.179893
+infrastructure,77900,best case,storm,0.318269,0.345326,0.28817,0.338587
+infrastructure,77900,exact cause removed,storm,0.318269,0.345326,0.28817,0.338587
+infrastructure,77900,cause outside the language,storm,0.318269,0.345326,0.28817,0.318269
+infrastructure,77900,targeted isolations,storm,0.318269,0.345326,0.28817,0.318269
+infrastructure,77900,no actions in incidents,failed -> everyone -> a service,0.318269,0.345326,0.28817,0.460813
+infrastructure,77900,ten incidents,isolated -> any neighbour -> any node,0.318269,0.345326,0.28817,0.28817
+infrastructure,77900,five incidents,isolated -> any neighbour -> any node,0.318269,0.345326,0.28817,0.28817
+infrastructure,77900,no hidden cause,failed -> everyone -> a service,0.318269,0.345326,0.345326,0.312089
+ieee39,77900,best case,isolated -> any neighbour -> any node,0.588412,0.695293,0.618519,0.618519
+ieee39,77900,exact cause removed,isolated -> what feeds it -> any node,0.588412,0.695293,0.618519,0.618519
+ieee39,77900,cause outside the language,isolated -> everyone -> any node,0.588412,0.760519,0.618519,0.618519
+ieee39,77900,targeted isolations,isolated -> any neighbour -> any node,0.588412,0.695293,0.618519,0.618519
+ieee39,77900,no actions in incidents,failed -> what feeds it -> any node,0.588412,0.695293,0.618519,0.720725
+ieee39,77900,ten incidents,isolated -> any neighbour -> any node,0.588412,0.695293,0.618519,0.618519
+ieee39,77900,five incidents,isolated -> any neighbour -> any node,0.588412,0.695293,0.618519,0.618519
+ieee39,77900,no hidden cause,failed -> any neighbour -> any node,0.588412,0.292478,0.292478,0.363274
+ieee57,77900,best case,isolated -> any neighbour -> any node,0.70238,0.7454,0.632902,0.632902
+ieee57,77900,exact cause removed,isolated -> what it feeds -> any node,0.70238,0.7454,0.632902,0.632902
+ieee57,77900,cause outside the language,isolated -> everyone -> any node,0.70238,0.753903,0.632902,0.632902
+ieee57,77900,targeted isolations,isolated -> any neighbour -> any node,0.70238,0.7454,0.632902,0.632902
+ieee57,77900,no actions in incidents,failed -> what feeds it -> any node,0.70238,0.7454,0.632902,0.766871
+ieee57,77900,ten incidents,isolated -> any neighbour -> any node,0.70238,0.7454,0.632902,0.632902
+ieee57,77900,five incidents,isolated -> what feeds it -> any node,0.70238,0.7454,0.632902,0.632902
+ieee57,77900,no hidden cause,failed -> what feeds it -> any node,0.70238,0.659241,0.659241,0.659241
+cloud-payments-1,77900,best case,isolated -> any neighbour -> any node,0.051721,0.054204,0.054204,0.054204
+cloud-payments-1,77900,exact cause removed,isolated -> what feeds it -> any node,0.051721,0.054204,0.054204,0.054204
+cloud-payments-1,77900,cause outside the language,storm,0.051721,0.054204,0.054204,0.11448
+cloud-payments-1,77900,targeted isolations,isolated -> any neighbour -> any node,0.051721,0.054204,0.054204,0.054204
+cloud-payments-1,77900,no actions in incidents,remote,0.051721,0.054204,0.054204,0.067226
+cloud-payments-1,77900,ten incidents,isolated -> any neighbour -> any node,0.051721,0.054204,0.054204,0.054204
+cloud-payments-1,77900,five incidents,isolated -> any neighbour -> any node,0.051721,0.054204,0.054204,0.054204
+cloud-payments-1,77900,no hidden cause,none,0.051721,0.054204,0.054204,0.054204
+cloud-payments-2,77900,best case,isolated -> any neighbour -> any node,0.159471,0.081958,0.081958,0.081958
+cloud-payments-2,77900,exact cause removed,isolated -> what feeds it -> any node,0.159471,0.081958,0.081958,0.081958
+cloud-payments-2,77900,cause outside the language,isolated -> everyone -> any node,0.159471,0.081958,0.081958,0.081958
+cloud-payments-2,77900,targeted isolations,isolated -> any neighbour -> any node,0.159471,0.081958,0.081958,0.081958
+cloud-payments-2,77900,no actions in incidents,none,0.159471,0.081958,0.081958,0.081958
+cloud-payments-2,77900,ten incidents,isolated -> any neighbour -> any node,0.159471,0.081958,0.081958,0.081958
+cloud-payments-2,77900,five incidents,isolated -> any neighbour -> any node,0.159471,0.081958,0.081958,0.081958
+cloud-payments-2,77900,no hidden cause,none,0.159471,0.081958,0.081958,0.081958
+cloud-payments-3,77900,best case,isolated -> any neighbour -> any node,0.065659,0.077687,0.077687,0.077687
+cloud-payments-3,77900,exact cause removed,isolated -> what feeds it -> any node,0.065659,0.077687,0.077687,0.077687
+cloud-payments-3,77900,cause outside the language,isolated -> everyone -> any node,0.065659,0.077687,0.077687,0.077687
+cloud-payments-3,77900,targeted isolations,isolated -> any neighbour -> any node,0.065659,0.077687,0.077687,0.077687
+cloud-payments-3,77900,no actions in incidents,none,0.065659,0.077687,0.077687,0.077687
+cloud-payments-3,77900,ten incidents,isolated -> any neighbour -> any node,0.065659,0.077687,0.077687,0.077687
+cloud-payments-3,77900,five incidents,isolated -> any neighbour -> any node,0.065659,0.077687,0.077687,0.077687
+cloud-payments-3,77900,no hidden cause,none,0.065659,0.077687,0.077687,0.077687
+cloud-payments-4,77900,best case,isolated -> any neighbour -> any node,0.087316,0.113059,0.113059,0.113059
+cloud-payments-4,77900,exact cause removed,isolated -> what feeds it -> any node,0.087316,0.113059,0.113059,0.113059
+cloud-payments-4,77900,cause outside the language,isolated -> everyone -> any node,0.087316,0.113059,0.113059,0.113059
+cloud-payments-4,77900,targeted isolations,isolated -> any neighbour -> any node,0.087316,0.113059,0.113059,0.113059
+cloud-payments-4,77900,no actions in incidents,failed -> everyone -> a mobile,0.087316,0.113059,0.113059,0.113059
+cloud-payments-4,77900,ten incidents,isolated -> any neighbour -> any node,0.087316,0.113059,0.113059,0.113059
+cloud-payments-4,77900,five incidents,isolated -> any neighbour -> any node,0.087316,0.113059,0.113059,0.113059
+cloud-payments-4,77900,no hidden cause,none,0.087316,0.113059,0.113059,0.113059
+factories-ports-1,77900,best case,isolated -> any neighbour -> any node,0.165191,0.210813,0.156924,0.156924
+factories-ports-1,77900,exact cause removed,isolated -> what feeds it -> any node,0.165191,0.210813,0.156924,0.156924
+factories-ports-1,77900,cause outside the language,isolated -> everyone -> any node,0.165191,0.265575,0.156924,0.156924
+factories-ports-1,77900,targeted isolations,isolated -> any neighbour -> any node,0.165191,0.210813,0.156924,0.156924
+factories-ports-1,77900,no actions in incidents,remote,0.165191,0.210813,0.156924,0.156924
+factories-ports-1,77900,ten incidents,isolated -> any neighbour -> any node,0.165191,0.210813,0.156924,0.156924
+factories-ports-1,77900,five incidents,isolated -> any neighbour -> any node,0.165191,0.210813,0.156924,0.156924
+factories-ports-1,77900,no hidden cause,none,0.165191,0.134435,0.134435,0.134435
+factories-ports-2,77900,best case,isolated -> any neighbour -> any node,0.249525,0.21317,0.21317,0.21317
+factories-ports-2,77900,exact cause removed,isolated -> what feeds it -> any node,0.249525,0.21317,0.21317,0.21317
+factories-ports-2,77900,cause outside the language,isolated -> everyone -> any node,0.249525,0.21317,0.21317,0.21317
+factories-ports-2,77900,targeted isolations,isolated -> any neighbour -> any node,0.249525,0.21317,0.21317,0.21317
+factories-ports-2,77900,no actions in incidents,failed -> everyone -> a eaxle,0.249525,0.21317,0.21317,0.21317
+factories-ports-2,77900,ten incidents,isolated -> any neighbour -> any node,0.249525,0.21317,0.21317,0.21317
+factories-ports-2,77900,five incidents,isolated -> any neighbour -> any node,0.249525,0.21317,0.21317,0.21317
+factories-ports-2,77900,no hidden cause,none,0.249525,0.21317,0.21317,0.21317
+factories-ports-3,77900,best case,isolated -> any neighbour -> any node,0.124807,0.149259,0.149259,0.149259
+factories-ports-3,77900,exact cause removed,isolated -> what feeds it -> any node,0.124807,0.149259,0.149259,0.149259
+factories-ports-3,77900,cause outside the language,isolated -> everyone -> any node,0.124807,0.149259,0.149259,0.149259
+factories-ports-3,77900,targeted isolations,isolated -> any neighbour -> any node,0.124807,0.149259,0.149259,0.149259
+factories-ports-3,77900,no actions in incidents,remote,0.124807,0.149259,0.149259,0.158184
+factories-ports-3,77900,ten incidents,isolated -> any neighbour -> any node,0.124807,0.149259,0.149259,0.149259
+factories-ports-3,77900,five incidents,isolated -> any neighbour -> any node,0.124807,0.149259,0.149259,0.149259
+factories-ports-3,77900,no hidden cause,none,0.124807,0.149259,0.149259,0.149259
+factories-ports-4,77900,best case,isolated -> any neighbour -> any node,0.088003,0.113451,0.113451,0.113451
+factories-ports-4,77900,exact cause removed,isolated -> what feeds it -> any node,0.088003,0.113451,0.113451,0.113451
+factories-ports-4,77900,cause outside the language,isolated -> everyone -> any node,0.088003,0.113451,0.113451,0.113451
+factories-ports-4,77900,targeted isolations,isolated -> any neighbour -> any node,0.088003,0.113451,0.113451,0.113451
+factories-ports-4,77900,no actions in incidents,none,0.088003,0.113451,0.113451,0.113451
+factories-ports-4,77900,ten incidents,isolated -> any neighbour -> any node,0.088003,0.113451,0.113451,0.113451
+factories-ports-4,77900,five incidents,isolated -> any neighbour -> any node,0.088003,0.113451,0.113451,0.113451
+factories-ports-4,77900,no hidden cause,none,0.088003,0.113451,0.113451,0.113451
+food-medicines-1,77900,best case,isolated -> any neighbour -> any node,0.108963,0.117655,0.073677,0.073677
+food-medicines-1,77900,exact cause removed,isolated -> what feeds it -> any node,0.108963,0.117655,0.073677,0.117655
+food-medicines-1,77900,cause outside the language,isolated -> everyone -> any node,0.108963,0.153976,0.073677,0.073677
+food-medicines-1,77900,targeted isolations,isolated -> any neighbour -> any node,0.108963,0.117655,0.073677,0.073677
+food-medicines-1,77900,no actions in incidents,failed -> everyone -> a wash,0.108963,0.117655,0.073677,0.217488
+food-medicines-1,77900,ten incidents,isolated -> any neighbour -> any node,0.108963,0.117655,0.073677,0.073677
+food-medicines-1,77900,five incidents,isolated -> any neighbour -> any node,0.108963,0.117655,0.073677,0.073677
+food-medicines-1,77900,no hidden cause,remote,0.108963,0.114855,0.114855,0.122673
+food-medicines-2,77900,best case,isolated -> any neighbour -> any node,0.28578,0.230404,0.230404,0.230404
+food-medicines-2,77900,exact cause removed,isolated -> what feeds it -> any node,0.28578,0.230404,0.230404,0.230404
+food-medicines-2,77900,cause outside the language,isolated -> everyone -> any node,0.28578,0.230404,0.230404,0.230404
+food-medicines-2,77900,targeted isolations,isolated -> any neighbour -> any node,0.28578,0.230404,0.230404,0.230404
+food-medicines-2,77900,no actions in incidents,remote,0.28578,0.230404,0.230404,0.149916
+food-medicines-2,77900,ten incidents,isolated -> any neighbour -> any node,0.28578,0.230404,0.230404,0.230404
+food-medicines-2,77900,five incidents,isolated -> any neighbour -> any node,0.28578,0.230404,0.230404,0.230404
+food-medicines-2,77900,no hidden cause,none,0.28578,0.230404,0.230404,0.230404
+food-medicines-3,77900,best case,isolated -> any neighbour -> any node,0.172249,0.098703,0.098703,0.098703
+food-medicines-3,77900,exact cause removed,isolated -> what feeds it -> any node,0.172249,0.098703,0.098703,0.098703
+food-medicines-3,77900,cause outside the language,isolated -> everyone -> any node,0.172249,0.098703,0.098703,0.098703
+food-medicines-3,77900,targeted isolations,isolated -> any neighbour -> any node,0.172249,0.098703,0.098703,0.098703
+food-medicines-3,77900,no actions in incidents,none,0.172249,0.098703,0.098703,0.098703
+food-medicines-3,77900,ten incidents,isolated -> any neighbour -> any node,0.172249,0.098703,0.098703,0.098703
+food-medicines-3,77900,five incidents,isolated -> any neighbour -> any node,0.172249,0.098703,0.098703,0.098703
+food-medicines-3,77900,no hidden cause,none,0.172249,0.098703,0.098703,0.098703
+food-medicines-4,77900,best case,isolated -> any neighbour -> any node,0.268098,0.412897,0.196105,0.196105
+food-medicines-4,77900,exact cause removed,isolated -> what feeds it -> any node,0.268098,0.412897,0.196105,0.196105
+food-medicines-4,77900,cause outside the language,isolated -> everyone -> any node,0.268098,0.42458,0.196105,0.196105
+food-medicines-4,77900,targeted isolations,isolated -> any neighbour -> any node,0.268098,0.412897,0.196105,0.196105
+food-medicines-4,77900,no actions in incidents,remote,0.268098,0.412897,0.196105,0.385623
+food-medicines-4,77900,ten incidents,isolated -> any neighbour -> any node,0.268098,0.412897,0.196105,0.196105
+food-medicines-4,77900,five incidents,isolated -> any neighbour -> any node,0.268098,0.412897,0.196105,0.196105
+food-medicines-4,77900,no hidden cause,none,0.268098,0.140067,0.140067,0.140067
+grid-transit-1,77900,best case,isolated -> any neighbour -> any node,0.204259,0.093923,0.093923,0.093923
+grid-transit-1,77900,exact cause removed,isolated -> what feeds it -> any node,0.204259,0.093923,0.093923,0.093923
+grid-transit-1,77900,cause outside the language,isolated -> everyone -> any node,0.204259,0.093923,0.093923,0.093923
+grid-transit-1,77900,targeted isolations,isolated -> any neighbour -> any node,0.204259,0.093923,0.093923,0.093923
+grid-transit-1,77900,no actions in incidents,none,0.204259,0.093923,0.093923,0.093923
+grid-transit-1,77900,ten incidents,isolated -> any neighbour -> any node,0.204259,0.093923,0.093923,0.093923
+grid-transit-1,77900,five incidents,isolated -> any neighbour -> any node,0.204259,0.093923,0.093923,0.093923
+grid-transit-1,77900,no hidden cause,none,0.204259,0.093923,0.093923,0.093923
+grid-transit-2,77900,best case,isolated -> any neighbour -> any node,0.211417,0.187599,0.187599,0.187599
+grid-transit-2,77900,exact cause removed,isolated -> what it feeds -> any node,0.211417,0.187599,0.187599,0.187599
+grid-transit-2,77900,cause outside the language,storm,0.211417,0.187599,0.187599,0.222727
+grid-transit-2,77900,targeted isolations,isolated -> any neighbour -> any node,0.211417,0.187599,0.187599,0.187599
+grid-transit-2,77900,no actions in incidents,none,0.211417,0.187599,0.187599,0.187599
+grid-transit-2,77900,ten incidents,isolated -> any neighbour -> any node,0.211417,0.187599,0.187599,0.187599
+grid-transit-2,77900,five incidents,isolated -> any neighbour -> any node,0.211417,0.187599,0.187599,0.187599
+grid-transit-2,77900,no hidden cause,none,0.211417,0.187599,0.187599,0.187599
+grid-transit-3,77900,best case,isolated -> any neighbour -> any node,0.204896,0.244548,0.244548,0.244548
+grid-transit-3,77900,exact cause removed,isolated -> what feeds it -> any node,0.204896,0.244548,0.244548,0.244548
+grid-transit-3,77900,cause outside the language,isolated -> everyone -> any node,0.204896,0.244548,0.244548,0.244548
+grid-transit-3,77900,targeted isolations,isolated -> any neighbour -> any node,0.204896,0.244548,0.244548,0.244548
+grid-transit-3,77900,no actions in incidents,remote,0.204896,0.244548,0.244548,0.284241
+grid-transit-3,77900,ten incidents,isolated -> any neighbour -> any node,0.204896,0.244548,0.244548,0.244548
+grid-transit-3,77900,five incidents,isolated -> any neighbour -> any node,0.204896,0.244548,0.244548,0.244548
+grid-transit-3,77900,no hidden cause,none,0.204896,0.244548,0.244548,0.244548
+grid-transit-4,77900,best case,isolated -> any neighbour -> any node,0.047097,0.065109,0.065109,0.065109
+grid-transit-4,77900,exact cause removed,isolated -> what feeds it -> any node,0.047097,0.065109,0.065109,0.065109
+grid-transit-4,77900,cause outside the language,isolated -> everyone -> any node,0.047097,0.065109,0.065109,0.065109
+grid-transit-4,77900,targeted isolations,isolated -> any neighbour -> any node,0.047097,0.065109,0.065109,0.065109
+grid-transit-4,77900,no actions in incidents,none,0.047097,0.065109,0.065109,0.065109
+grid-transit-4,77900,ten incidents,isolated -> any neighbour -> any node,0.047097,0.065109,0.065109,0.065109
+grid-transit-4,77900,five incidents,isolated -> any neighbour -> any node,0.047097,0.065109,0.065109,0.065109
+grid-transit-4,77900,no hidden cause,none,0.047097,0.065109,0.065109,0.065109
+telecom-airports-1,77900,best case,isolated -> any neighbour -> any node,0.240685,0.247383,0.167211,0.167211
+telecom-airports-1,77900,exact cause removed,isolated -> what feeds it -> any node,0.240685,0.247383,0.167211,0.167211
+telecom-airports-1,77900,cause outside the language,isolated -> everyone -> any node,0.240685,0.320379,0.167211,0.167211
+telecom-airports-1,77900,targeted isolations,isolated -> any neighbour -> any node,0.240685,0.247383,0.167211,0.167211
+telecom-airports-1,77900,no actions in incidents,none,0.240685,0.247383,0.167211,0.247383
+telecom-airports-1,77900,ten incidents,isolated -> any neighbour -> any node,0.240685,0.247383,0.167211,0.167211
+telecom-airports-1,77900,five incidents,isolated -> any neighbour -> any node,0.240685,0.247383,0.167211,0.167211
+telecom-airports-1,77900,no hidden cause,remote,0.240685,0.179234,0.179234,0.219948
+telecom-airports-2,77900,best case,isolated -> any neighbour -> any node,0.092135,0.120421,0.120421,0.120421
+telecom-airports-2,77900,exact cause removed,isolated -> what feeds it -> any node,0.092135,0.120421,0.120421,0.120421
+telecom-airports-2,77900,cause outside the language,isolated -> everyone -> any node,0.092135,0.120421,0.120421,0.120421
+telecom-airports-2,77900,targeted isolations,isolated -> any neighbour -> any node,0.092135,0.120421,0.120421,0.120421
+telecom-airports-2,77900,no actions in incidents,remote,0.092135,0.120421,0.120421,0.219997
+telecom-airports-2,77900,ten incidents,isolated -> any neighbour -> any node,0.092135,0.120421,0.120421,0.120421
+telecom-airports-2,77900,five incidents,isolated -> any neighbour -> any node,0.092135,0.120421,0.120421,0.120421
+telecom-airports-2,77900,no hidden cause,none,0.092135,0.120421,0.120421,0.120421
+telecom-airports-3,77900,best case,isolated -> any neighbour -> any node,0.061854,0.089371,0.089371,0.089371
+telecom-airports-3,77900,exact cause removed,isolated -> what feeds it -> any node,0.061854,0.089371,0.089371,0.089371
+telecom-airports-3,77900,cause outside the language,isolated -> everyone -> any node,0.061854,0.089371,0.089371,0.089371
+telecom-airports-3,77900,targeted isolations,isolated -> any neighbour -> any node,0.061854,0.089371,0.089371,0.089371
+telecom-airports-3,77900,no actions in incidents,remote,0.061854,0.089371,0.089371,0.089371
+telecom-airports-3,77900,ten incidents,isolated -> any neighbour -> any node,0.061854,0.089371,0.089371,0.089371
+telecom-airports-3,77900,five incidents,isolated -> any neighbour -> any node,0.061854,0.089371,0.089371,0.089371
+telecom-airports-3,77900,no hidden cause,none,0.061854,0.089371,0.089371,0.089371
+telecom-airports-4,77900,best case,isolated -> any neighbour -> any node,0.103419,0.115879,0.115879,0.115879
+telecom-airports-4,77900,exact cause removed,isolated -> what feeds it -> any node,0.103419,0.115879,0.115879,0.115879
+telecom-airports-4,77900,cause outside the language,isolated -> everyone -> any node,0.103419,0.115879,0.115879,0.115879
+telecom-airports-4,77900,targeted isolations,isolated -> any neighbour -> any node,0.103419,0.115879,0.115879,0.115879
+telecom-airports-4,77900,no actions in incidents,none,0.103419,0.115879,0.115879,0.115879
+telecom-airports-4,77900,ten incidents,isolated -> any neighbour -> any node,0.103419,0.115879,0.115879,0.115879
+telecom-airports-4,77900,five incidents,isolated -> any neighbour -> any node,0.103419,0.115879,0.115879,0.115879
+telecom-airports-4,77900,no hidden cause,none,0.103419,0.115879,0.115879,0.115879
+water-hospitals-1,77900,best case,isolated -> any neighbour -> any node,0.138782,0.138782,0.138782,0.138782
+water-hospitals-1,77900,exact cause removed,isolated -> what feeds it -> any node,0.138782,0.138782,0.138782,0.138782
+water-hospitals-1,77900,cause outside the language,isolated -> everyone -> any node,0.138782,0.138782,0.138782,0.138782
+water-hospitals-1,77900,targeted isolations,isolated -> any neighbour -> any node,0.138782,0.138782,0.138782,0.138782
+water-hospitals-1,77900,no actions in incidents,remote,0.138782,0.138782,0.138782,0.125128
+water-hospitals-1,77900,ten incidents,isolated -> any neighbour -> any node,0.138782,0.138782,0.138782,0.138782
+water-hospitals-1,77900,five incidents,isolated -> any neighbour -> any node,0.138782,0.138782,0.138782,0.138782
+water-hospitals-1,77900,no hidden cause,none,0.138782,0.138782,0.138782,0.138782
+water-hospitals-2,77900,best case,isolated -> any neighbour -> any node,0.135411,0.094772,0.094772,0.094772
+water-hospitals-2,77900,exact cause removed,isolated -> what feeds it -> any node,0.135411,0.094772,0.094772,0.094772
+water-hospitals-2,77900,cause outside the language,isolated -> everyone -> any node,0.135411,0.094772,0.094772,0.094772
+water-hospitals-2,77900,targeted isolations,isolated -> any neighbour -> any node,0.135411,0.094772,0.094772,0.094772
+water-hospitals-2,77900,no actions in incidents,remote,0.135411,0.094772,0.094772,0.081152
+water-hospitals-2,77900,ten incidents,isolated -> any neighbour -> any node,0.135411,0.094772,0.094772,0.094772
+water-hospitals-2,77900,five incidents,isolated -> any neighbour -> any node,0.135411,0.094772,0.094772,0.094772
+water-hospitals-2,77900,no hidden cause,remote,0.135411,0.094772,0.094772,0.095904
+water-hospitals-3,77900,best case,isolated -> any neighbour -> any node,0.290429,0.237325,0.248407,0.248407
+water-hospitals-3,77900,exact cause removed,isolated -> what feeds it -> any node,0.290429,0.237325,0.248407,0.248407
+water-hospitals-3,77900,cause outside the language,isolated -> everyone -> any node,0.290429,0.237325,0.248407,0.248407
+water-hospitals-3,77900,targeted isolations,isolated -> any neighbour -> any node,0.290429,0.237325,0.248407,0.248407
+water-hospitals-3,77900,no actions in incidents,remote,0.290429,0.237325,0.248407,0.243843
+water-hospitals-3,77900,ten incidents,isolated -> any neighbour -> any node,0.290429,0.237325,0.248407,0.248407
+water-hospitals-3,77900,five incidents,isolated -> any neighbour -> any node,0.290429,0.237325,0.248407,0.248407
+water-hospitals-3,77900,no hidden cause,none,0.290429,0.237325,0.237325,0.237325
+water-hospitals-4,77900,best case,isolated -> any neighbour -> any node,0.116873,0.069061,0.069061,0.069061
+water-hospitals-4,77900,exact cause removed,isolated -> what feeds it -> any node,0.116873,0.069061,0.069061,0.069061
+water-hospitals-4,77900,cause outside the language,storm,0.116873,0.069061,0.069061,0.177528
+water-hospitals-4,77900,targeted isolations,isolated -> any neighbour -> any node,0.116873,0.069061,0.069061,0.069061
+water-hospitals-4,77900,no actions in incidents,none,0.116873,0.069061,0.069061,0.069061
+water-hospitals-4,77900,ten incidents,isolated -> any neighbour -> any node,0.116873,0.069061,0.069061,0.069061
+water-hospitals-4,77900,five incidents,isolated -> any neighbour -> any node,0.116873,0.069061,0.069061,0.069061
+water-hospitals-4,77900,no hidden cause,none,0.116873,0.069061,0.069061,0.069061

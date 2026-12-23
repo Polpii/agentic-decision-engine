@@ -49,9 +49,18 @@ class Incidents:
 
 
 def past_incidents(
-    config: MissionConfig, truth: Mechanism, count: int = INCIDENTS, act: bool = True
+    config: MissionConfig,
+    truth: Mechanism,
+    count: int = INCIDENTS,
+    act: bool = True,
+    policy: str = "random",
 ) -> Incidents:
-    """Earlier incidents on the same system, with other luck and simple manual reactions."""
+    """Earlier incidents on the same system, with other luck and simple manual reactions.
+
+    Each epoch the operators isolate two failed nodes and restore two others. With ``policy``
+    "random" both are drawn at random; with "targeted" they isolate the failed nodes with the most
+    working neighbours, as one would to contain a spread, and restore two of the rest at random.
+    """
     env, scenario = ENVIRONMENTS[config.environment], config.scenario()
     custom = config.graph is not None  # a system described by someone else: any part may fail first
     entry = [n.id for n in scenario.graph.nodes if custom or n.kind in env.entry_kinds]
@@ -77,6 +86,10 @@ def past_incidents(
         for t in range(config.steps):
             if act and t % config.epoch_len == 0:
                 down = rng.permutation(np.flatnonzero(world.state.failed))
+                if policy == "targeted":
+                    working = neighbours(world.system) @ (1 - world.state.failed.astype(F32))
+                    first = down[np.argsort(-working[down], kind="stable")][:2]
+                    down = np.concatenate([first, [i for i in down if i not in first]]).astype(int)
                 kinds = [ActionType.ISOLATE] * 2 + [ActionType.RESTORE] * 2
                 world.intervene(
                     [Action(type=a, target=ids[i]) for a, i in zip(kinds, down, strict=False)]
@@ -314,9 +327,16 @@ def learn_sentence(fit: Fit, trigger: str, matrix: np.ndarray, rounds: int = 25)
 
 
 def search(
-    system: CompiledSystem, graph: SystemGraph, data: Incidents, families: list[str]
+    system: CompiledSystem,
+    graph: SystemGraph,
+    data: Incidents,
+    families: list[str],
+    exclude: Callable[[str], bool] | None = None,
 ) -> tuple[str, Mechanism]:
-    """The best of the language and of ``families``, or none. Same test as :func:`learn`."""
+    """The best of the language and of ``families``, or none. Same test as :func:`learn`.
+
+    ``exclude`` removes the sentences whose name it accepts, to test a smaller language.
+    """
     half = np.arange(len(data.before)) % 2 == 0
     folds = [(data.part(half), data.part(~half)), (data.part(~half), data.part(half))]
     fits = [(Fit(system, train), Fit(system, test)) for train, test in folds]
@@ -324,6 +344,8 @@ def search(
     sentences = language(system, graph)
     makers: dict[str, Callable[[Fit], Mechanism]] = {f: FAMILIES[f] for f in families}
     for name, (trigger, matrix) in sentences.items():
+        if exclude is not None and exclude(name):
+            continue
         makers[name] = partial(learn_sentence, trigger=trigger, matrix=matrix)
 
     def held_out(make: Callable[[Fit], Mechanism] | None) -> float:
