@@ -1,0 +1,181 @@
+error,level,uncertainty,system,seed,planner,found,waiting,naive,search,informed
+rebound,2,0.2,cybersecurity,74900,greedy_mc,isolated -> any neighbour -> any node,0.436182,0.532642,0.436586,0.43556
+rebound,2,0.2,cybersecurity,74900,cem,isolated -> any neighbour -> any node,0.436182,0.587102,0.391065,0.391065
+rebound,2,0.2,cybersecurity,74900,milp,isolated -> any neighbour -> any node,0.436182,0.579015,0.240171,0.240171
+rebound,2,0.2,supply_chain,74900,greedy_mc,isolated -> any neighbour -> any node,0.313474,0.278465,0.291946,0.235043
+rebound,2,0.2,supply_chain,74900,cem,isolated -> any neighbour -> any node,0.313474,0.254323,0.24123,0.212916
+rebound,2,0.2,supply_chain,74900,milp,isolated -> any neighbour -> any node,0.313474,0.241517,0.212916,0.214815
+rebound,2,0.2,infrastructure,74900,greedy_mc,isolated -> any neighbour -> any node,0.294533,0.286614,0.202816,0.190671
+rebound,2,0.2,infrastructure,74900,cem,isolated -> any neighbour -> any node,0.294533,0.286614,0.239156,0.245563
+rebound,2,0.2,infrastructure,74900,milp,isolated -> any neighbour -> any node,0.294533,0.335232,0.294294,0.294294
+rebound,2,0.2,ieee39,74900,greedy_mc,isolated -> any neighbour -> any node,0.622769,0.679247,0.565281,0.565281
+rebound,2,0.2,ieee39,74900,cem,isolated -> any neighbour -> any node,0.622769,0.653063,0.539419,0.553991
+rebound,2,0.2,ieee39,74900,milp,isolated -> any neighbour -> any node,0.622769,0.656479,0.511889,0.511889
+rebound,2,0.2,ieee57,74900,greedy_mc,isolated -> any neighbour -> any node,0.713506,0.683407,0.701925,0.701925
+rebound,2,0.2,ieee57,74900,cem,isolated -> any neighbour -> any node,0.713506,0.704042,0.673224,0.673224
+rebound,2,0.2,ieee57,74900,milp,isolated -> any neighbour -> any node,0.713506,0.708356,0.673224,0.673224
+rebound,2,0.4,cybersecurity,74900,greedy_mc,isolated -> any neighbour -> any node,0.436182,0.537621,0.463051,0.473646
+rebound,2,0.4,cybersecurity,74900,cem,isolated -> any neighbour -> any node,0.436182,0.471642,0.324763,0.304821
+rebound,2,0.4,cybersecurity,74900,milp,isolated -> any neighbour -> any node,0.436182,0.551405,0.311904,0.311904
+rebound,2,0.4,supply_chain,74900,greedy_mc,isolated -> any neighbour -> any node,0.313474,0.348887,0.250174,0.248936
+rebound,2,0.4,supply_chain,74900,cem,isolated -> any neighbour -> any node,0.313474,0.348887,0.237344,0.248936
+rebound,2,0.4,supply_chain,74900,milp,isolated -> any neighbour -> any node,0.313474,0.279947,0.235309,0.231285
+rebound,2,0.4,infrastructure,74900,greedy_mc,isolated -> any neighbour -> any node,0.294533,0.310807,0.274583,0.272034
+rebound,2,0.4,infrastructure,74900,cem,isolated -> any neighbour -> any node,0.294533,0.303745,0.259927,0.25989
+rebound,2,0.4,infrastructure,74900,milp,isolated -> any neighbour -> any node,0.294533,0.294408,0.284815,0.286591
+rebound,2,0.4,ieee39,74900,greedy_mc,isolated -> any neighbour -> any node,0.622769,0.626445,0.615265,0.615265
+rebound,2,0.4,ieee39,74900,cem,isolated -> any neighbour -> any node,0.622769,0.605976,0.613949,0.625829
+rebound,2,0.4,ieee39,74900,milp,isolated -> any neighbour -> any node,0.622769,0.635034,0.652887,0.615265
+rebound,2,0.4,ieee57,74900,greedy_mc,isolated -> any neighbour -> any node,0.713506,0.753107,0.689519,0.689519
+rebound,2,0.4,ieee57,74900,cem,isolated -> any neighbour -> any node,0.713506,0.741271,0.691505,0.691505
+rebound,2,0.4,ieee57,74900,milp,isolated -> any neighbour -> any node,0.713506,0.749096,0.704699,0.704699
+rebound,2,0.6,cybersecurity,74900,greedy_mc,isolated -> any neighbour -> any node,0.436182,0.485606,0.431851,0.446819
+rebound,2,0.6,cybersecurity,74900,cem,isolated -> any neighbour -> any node,0.436182,0.523284,0.306812,0.302126
+rebound,2,0.6,cybersecurity,74900,milp,isolated -> any neighbour -> any node,0.436182,0.671115,0.311077,0.308492
+rebound,2,0.6,supply_chain,74900,greedy_mc,isolated -> any neighbour -> any node,0.313474,0.313474,0.301611,0.313474
+rebound,2,0.6,supply_chain,74900,cem,isolated -> any neighbour -> any node,0.313474,0.313474,0.313474,0.313474
+rebound,2,0.6,supply_chain,74900,milp,isolated -> any neighbour -> any node,0.313474,0.242941,0.331694,0.19489
+rebound,2,0.6,infrastructure,74900,greedy_mc,isolated -> any neighbour -> any node,0.294533,0.310807,0.249818,0.249818
+rebound,2,0.6,infrastructure,74900,cem,isolated -> any neighbour -> any node,0.294533,0.303745,0.264794,0.249818
+rebound,2,0.6,infrastructure,74900,milp,isolated -> any neighbour -> any node,0.294533,0.294408,0.286591,0.286665
+rebound,2,0.6,ieee39,74900,greedy_mc,isolated -> any neighbour -> any node,0.622769,0.648515,0.55766,0.55766
+rebound,2,0.6,ieee39,74900,cem,isolated -> any neighbour -> any node,0.622769,0.594738,0.537302,0.537302
+rebound,2,0.6,ieee39,74900,milp,isolated -> any neighbour -> any node,0.622769,0.564466,0.561447,0.561447
+rebound,2,0.6,ieee57,74900,greedy_mc,isolated -> any neighbour -> any node,0.713506,0.733234,0.702171,0.702171
+rebound,2,0.6,ieee57,74900,cem,isolated -> any neighbour -> any node,0.713506,0.730781,0.694898,0.694898
+rebound,2,0.6,ieee57,74900,milp,isolated -> any neighbour -> any node,0.713506,0.749984,0.690312,0.690312
+rebound,3,0.2,cybersecurity,74900,greedy_mc,storm,0.436182,0.661113,0.631072,0.436944
+rebound,3,0.2,cybersecurity,74900,cem,storm,0.436182,0.650696,0.371405,0.307909
+rebound,3,0.2,cybersecurity,74900,milp,storm,0.436182,0.691571,0.351095,0.232255
+rebound,3,0.2,supply_chain,74900,greedy_mc,isolated -> any neighbour -> any node,0.313474,0.31572,0.250971,0.235043
+rebound,3,0.2,supply_chain,74900,cem,isolated -> any neighbour -> any node,0.313474,0.281721,0.235043,0.235043
+rebound,3,0.2,supply_chain,74900,milp,isolated -> any neighbour -> any node,0.313474,0.241517,0.209539,0.25375
+rebound,3,0.2,infrastructure,74900,greedy_mc,isolated -> any neighbour -> any node,0.294533,0.286614,0.222047,0.242732
+rebound,3,0.2,infrastructure,74900,cem,isolated -> any neighbour -> any node,0.294533,0.286614,0.261963,0.230587
+rebound,3,0.2,infrastructure,74900,milp,isolated -> any neighbour -> any node,0.294533,0.335232,0.294294,0.294294
+rebound,3,0.2,ieee39,74900,greedy_mc,isolated -> any neighbour -> any node,0.622769,0.679267,0.578569,0.578569
+rebound,3,0.2,ieee39,74900,cem,isolated -> any neighbour -> any node,0.622769,0.711267,0.575178,0.566701
+rebound,3,0.2,ieee39,74900,milp,isolated -> any neighbour -> any node,0.622769,0.713192,0.525451,0.525451
+rebound,3,0.2,ieee57,74900,greedy_mc,isolated -> any neighbour -> any node,0.713506,0.738969,0.673224,0.673224
+rebound,3,0.2,ieee57,74900,cem,isolated -> any neighbour -> any node,0.713506,0.752076,0.673224,0.73905
+rebound,3,0.2,ieee57,74900,milp,isolated -> any neighbour -> any node,0.713506,0.766193,0.673224,0.673224
+rebound,3,0.4,cybersecurity,74900,greedy_mc,isolated -> any neighbour -> any node,0.436182,0.61026,0.473646,0.463051
+rebound,3,0.4,cybersecurity,74900,cem,isolated -> any neighbour -> any node,0.436182,0.579808,0.503345,0.314134
+rebound,3,0.4,cybersecurity,74900,milp,isolated -> any neighbour -> any node,0.436182,0.625126,0.306841,0.304979
+rebound,3,0.4,supply_chain,74900,greedy_mc,isolated -> any neighbour -> any node,0.313474,0.352635,0.279966,0.24828
+rebound,3,0.4,supply_chain,74900,cem,isolated -> any neighbour -> any node,0.313474,0.352635,0.264872,0.233186
+rebound,3,0.4,supply_chain,74900,milp,isolated -> any neighbour -> any node,0.313474,0.313408,0.225875,0.225875
+rebound,3,0.4,infrastructure,74900,greedy_mc,isolated -> any neighbour -> any node,0.294533,0.310807,0.261963,0.249818
+rebound,3,0.4,infrastructure,74900,cem,isolated -> any neighbour -> any node,0.294533,0.303745,0.264794,0.264794
+rebound,3,0.4,infrastructure,74900,milp,isolated -> any neighbour -> any node,0.294533,0.294408,0.26746,0.286591
+rebound,3,0.4,ieee39,74900,greedy_mc,isolated -> any neighbour -> any node,0.622769,0.652758,0.523558,0.523558
+rebound,3,0.4,ieee39,74900,cem,isolated -> any neighbour -> any node,0.622769,0.63361,0.514974,0.523558
+rebound,3,0.4,ieee39,74900,milp,isolated -> any neighbour -> any node,0.622769,0.638704,0.613003,0.613003
+rebound,3,0.4,ieee57,74900,greedy_mc,isolated -> any neighbour -> any node,0.713506,0.757541,0.689519,0.689519
+rebound,3,0.4,ieee57,74900,cem,isolated -> any neighbour -> any node,0.713506,0.745677,0.689519,0.689519
+rebound,3,0.4,ieee57,74900,milp,isolated -> any neighbour -> any node,0.713506,0.766249,0.704699,0.704699
+rebound,3,0.6,cybersecurity,74900,greedy_mc,storm,0.436182,0.643027,0.436614,0.378258
+rebound,3,0.6,cybersecurity,74900,cem,storm,0.436182,0.583798,0.314193,0.310734
+rebound,3,0.6,cybersecurity,74900,milp,storm,0.436182,0.728725,0.29782,0.311077
+rebound,3,0.6,supply_chain,74900,greedy_mc,isolated -> any neighbour -> any node,0.313474,0.313474,0.300842,0.300842
+rebound,3,0.6,supply_chain,74900,cem,isolated -> any neighbour -> any node,0.313474,0.313474,0.300842,0.242941
+rebound,3,0.6,supply_chain,74900,milp,isolated -> any neighbour -> any node,0.313474,0.242941,0.276136,0.279857
+rebound,3,0.6,infrastructure,74900,greedy_mc,isolated -> any neighbour -> any node,0.294533,0.310807,0.249818,0.249818
+rebound,3,0.6,infrastructure,74900,cem,isolated -> any neighbour -> any node,0.294533,0.303745,0.249818,0.284115
+rebound,3,0.6,infrastructure,74900,milp,isolated -> any neighbour -> any node,0.294533,0.294408,0.272194,0.286591
+rebound,3,0.6,ieee39,74900,greedy_mc,isolated -> any neighbour -> any node,0.622769,0.667225,0.599761,0.483295
+rebound,3,0.6,ieee39,74900,cem,isolated -> any neighbour -> any node,0.622769,0.680196,0.57665,0.57665
+rebound,3,0.6,ieee39,74900,milp,isolated -> any neighbour -> any node,0.622769,0.574431,0.498899,0.498899
+rebound,3,0.6,ieee57,74900,greedy_mc,isolated -> any neighbour -> any node,0.713506,0.73764,0.727838,0.725405
+rebound,3,0.6,ieee57,74900,cem,isolated -> any neighbour -> any node,0.713506,0.735188,0.703945,0.703945
+rebound,3,0.6,ieee57,74900,milp,isolated -> any neighbour -> any node,0.713506,0.75439,0.703945,0.703945
+storm,3,0.2,cybersecurity,74900,greedy_mc,isolated -> everyone -> any node,0.580585,0.539931,0.498047,0.503335
+storm,3,0.2,cybersecurity,74900,cem,isolated -> everyone -> any node,0.580585,0.499287,0.406596,0.426151
+storm,3,0.2,cybersecurity,74900,milp,isolated -> everyone -> any node,0.580585,0.384326,0.501148,0.413221
+storm,3,0.2,supply_chain,74900,greedy_mc,isolated -> everyone -> any node,0.443381,0.426199,0.446341,0.460295
+storm,3,0.2,supply_chain,74900,cem,isolated -> everyone -> any node,0.443381,0.384926,0.381971,0.460295
+storm,3,0.2,supply_chain,74900,milp,isolated -> everyone -> any node,0.443381,0.383911,0.438829,0.455883
+storm,3,0.2,infrastructure,74900,greedy_mc,isolated -> everyone -> any node,0.3881,0.398423,0.359161,0.424441
+storm,3,0.2,infrastructure,74900,cem,isolated -> everyone -> any node,0.3881,0.387098,0.362989,0.459842
+storm,3,0.2,infrastructure,74900,milp,isolated -> everyone -> any node,0.3881,0.445764,0.449207,0.459842
+storm,3,0.2,ieee39,74900,greedy_mc,isolated -> everyone -> any node,0.670834,0.610512,0.633407,0.640485
+storm,3,0.2,ieee39,74900,cem,isolated -> everyone -> any node,0.670834,0.605995,0.624613,0.640485
+storm,3,0.2,ieee39,74900,milp,isolated -> everyone -> any node,0.670834,0.646424,0.615096,0.594201
+storm,3,0.2,ieee57,74900,greedy_mc,isolated -> everyone -> any node,0.756549,0.684662,0.716392,0.688609
+storm,3,0.2,ieee57,74900,cem,isolated -> everyone -> any node,0.756549,0.668243,0.716392,0.686583
+storm,3,0.2,ieee57,74900,milp,isolated -> everyone -> any node,0.756549,0.698966,0.716392,0.684442
+storm,3,0.4,cybersecurity,74900,greedy_mc,isolated -> everyone -> any node,0.580585,0.537901,0.536753,0.376309
+storm,3,0.4,cybersecurity,74900,cem,isolated -> everyone -> any node,0.580585,0.481062,0.520237,0.435782
+storm,3,0.4,cybersecurity,74900,milp,isolated -> everyone -> any node,0.580585,0.395064,0.43719,0.435782
+storm,3,0.4,supply_chain,74900,greedy_mc,isolated -> everyone -> any node,0.443381,0.46428,0.4439,0.460295
+storm,3,0.4,supply_chain,74900,cem,isolated -> everyone -> any node,0.443381,0.46428,0.424524,0.460295
+storm,3,0.4,supply_chain,74900,milp,isolated -> everyone -> any node,0.443381,0.458693,0.444532,0.468814
+storm,3,0.4,infrastructure,74900,greedy_mc,isolated -> everyone -> any node,0.3881,0.397343,0.378392,0.434749
+storm,3,0.4,infrastructure,74900,cem,isolated -> everyone -> any node,0.3881,0.397343,0.378392,0.434749
+storm,3,0.4,infrastructure,74900,milp,isolated -> everyone -> any node,0.3881,0.427203,0.435316,0.460576
+storm,3,0.4,ieee39,74900,greedy_mc,isolated -> everyone -> any node,0.670834,0.630875,0.650399,0.653711
+storm,3,0.4,ieee39,74900,cem,isolated -> everyone -> any node,0.670834,0.642136,0.645107,0.674707
+storm,3,0.4,ieee39,74900,milp,isolated -> everyone -> any node,0.670834,0.654371,0.687716,0.664801
+storm,3,0.4,ieee57,74900,greedy_mc,isolated -> everyone -> any node,0.756549,0.733948,0.732022,0.772911
+storm,3,0.4,ieee57,74900,cem,isolated -> everyone -> any node,0.756549,0.749888,0.745355,0.772911
+storm,3,0.4,ieee57,74900,milp,isolated -> everyone -> any node,0.756549,0.757722,0.727967,0.733261
+storm,3,0.6,cybersecurity,74900,greedy_mc,isolated -> everyone -> any node,0.580585,0.490197,0.435821,0.370899
+storm,3,0.6,cybersecurity,74900,cem,isolated -> everyone -> any node,0.580585,0.512887,0.376458,0.448037
+storm,3,0.6,cybersecurity,74900,milp,isolated -> everyone -> any node,0.580585,0.388451,0.380737,0.418937
+storm,3,0.6,supply_chain,74900,greedy_mc,isolated -> everyone -> any node,0.443381,0.460295,0.441251,0.460295
+storm,3,0.6,supply_chain,74900,cem,isolated -> everyone -> any node,0.443381,0.460295,0.460295,0.460295
+storm,3,0.6,supply_chain,74900,milp,isolated -> everyone -> any node,0.443381,0.380778,0.467494,0.461784
+storm,3,0.6,infrastructure,74900,greedy_mc,isolated -> everyone -> any node,0.3881,0.405456,0.418036,0.425377
+storm,3,0.6,infrastructure,74900,cem,isolated -> everyone -> any node,0.3881,0.397343,0.418036,0.432015
+storm,3,0.6,infrastructure,74900,milp,isolated -> everyone -> any node,0.3881,0.427203,0.418036,0.433944
+storm,3,0.6,ieee39,74900,greedy_mc,isolated -> everyone -> any node,0.670834,0.657053,0.659067,0.679767
+storm,3,0.6,ieee39,74900,cem,isolated -> everyone -> any node,0.670834,0.620878,0.65493,0.679767
+storm,3,0.6,ieee39,74900,milp,isolated -> everyone -> any node,0.670834,0.585422,0.608916,0.699031
+storm,3,0.6,ieee57,74900,greedy_mc,remote,0.756549,0.753619,0.730058,0.756549
+storm,3,0.6,ieee57,74900,cem,remote,0.756549,0.751226,0.756667,0.756549
+storm,3,0.6,ieee57,74900,milp,remote,0.756549,0.77043,0.756667,0.733261
+remote,3,0.2,cybersecurity,74900,greedy_mc,failed -> everyone -> any node,0.618445,0.610261,0.535143,0.573485
+remote,3,0.2,cybersecurity,74900,cem,failed -> everyone -> any node,0.618445,0.558399,0.601767,0.587997
+remote,3,0.2,cybersecurity,74900,milp,failed -> everyone -> any node,0.618445,0.517181,0.616159,0.609964
+remote,3,0.2,supply_chain,74900,greedy_mc,storm,0.620627,0.558263,0.620627,0.492941
+remote,3,0.2,supply_chain,74900,cem,storm,0.620627,0.550164,0.620627,0.491235
+remote,3,0.2,supply_chain,74900,milp,storm,0.620627,0.534699,0.611183,0.534468
+remote,3,0.2,infrastructure,74900,greedy_mc,storm,0.690942,0.712771,0.620043,0.618079
+remote,3,0.2,infrastructure,74900,cem,storm,0.690942,0.723225,0.620043,0.604859
+remote,3,0.2,infrastructure,74900,milp,storm,0.690942,0.619598,0.653276,0.594244
+remote,3,0.2,ieee39,74900,greedy_mc,failed -> everyone -> any node,0.740936,0.747823,0.681275,0.728332
+remote,3,0.2,ieee39,74900,cem,failed -> everyone -> any node,0.740936,0.740225,0.679068,0.739892
+remote,3,0.2,ieee39,74900,milp,failed -> everyone -> any node,0.740936,0.769105,0.685339,0.727978
+remote,3,0.2,ieee57,74900,greedy_mc,failed -> everyone -> any node,0.780463,0.689784,0.714672,0.703479
+remote,3,0.2,ieee57,74900,cem,failed -> everyone -> any node,0.780463,0.693201,0.693307,0.693307
+remote,3,0.2,ieee57,74900,milp,failed -> everyone -> any node,0.780463,0.704216,0.704156,0.694621
+remote,3,0.4,cybersecurity,74900,greedy_mc,storm,0.618445,0.634014,0.572458,0.584497
+remote,3,0.4,cybersecurity,74900,cem,storm,0.618445,0.602507,0.556801,0.571902
+remote,3,0.4,cybersecurity,74900,milp,storm,0.618445,0.581818,0.575041,0.625568
+remote,3,0.4,supply_chain,74900,greedy_mc,storm,0.620627,0.635937,0.600769,0.521242
+remote,3,0.4,supply_chain,74900,cem,storm,0.620627,0.63779,0.620627,0.549957
+remote,3,0.4,supply_chain,74900,milp,storm,0.620627,0.55764,0.611183,0.523873
+remote,3,0.4,infrastructure,74900,greedy_mc,storm,0.690942,0.723225,0.620043,0.570158
+remote,3,0.4,infrastructure,74900,cem,storm,0.690942,0.716341,0.620043,0.618445
+remote,3,0.4,infrastructure,74900,milp,storm,0.690942,0.703971,0.620043,0.600209
+remote,3,0.4,ieee39,74900,greedy_mc,failed -> everyone -> any node,0.740936,0.749091,0.722633,0.720252
+remote,3,0.4,ieee39,74900,cem,failed -> everyone -> any node,0.740936,0.74148,0.757881,0.731366
+remote,3,0.4,ieee39,74900,milp,failed -> everyone -> any node,0.740936,0.748202,0.707274,0.740032
+remote,3,0.4,ieee57,74900,greedy_mc,failed -> everyone -> any node,0.780463,0.795529,0.776227,0.776227
+remote,3,0.4,ieee57,74900,cem,failed -> everyone -> any node,0.780463,0.794827,0.776227,0.776227
+remote,3,0.4,ieee57,74900,milp,failed -> everyone -> any node,0.780463,0.80803,0.776227,0.787097
+remote,3,0.6,cybersecurity,74900,greedy_mc,storm,0.618445,0.555269,0.676354,0.581304
+remote,3,0.6,cybersecurity,74900,cem,storm,0.618445,0.640837,0.676354,0.578013
+remote,3,0.6,cybersecurity,74900,milp,storm,0.618445,0.580392,0.683467,0.569794
+remote,3,0.6,supply_chain,74900,greedy_mc,storm,0.620627,0.629233,0.620627,0.503776
+remote,3,0.6,supply_chain,74900,cem,storm,0.620627,0.655402,0.620627,0.582648
+remote,3,0.6,supply_chain,74900,milp,storm,0.620627,0.619796,0.632012,0.524246
+remote,3,0.6,infrastructure,74900,greedy_mc,storm,0.690942,0.716341,0.651959,0.610306
+remote,3,0.6,infrastructure,74900,cem,storm,0.690942,0.716341,0.662628,0.549068
+remote,3,0.6,infrastructure,74900,milp,storm,0.690942,0.703467,0.648748,0.615179
+remote,3,0.6,ieee39,74900,greedy_mc,failed -> everyone -> any node,0.740936,0.778724,0.753842,0.745926
+remote,3,0.6,ieee39,74900,cem,failed -> everyone -> any node,0.740936,0.757784,0.748813,0.76168
+remote,3,0.6,ieee39,74900,milp,failed -> everyone -> any node,0.740936,0.727849,0.758708,0.736464
+remote,3,0.6,ieee57,74900,greedy_mc,failed -> everyone -> any node,0.780463,0.786726,0.776227,0.796165
+remote,3,0.6,ieee57,74900,cem,failed -> everyone -> any node,0.780463,0.785011,0.776227,0.796278
+remote,3,0.6,ieee57,74900,milp,failed -> everyone -> any node,0.780463,0.789744,0.778789,0.796278

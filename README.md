@@ -25,7 +25,7 @@ nothing else used. Negative results are reported as plainly as positive ones.
 |---|---|---|
 | Do hybrid agentic systems decide better than classical search? | **No.** The hybrid matches greedy Monte Carlo (−0.0008, 95% CI −0.0030 to +0.0014) and costs more. Tools matter more than the number of agents. | [3,600 missions](#result-of-the-main-study) |
 | Would a better model help? | **Barely.** Near-ideal inference gains 0.007 ± 0.011. A perfect reader of incident reports gains about 0.004. | [Value study](docs/value-study.md) |
-| What if the simulator misses a cause? | **Planning can become worse than doing nothing**, and a systematic search fixes it **without a language model**. | [Figure below](#what-if-the-simulator-is-wrong) |
+| What if the simulator misses a cause? | **Planning can become worse than doing nothing**, in all nine replicated conditions, and a systematic search fixes most of it **without a language model**. | [Figure below](#what-if-the-simulator-is-wrong) |
 | Do real failures leave the map? | **Yes.** In 20,566 public power-grid outages, 76% of linked pairs hit lines with no common substation. | [Real outages](docs/wrong-simulator.md) |
 | Do hidden causes written blind by other agents leave room for an AI reader? | **No.** Knowing them exactly gains only 0.0008 (95% CI −0.0027 to +0.0043), and a search that learns them from 20 incidents does worse than ignoring them. | [24 blind systems](docs/meaningful-causes.md) |
 | Can a search find worse attacks with fewer simulations? | **Yes, modestly.** It beats greedy, the two best singles and random pairs, using about 7% fewer simulations. | [Attacker study](docs/attacker.md) |
@@ -119,8 +119,12 @@ simulated world causes of failure that the planner does not know.
 
 - When isolating a node overloads its neighbours and the planner does not know it, planning is **worse
   than doing nothing**.
-- A systematic search over simple causes, fitted to twenty past incidents, repairs this **without a
-  language model**.
+- A systematic search over simple causes, fitted to twenty past incidents, repairs most of this
+  **without a language model**.
+- A pre-registered replication with three planners, three noise levels and two public IEEE grid
+  topologies found the first result in all nine conditions. The search recovered about 90% of the
+  loss, but not within the margin set in advance: on one system it often chose the wrong cause. See
+  [docs/generality.md](docs/generality.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">

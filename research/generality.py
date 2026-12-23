@@ -249,5 +249,22 @@ def main(part: str) -> None:
     print(report(rows))
 
 
+def reread(part: str) -> None:
+    """Print the report of a finished part from its file, without running it again."""
+    with (OUT / f"{part}.csv").open(encoding="utf-8") as f:
+        rows: list[dict[str, object]] = []
+        for row in csv.DictReader(f):
+            typed: dict[str, object] = dict(row)
+            for key in ("level", "seed"):
+                typed[key] = int(row[key])
+            for key in ("uncertainty", "waiting", "naive", "search", "informed"):
+                typed[key] = float(row[key])
+            rows.append(typed)
+    print(report(rows))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "check")
+    if sys.argv[1:2] == ["report"]:
+        reread(sys.argv[2] if len(sys.argv) > 2 else "judgement")
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else "check")

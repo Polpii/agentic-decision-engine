@@ -94,11 +94,17 @@ We gave the world causes of failure that the planner's simulator lacks: groups s
   0.063 ± 0.022 at high strength.
 - **Learning with the wrong causes can hurt.** Fitting failure rates to incidents without the true
   cause made *rebound* worse than not learning at all.
-- **A search repairs most of it without a model.** A search over 160 to 178 simple causes, judged on
-  held-out incidents, recognised *rebound* in 345 of 360 worlds. A reliable gap to a planner that
-  knows the cause remained in only one of nine cases, unmapped links at high strength
-  (0.047 ± 0.016). Those links join nodes at random, so no knowledge of what the nodes are could have
-  suggested them.
+- **A search repairs most of it without a model.** A learner choosing among the three known families
+  recognised *rebound* in 345 of 360 worlds. A search over 160 to 178 simple causes, judged on
+  held-out incidents and told no family, left a reliable gap to a planner that knows the cause in
+  only one of nine cases, unmapped links at high strength (0.047 ± 0.016). Those links join nodes at
+  random, so no knowledge of what the nodes are could have suggested them.
+- **The first result holds across planners, noise and real topologies; the repair less so.** A
+  pre-registered replication with three planners, three noise levels and the IEEE 39- and 57-bus
+  topologies found trusting the map worse than doing nothing in all nine conditions (0.082 to 0.107)
+  and on each grid alone. The search recovered about 90% of the loss but missed its pre-set margin
+  of 0.010 in eight of nine conditions, because on the enterprise network it often chose a group
+  cause instead of the overload. See [generality.md](generality.md).
 
 ![Extra loss as the hidden overload gets stronger](images/wrong-simulator-light.svg)
 

@@ -182,6 +182,7 @@ plan.
 - The author of the search also wrote the errors, and the language contains `rebound` exactly. Causes
   written by others would be harder for it.
 - Incident timelines are complete and exact here. Real ones are not.
-- One uncertainty level (0.4), one size (32 nodes), one planner.
+- One uncertainty level (0.4), one size (32 nodes), one planner. A later replication with three
+  planners, three noise levels and two IEEE grid topologies is in [generality.md](generality.md).
 - `informed` knows the extra cause, not the other parameters, so an arm can do slightly better.
 - The real records show that failures leave the map. They do not show what this costs.
