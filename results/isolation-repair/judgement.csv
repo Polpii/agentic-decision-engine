@@ -1,0 +1,1081 @@
+system,seed,variant,found,waiting,naive,reference,never,naive_isolations,reference_isolations,search,search_isolations
+ieee14,89000,overload on every neighbour,isolated -> any neighbour -> any node,0.770645,0.782422,0.819246,0.764194,6,0,0.819246,0
+ieee14,89000,overload on generators only,isolated -> any neighbour -> a generator,0.770645,0.414947,0.266765,0.764194,4,1,0.266765,1
+ieee14,89000,overload after a generator is isolated,remote,0.770645,0.642016,0.77258,0.764194,6,6,0.633355,8
+ieee14,89000,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.770645,0.414947,0.266765,0.764194,4,1,0.266765,1
+ieee14,89000,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.770645,0.782422,0.819246,0.764194,6,0,0.819246,0
+ieee14,89000,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.770645,0.284662,0.284662,0.764194,2,2,0.385204,3
+ieee24,89000,overload on every neighbour,isolated -> any neighbour -> any node,0.573948,0.720922,0.384266,0.48867,8,0,0.384266,0
+ieee24,89000,overload on generators only,isolated -> any neighbour -> a generator,0.573948,0.509901,0.421828,0.48867,5,5,0.421828,5
+ieee24,89000,overload after a generator is isolated,isolated -> what it feeds -> any node,0.573948,0.608444,0.433295,0.48867,9,7,0.409543,2
+ieee24,89000,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.573948,0.509901,0.421828,0.48867,5,5,0.421828,5
+ieee24,89000,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.573948,0.720922,0.384266,0.48867,8,0,0.384266,0
+ieee24,89000,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.573948,0.309363,0.309363,0.48867,5,5,0.323277,6
+ieee30,89000,overload on every neighbour,isolated -> any neighbour -> any node,0.564526,0.614702,0.509896,0.509896,4,0,0.509896,0
+ieee30,89000,overload on generators only,isolated -> any neighbour -> a generator,0.564526,0.466843,0.561409,0.509896,5,3,0.561409,3
+ieee30,89000,overload after a generator is isolated,failed -> any neighbour -> any node,0.564526,0.337712,0.333607,0.509896,5,5,0.314675,7
+ieee30,89000,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.564526,0.466843,0.561409,0.509896,5,3,0.561409,3
+ieee30,89000,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.564526,0.614702,0.509896,0.509896,4,0,0.509896,0
+ieee30,89000,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.564526,0.337712,0.337712,0.509896,5,5,0.314675,7
+ieee39,89000,overload on every neighbour,isolated -> any neighbour -> any node,0.318632,0.437154,0.344248,0.335796,8,0,0.344248,0
+ieee39,89000,overload on generators only,isolated -> any neighbour -> a generator,0.318632,0.243017,0.243017,0.335796,5,5,0.243017,5
+ieee39,89000,overload after a generator is isolated,failed -> any neighbour -> any node,0.318632,0.243017,0.243017,0.335796,5,5,0.279979,5
+ieee39,89000,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.318632,0.243017,0.243017,0.335796,5,5,0.243017,5
+ieee39,89000,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.318632,0.437154,0.344248,0.335796,8,0,0.344248,0
+ieee39,89000,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.318632,0.243017,0.243017,0.335796,5,5,0.26397,6
+ieee57,89000,overload on every neighbour,isolated -> any neighbour -> any node,0.708231,0.748754,0.585557,0.585557,4,0,0.585557,0
+ieee57,89000,overload on generators only,failed -> what feeds it -> any node,0.708231,0.670461,0.426478,0.585557,5,5,0.670461,5
+ieee57,89000,overload after a generator is isolated,failed -> what feeds it -> any node,0.708231,0.697323,0.465996,0.585557,5,7,0.672191,5
+ieee57,89000,"overload on generators, reactive operators",failed -> any neighbour -> any node,0.708231,0.670461,0.426478,0.585557,5,5,0.64776,5
+ieee57,89000,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.708231,0.748754,0.585557,0.585557,4,0,0.585557,0
+ieee57,89000,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.708231,0.448121,0.448121,0.585557,7,7,0.44623,7
+rts73,89000,overload on every neighbour,isolated -> any neighbour -> any node,0.581478,0.605049,0.560305,0.592422,2,0,0.560305,0
+rts73,89000,overload on generators only,isolated -> any neighbour -> a generator,0.581478,0.601787,0.560305,0.592422,4,0,0.560305,0
+rts73,89000,overload after a generator is isolated,failed -> any neighbour -> any node,0.581478,0.534398,0.525829,0.592422,3,2,0.534398,3
+rts73,89000,"overload on generators, reactive operators",failed -> any neighbour -> any node,0.581478,0.601787,0.560305,0.592422,4,0,0.588595,3
+rts73,89000,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.581478,0.605049,0.560305,0.592422,2,0,0.560305,0
+rts73,89000,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.581478,0.53031,0.53031,0.592422,3,3,0.53031,3
+ieee14,89001,overload on every neighbour,isolated -> what it feeds -> any node,0.656118,0.729789,0.632785,0.630472,3,0,0.632785,0
+ieee14,89001,overload on generators only,isolated -> what it feeds -> a generator,0.656118,0.506809,0.643511,0.630472,4,2,0.643511,2
+ieee14,89001,overload after a generator is isolated,isolated -> what it feeds -> any node,0.656118,0.436662,0.340225,0.630472,3,3,0.618572,3
+ieee14,89001,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.656118,0.506809,0.643511,0.630472,4,2,0.643511,2
+ieee14,89001,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.656118,0.729789,0.632785,0.630472,3,0,0.632785,0
+ieee14,89001,"no hidden cause, reactive operators",none,0.656118,0.403119,0.403119,0.630472,3,3,0.403119,3
+ieee24,89001,overload on every neighbour,isolated -> what it feeds -> any node,0.531567,0.642804,0.402263,0.413874,5,0,0.402263,0
+ieee24,89001,overload on generators only,isolated -> what it feeds -> a generator,0.531567,0.408155,0.448914,0.413874,4,2,0.448914,2
+ieee24,89001,overload after a generator is isolated,isolated -> what it feeds -> any node,0.531567,0.493354,0.392621,0.413874,5,3,0.402263,0
+ieee24,89001,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.531567,0.408155,0.448914,0.413874,4,2,0.448914,2
+ieee24,89001,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.531567,0.642804,0.402263,0.413874,5,0,0.402263,0
+ieee24,89001,"no hidden cause, reactive operators",remote,0.531567,0.417865,0.417865,0.413874,4,4,0.433071,5
+ieee30,89001,overload on every neighbour,isolated -> any neighbour -> any node,0.713042,0.756341,0.65123,0.64654,6,0,0.65123,0
+ieee30,89001,overload on generators only,isolated -> what it feeds -> a generator,0.713042,0.667335,0.667335,0.64654,5,5,0.667335,5
+ieee30,89001,overload after a generator is isolated,isolated -> what it feeds -> any node,0.713042,0.670499,0.60321,0.64654,5,5,0.656121,5
+ieee30,89001,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.713042,0.667335,0.667335,0.64654,5,5,0.667335,5
+ieee30,89001,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.713042,0.756341,0.65123,0.64654,6,0,0.65123,0
+ieee30,89001,"no hidden cause, reactive operators",remote,0.713042,0.667335,0.667335,0.64654,5,5,0.48512,9
+ieee39,89001,overload on every neighbour,isolated -> any neighbour -> any node,0.412238,0.58473,0.488721,0.488721,5,0,0.488721,0
+ieee39,89001,overload on generators only,isolated -> what it feeds -> a generator,0.412238,0.48958,0.479064,0.488721,4,3,0.479064,3
+ieee39,89001,overload after a generator is isolated,remote,0.412238,0.472283,0.472283,0.488721,5,5,0.504864,7
+ieee39,89001,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.412238,0.48958,0.479064,0.488721,4,3,0.479064,3
+ieee39,89001,"overload on every neighbour, reactive operators",isolated -> what feeds it -> any node,0.412238,0.58473,0.488721,0.488721,5,0,0.488721,0
+ieee39,89001,"no hidden cause, reactive operators",remote,0.412238,0.472283,0.472283,0.488721,5,5,0.536134,7
+ieee57,89001,overload on every neighbour,isolated -> any neighbour -> any node,0.577159,0.735382,0.538361,0.541232,6,0,0.538361,0
+ieee57,89001,overload on generators only,failed -> any neighbour -> any node,0.577159,0.522682,0.565358,0.541232,9,6,0.522682,9
+ieee57,89001,overload after a generator is isolated,failed -> what feeds it -> any node,0.577159,0.603382,0.556178,0.541232,8,6,0.587877,6
+ieee57,89001,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.577159,0.522682,0.565358,0.541232,9,6,0.637701,6
+ieee57,89001,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.577159,0.735382,0.538361,0.541232,6,0,0.538361,0
+ieee57,89001,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.577159,0.477141,0.477141,0.541232,9,9,0.564387,9
+rts73,89001,overload on every neighbour,isolated -> any neighbour -> any node,0.63888,0.700886,0.608546,0.608546,6,0,0.608546,0
+rts73,89001,overload on generators only,remote,0.63888,0.578202,0.608546,0.608546,8,0,0.560248,6
+rts73,89001,overload after a generator is isolated,remote,0.63888,0.692311,0.588254,0.608546,6,6,0.678702,3
+rts73,89001,"overload on generators, reactive operators",remote,0.63888,0.578202,0.608546,0.608546,8,0,0.563529,7
+rts73,89001,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.63888,0.700886,0.608546,0.608546,6,0,0.608546,0
+rts73,89001,"no hidden cause, reactive operators",remote,0.63888,0.446713,0.446713,0.608546,6,6,0.446437,8
+ieee14,89002,overload on every neighbour,isolated -> any neighbour -> any node,0.758215,0.862483,0.3416,0.395605,7,0,0.3416,0
+ieee14,89002,overload on generators only,isolated -> what feeds it -> a generator,0.758215,0.670711,0.3416,0.395605,7,0,0.3416,0
+ieee14,89002,overload after a generator is isolated,failed -> any neighbour -> any node,0.758215,0.759631,0.567998,0.395605,5,7,0.534753,6
+ieee14,89002,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.758215,0.670711,0.3416,0.395605,7,0,0.3416,0
+ieee14,89002,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.758215,0.862483,0.3416,0.395605,7,0,0.3416,0
+ieee14,89002,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.758215,0.591011,0.591011,0.395605,7,7,0.523498,6
+ieee24,89002,overload on every neighbour,isolated -> any neighbour -> any node,0.529782,0.733385,0.379375,0.392624,4,0,0.379375,0
+ieee24,89002,overload on generators only,isolated -> any neighbour -> a generator,0.529782,0.718834,0.401185,0.392624,4,2,0.401185,2
+ieee24,89002,overload after a generator is isolated,isolated -> any neighbour -> any node,0.529782,0.314049,0.314049,0.392624,4,4,0.317545,3
+ieee24,89002,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.529782,0.718834,0.401185,0.392624,4,2,0.401185,2
+ieee24,89002,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.529782,0.733385,0.379375,0.392624,4,0,0.379375,0
+ieee24,89002,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.529782,0.314049,0.314049,0.392624,4,4,0.462187,5
+ieee30,89002,overload on every neighbour,isolated -> any neighbour -> any node,0.385819,0.619345,0.352258,0.352258,7,0,0.352258,0
+ieee30,89002,overload on generators only,isolated -> what it feeds -> a generator,0.385819,0.39004,0.422838,0.352258,4,5,0.422838,5
+ieee30,89002,overload after a generator is isolated,failed -> what feeds it -> any node,0.385819,0.39004,0.39004,0.352258,4,4,0.361998,6
+ieee30,89002,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.385819,0.39004,0.422838,0.352258,4,5,0.422838,5
+ieee30,89002,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.385819,0.619345,0.352258,0.352258,7,0,0.352258,0
+ieee30,89002,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.385819,0.39004,0.39004,0.352258,4,4,0.361998,6
+ieee39,89002,overload on every neighbour,isolated -> any neighbour -> any node,0.606781,0.641218,0.584757,0.584757,6,0,0.584757,0
+ieee39,89002,overload on generators only,isolated -> any neighbour -> a generator,0.606781,0.590292,0.570447,0.584757,5,5,0.570447,5
+ieee39,89002,overload after a generator is isolated,failed -> what feeds it -> any node,0.606781,0.562316,0.562316,0.584757,5,5,0.565788,6
+ieee39,89002,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.606781,0.590292,0.570447,0.584757,5,5,0.570447,5
+ieee39,89002,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.606781,0.641218,0.584757,0.584757,6,0,0.584757,0
+ieee39,89002,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.606781,0.562316,0.562316,0.584757,5,5,0.565788,6
+ieee57,89002,overload on every neighbour,isolated -> any neighbour -> any node,0.635362,0.758231,0.640367,0.59501,5,0,0.640367,0
+ieee57,89002,overload on generators only,failed -> what feeds it -> any node,0.635362,0.603966,0.563621,0.59501,7,5,0.586382,7
+ieee57,89002,overload after a generator is isolated,failed -> what feeds it -> any node,0.635362,0.586977,0.564514,0.59501,7,6,0.60301,7
+ieee57,89002,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.635362,0.603966,0.563621,0.59501,7,5,0.563621,5
+ieee57,89002,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.635362,0.758231,0.640367,0.59501,5,0,0.640367,0
+ieee57,89002,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.635362,0.522142,0.522142,0.59501,8,8,0.561742,7
+rts73,89002,overload on every neighbour,isolated -> any neighbour -> any node,0.560659,0.622099,0.560659,0.560659,4,0,0.560659,0
+rts73,89002,overload on generators only,isolated -> any neighbour -> a generator,0.560659,0.590474,0.581196,0.560659,5,2,0.581196,2
+rts73,89002,overload after a generator is isolated,failed -> what feeds it -> any node,0.560659,0.600076,0.52961,0.560659,5,4,0.600076,5
+rts73,89002,"overload on generators, reactive operators",failed -> any neighbour -> any node,0.560659,0.590474,0.581196,0.560659,5,2,0.585321,6
+rts73,89002,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.560659,0.622099,0.560659,0.560659,4,0,0.560659,0
+rts73,89002,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.560659,0.511515,0.511515,0.560659,5,5,0.510791,4
+ieee14,89003,overload on every neighbour,isolated -> any neighbour -> any node,0.830063,0.891026,0.889373,0.889373,4,0,0.889373,0
+ieee14,89003,overload on generators only,isolated -> any neighbour -> a generator,0.830063,0.856931,0.823365,0.889373,4,3,0.823365,3
+ieee14,89003,overload after a generator is isolated,failed -> what feeds it -> any node,0.830063,0.879364,0.864462,0.889373,4,3,0.888591,8
+ieee14,89003,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.830063,0.856931,0.823365,0.889373,4,3,0.823365,3
+ieee14,89003,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.830063,0.891026,0.889373,0.889373,4,0,0.889373,0
+ieee14,89003,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.830063,0.853396,0.853396,0.889373,4,4,0.523478,7
+ieee24,89003,overload on every neighbour,isolated -> any neighbour -> any node,0.680815,0.74845,0.43825,0.599143,4,0,0.43825,0
+ieee24,89003,overload on generators only,isolated -> any neighbour -> a generator,0.680815,0.557058,0.447345,0.599143,7,2,0.467261,3
+ieee24,89003,overload after a generator is isolated,failed -> what feeds it -> any node,0.680815,0.703379,0.467968,0.599143,6,5,0.647905,9
+ieee24,89003,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.680815,0.557058,0.447345,0.599143,7,2,0.447345,2
+ieee24,89003,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.680815,0.74845,0.43825,0.599143,4,0,0.43825,0
+ieee24,89003,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.680815,0.362796,0.362796,0.599143,6,6,0.537976,9
+ieee30,89003,overload on every neighbour,isolated -> any neighbour -> any node,0.604632,0.597311,0.499026,0.499026,6,0,0.499026,0
+ieee30,89003,overload on generators only,isolated -> any neighbour -> a generator,0.604632,0.551074,0.493641,0.499026,6,4,0.493641,4
+ieee30,89003,overload after a generator is isolated,failed -> what feeds it -> any node,0.604632,0.499927,0.481172,0.499026,5,6,0.531922,7
+ieee30,89003,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.604632,0.551074,0.493641,0.499026,6,4,0.493641,4
+ieee30,89003,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.604632,0.597311,0.499026,0.499026,6,0,0.499026,0
+ieee30,89003,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.604632,0.476525,0.476525,0.499026,5,5,0.512822,7
+ieee39,89003,overload on every neighbour,isolated -> any neighbour -> any node,0.363492,0.570935,0.421181,0.415321,6,0,0.421181,0
+ieee39,89003,overload on generators only,failed -> any neighbour -> any node,0.363492,0.406664,0.421837,0.415321,7,7,0.389854,8
+ieee39,89003,overload after a generator is isolated,failed -> any neighbour -> any node,0.363492,0.416537,0.424881,0.415321,7,6,0.414522,8
+ieee39,89003,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.363492,0.406664,0.421837,0.415321,7,7,0.421837,7
+ieee39,89003,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.363492,0.570935,0.421181,0.415321,6,0,0.421181,0
+ieee39,89003,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.363492,0.406664,0.406664,0.415321,7,7,0.385215,8
+ieee57,89003,overload on every neighbour,isolated -> any neighbour -> any node,0.699005,0.749045,0.703031,0.703031,3,0,0.703031,0
+ieee57,89003,overload on generators only,failed -> what feeds it -> any node,0.699005,0.696166,0.694746,0.703031,3,2,0.688218,4
+ieee57,89003,overload after a generator is isolated,failed -> what feeds it -> any node,0.699005,0.696166,0.696166,0.703031,3,3,0.695026,4
+ieee57,89003,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.699005,0.696166,0.694746,0.703031,3,2,0.694746,2
+ieee57,89003,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.699005,0.749045,0.703031,0.703031,3,0,0.703031,0
+ieee57,89003,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.699005,0.696166,0.696166,0.703031,3,3,0.688218,4
+rts73,89003,overload on every neighbour,isolated -> any neighbour -> any node,0.654688,0.675219,0.652726,0.652726,3,0,0.652726,0
+rts73,89003,overload on generators only,isolated -> any neighbour -> a generator,0.654688,0.652207,0.652726,0.652726,7,0,0.652726,0
+rts73,89003,overload after a generator is isolated,failed -> what feeds it -> any node,0.654688,0.57946,0.564475,0.652726,7,5,0.596432,7
+rts73,89003,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.654688,0.652207,0.652726,0.652726,7,0,0.655097,8
+rts73,89003,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.654688,0.675219,0.652726,0.652726,3,0,0.652726,0
+rts73,89003,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.654688,0.556922,0.556922,0.652726,7,7,0.528258,8
+ieee14,89004,overload on every neighbour,isolated -> what it feeds -> any node,0.749791,0.947021,0.66449,0.66449,8,0,0.66449,0
+ieee14,89004,overload on generators only,isolated -> what it feeds -> a generator,0.749791,0.523712,0.431285,0.66449,3,1,0.431285,1
+ieee14,89004,overload after a generator is isolated,isolated -> what it feeds -> any node,0.749791,0.832483,0.47358,0.66449,9,4,0.637917,2
+ieee14,89004,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.749791,0.523712,0.431285,0.66449,3,1,0.431285,1
+ieee14,89004,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.749791,0.947021,0.66449,0.66449,8,0,0.66449,0
+ieee14,89004,"no hidden cause, reactive operators",none,0.749791,0.400975,0.400975,0.66449,3,3,0.400975,3
+ieee24,89004,overload on every neighbour,isolated -> any neighbour -> any node,0.689669,0.713988,0.521026,0.492187,5,0,0.521026,0
+ieee24,89004,overload on generators only,isolated -> any neighbour -> a generator,0.689669,0.678075,0.500372,0.492187,6,7,0.500372,7
+ieee24,89004,overload after a generator is isolated,isolated -> any neighbour -> any node,0.689669,0.705341,0.502326,0.492187,5,6,0.518046,3
+ieee24,89004,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.689669,0.678075,0.500372,0.492187,6,7,0.500372,7
+ieee24,89004,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.689669,0.713988,0.521026,0.492187,5,0,0.521026,0
+ieee24,89004,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.689669,0.488537,0.488537,0.492187,8,8,0.490028,8
+ieee30,89004,overload on every neighbour,isolated -> any neighbour -> any node,0.727927,0.844334,0.70568,0.70568,5,0,0.70568,0
+ieee30,89004,overload on generators only,isolated -> what it feeds -> a generator,0.727927,0.586708,0.459007,0.70568,9,6,0.459007,6
+ieee30,89004,overload after a generator is isolated,isolated -> what feeds it -> any node,0.727927,0.494581,0.494581,0.70568,7,7,0.448732,3
+ieee30,89004,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.727927,0.586708,0.459007,0.70568,9,6,0.443741,6
+ieee30,89004,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.727927,0.844334,0.70568,0.70568,5,0,0.70568,0
+ieee30,89004,"no hidden cause, reactive operators",remote,0.727927,0.494581,0.494581,0.70568,7,7,0.479476,6
+ieee39,89004,overload on every neighbour,isolated -> any neighbour -> any node,0.492107,0.607011,0.371913,0.371913,7,0,0.371913,0
+ieee39,89004,overload on generators only,isolated -> what it feeds -> a generator,0.492107,0.421335,0.429364,0.371913,9,8,0.429364,8
+ieee39,89004,overload after a generator is isolated,failed -> what feeds it -> any node,0.492107,0.404634,0.404634,0.371913,9,9,0.433639,10
+ieee39,89004,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.492107,0.421335,0.429364,0.371913,9,8,0.429364,8
+ieee39,89004,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.492107,0.607011,0.371913,0.371913,7,0,0.371913,0
+ieee39,89004,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.492107,0.404634,0.404634,0.371913,9,9,0.412754,9
+ieee57,89004,overload on every neighbour,isolated -> any neighbour -> any node,0.608394,0.676171,0.678376,0.658736,4,0,0.678376,0
+ieee57,89004,overload on generators only,isolated -> what feeds it -> a generator,0.608394,0.554579,0.629975,0.658736,6,2,0.629975,2
+ieee57,89004,overload after a generator is isolated,failed -> any neighbour -> any node,0.608394,0.651608,0.628671,0.658736,4,3,0.686856,3
+ieee57,89004,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.608394,0.554579,0.629975,0.658736,6,2,0.629975,2
+ieee57,89004,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.608394,0.676171,0.678376,0.658736,4,0,0.678376,0
+ieee57,89004,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.608394,0.474631,0.474631,0.658736,6,6,0.646768,5
+rts73,89004,overload on every neighbour,isolated -> any neighbour -> any node,0.602255,0.70081,0.602255,0.602255,4,0,0.602255,0
+rts73,89004,overload on generators only,isolated -> any neighbour -> a generator,0.602255,0.676001,0.554677,0.602255,6,3,0.554677,3
+rts73,89004,overload after a generator is isolated,isolated -> any neighbour -> any node,0.602255,0.66345,0.581255,0.602255,6,6,0.602255,0
+rts73,89004,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.602255,0.676001,0.554677,0.602255,6,3,0.554677,3
+rts73,89004,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.602255,0.70081,0.602255,0.602255,4,0,0.602255,0
+rts73,89004,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.602255,0.586204,0.586204,0.602255,6,6,0.586204,6
+ieee14,89005,overload on every neighbour,isolated -> any neighbour -> any node,0.779744,0.748954,0.299219,0.299219,7,0,0.299219,0
+ieee14,89005,overload on generators only,isolated -> what feeds it -> a generator,0.779744,0.682842,0.299219,0.299219,7,0,0.299219,0
+ieee14,89005,overload after a generator is isolated,isolated -> what it feeds -> any node,0.779744,0.638015,0.294331,0.299219,6,2,0.299219,0
+ieee14,89005,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.779744,0.682842,0.299219,0.299219,7,0,0.299219,0
+ieee14,89005,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.779744,0.748954,0.299219,0.299219,7,0,0.299219,0
+ieee14,89005,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.779744,0.316753,0.316753,0.299219,3,3,0.332803,3
+ieee24,89005,overload on every neighbour,isolated -> any neighbour -> any node,0.629722,0.73602,0.646482,0.64674,7,0,0.646482,0
+ieee24,89005,overload on generators only,isolated -> any neighbour -> a generator,0.629722,0.713027,0.598401,0.64674,7,5,0.598401,5
+ieee24,89005,overload after a generator is isolated,isolated -> any neighbour -> any node,0.629722,0.723797,0.648927,0.64674,7,7,0.646482,0
+ieee24,89005,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.629722,0.713027,0.598401,0.64674,7,5,0.592279,5
+ieee24,89005,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.629722,0.73602,0.646482,0.64674,7,0,0.646482,0
+ieee24,89005,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.629722,0.678056,0.678056,0.64674,7,7,0.643997,7
+ieee30,89005,overload on every neighbour,isolated -> any neighbour -> any node,0.694016,0.760088,0.585319,0.585319,7,0,0.585319,0
+ieee30,89005,overload on generators only,isolated -> what feeds it -> a generator,0.694016,0.589081,0.511522,0.585319,7,3,0.534604,2
+ieee30,89005,overload after a generator is isolated,failed -> any neighbour -> any node,0.694016,0.60149,0.610173,0.585319,6,6,0.609447,5
+ieee30,89005,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.694016,0.589081,0.511522,0.585319,7,3,0.511522,3
+ieee30,89005,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.694016,0.760088,0.585319,0.585319,7,0,0.585319,0
+ieee30,89005,"no hidden cause, reactive operators",remote,0.694016,0.553927,0.553927,0.585319,6,6,0.414245,10
+ieee39,89005,overload on every neighbour,isolated -> any neighbour -> any node,0.543587,0.645622,0.519432,0.519432,7,0,0.519432,0
+ieee39,89005,overload on generators only,isolated -> any neighbour -> a generator,0.543587,0.516151,0.590398,0.519432,9,7,0.590398,7
+ieee39,89005,overload after a generator is isolated,failed -> any neighbour -> any node,0.543587,0.497331,0.497331,0.519432,9,9,0.500868,8
+ieee39,89005,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.543587,0.516151,0.590398,0.519432,9,7,0.590398,7
+ieee39,89005,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.543587,0.645622,0.519432,0.519432,7,0,0.519432,0
+ieee39,89005,"no hidden cause, reactive operators",failed -> any neighbour -> a generator,0.543587,0.497331,0.497331,0.519432,9,9,0.460218,8
+ieee57,89005,overload on every neighbour,isolated -> any neighbour -> any node,0.716439,0.722945,0.695304,0.695304,4,0,0.695304,0
+ieee57,89005,overload on generators only,isolated -> what feeds it -> a generator,0.716439,0.674639,0.655006,0.695304,6,1,0.655006,1
+ieee57,89005,overload after a generator is isolated,failed -> any neighbour -> a generator,0.716439,0.692041,0.683558,0.695304,5,7,0.733162,4
+ieee57,89005,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.716439,0.674639,0.655006,0.695304,6,1,0.655006,1
+ieee57,89005,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.716439,0.722945,0.695304,0.695304,4,0,0.695304,0
+ieee57,89005,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.716439,0.615688,0.615688,0.695304,6,6,0.619756,8
+rts73,89005,overload on every neighbour,isolated -> any neighbour -> any node,0.722588,0.742843,0.703289,0.703289,3,0,0.703289,0
+rts73,89005,overload on generators only,isolated -> any neighbour -> a generator,0.722588,0.743627,0.703289,0.703289,3,0,0.703289,0
+rts73,89005,overload after a generator is isolated,isolated -> any neighbour -> any node,0.722588,0.74291,0.712491,0.703289,3,2,0.703289,0
+rts73,89005,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.722588,0.743627,0.703289,0.703289,3,0,0.703289,0
+rts73,89005,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.722588,0.742843,0.703289,0.703289,3,0,0.703289,0
+rts73,89005,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.722588,0.699125,0.699125,0.703289,5,5,0.696942,3
+ieee14,89006,overload on every neighbour,isolated -> what it feeds -> any node,0.669832,0.734955,0.54203,0.54203,7,0,0.54203,0
+ieee14,89006,overload on generators only,isolated -> what it feeds -> a generator,0.669832,0.478763,0.548483,0.54203,2,1,0.482644,2
+ieee14,89006,overload after a generator is isolated,isolated -> what it feeds -> any node,0.669832,0.453234,0.453234,0.54203,3,3,0.54203,0
+ieee14,89006,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.669832,0.478763,0.548483,0.54203,2,1,0.548483,1
+ieee14,89006,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.669832,0.734955,0.54203,0.54203,7,0,0.54203,0
+ieee14,89006,"no hidden cause, reactive operators",none,0.669832,0.453234,0.453234,0.54203,3,3,0.453234,3
+ieee24,89006,overload on every neighbour,isolated -> any neighbour -> any node,0.3931,0.694387,0.295356,0.33035,7,0,0.295356,0
+ieee24,89006,overload on generators only,isolated -> any neighbour -> a generator,0.3931,0.523318,0.299989,0.33035,3,0,0.299989,0
+ieee24,89006,overload after a generator is isolated,isolated -> any neighbour -> any node,0.3931,0.387818,0.387818,0.33035,3,3,0.299989,0
+ieee24,89006,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.3931,0.523318,0.299989,0.33035,3,0,0.299989,0
+ieee24,89006,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.3931,0.694387,0.295356,0.33035,7,0,0.295356,0
+ieee24,89006,"no hidden cause, reactive operators",failed -> what feeds it -> a generator,0.3931,0.387818,0.387818,0.33035,3,3,0.392171,3
+ieee30,89006,overload on every neighbour,isolated -> any neighbour -> any node,0.739972,0.743486,0.515669,0.515669,5,0,0.515669,0
+ieee30,89006,overload on generators only,isolated -> what it feeds -> a generator,0.739972,0.684619,0.502586,0.515669,8,5,0.502586,5
+ieee30,89006,overload after a generator is isolated,remote,0.739972,0.430486,0.430486,0.515669,7,7,0.510183,10
+ieee30,89006,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.739972,0.684619,0.502586,0.515669,8,5,0.502586,5
+ieee30,89006,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.739972,0.743486,0.515669,0.515669,5,0,0.515669,0
+ieee30,89006,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.739972,0.430486,0.430486,0.515669,7,7,0.453642,9
+ieee39,89006,overload on every neighbour,isolated -> any neighbour -> any node,0.567938,0.711713,0.543113,0.565005,6,0,0.543113,0
+ieee39,89006,overload on generators only,isolated -> what it feeds -> a generator,0.567938,0.547701,0.583557,0.565005,7,5,0.583557,5
+ieee39,89006,overload after a generator is isolated,failed -> any neighbour -> a load,0.567938,0.537658,0.537658,0.565005,7,7,0.491285,9
+ieee39,89006,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.567938,0.547701,0.583557,0.565005,7,5,0.583557,5
+ieee39,89006,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.567938,0.711713,0.543113,0.565005,6,0,0.543113,0
+ieee39,89006,"no hidden cause, reactive operators",failed -> any neighbour -> a load,0.567938,0.537658,0.537658,0.565005,7,7,0.491285,9
+ieee57,89006,overload on every neighbour,isolated -> any neighbour -> any node,0.708365,0.768434,0.611918,0.611918,3,0,0.611918,0
+ieee57,89006,overload on generators only,failed -> what feeds it -> any node,0.708365,0.662004,0.5571,0.611918,5,6,0.704386,4
+ieee57,89006,overload after a generator is isolated,failed -> what feeds it -> any node,0.708365,0.632685,0.553073,0.611918,5,6,0.62636,5
+ieee57,89006,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.708365,0.662004,0.5571,0.611918,5,6,0.702581,3
+ieee57,89006,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.708365,0.768434,0.611918,0.611918,3,0,0.611918,0
+ieee57,89006,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.708365,0.564159,0.564159,0.611918,7,7,0.55169,7
+rts73,89006,overload on every neighbour,isolated -> any neighbour -> any node,0.672511,0.725917,0.682847,0.66904,3,0,0.682847,0
+rts73,89006,overload on generators only,isolated -> any neighbour -> a generator,0.672511,0.616574,0.624563,0.66904,7,3,0.624563,3
+rts73,89006,overload after a generator is isolated,isolated -> any neighbour -> any node,0.672511,0.653177,0.634504,0.66904,7,6,0.682847,0
+rts73,89006,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.672511,0.616574,0.624563,0.66904,7,3,0.624563,3
+rts73,89006,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.672511,0.725917,0.682847,0.66904,3,0,0.682847,0
+rts73,89006,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.672511,0.573116,0.573116,0.66904,8,8,0.567533,7
+ieee14,89007,overload on every neighbour,isolated -> any neighbour -> any node,0.771823,0.852279,0.30752,0.30752,6,0,0.30752,0
+ieee14,89007,overload on generators only,isolated -> what it feeds -> a generator,0.771823,0.802484,0.353169,0.30752,8,3,0.353169,3
+ieee14,89007,overload after a generator is isolated,isolated -> what it feeds -> a load,0.771823,0.750374,0.40139,0.30752,6,7,0.489711,5
+ieee14,89007,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.771823,0.802484,0.353169,0.30752,8,3,0.353169,3
+ieee14,89007,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.771823,0.852279,0.30752,0.30752,6,0,0.30752,0
+ieee14,89007,"no hidden cause, reactive operators",none,0.771823,0.309763,0.309763,0.30752,5,5,0.309763,5
+ieee24,89007,overload on every neighbour,isolated -> any neighbour -> any node,0.709763,0.689731,0.525678,0.525678,8,0,0.525678,0
+ieee24,89007,overload on generators only,isolated -> what feeds it -> a generator,0.709763,0.457096,0.511613,0.525678,7,2,0.538764,2
+ieee24,89007,overload after a generator is isolated,isolated -> what feeds it -> any node,0.709763,0.476403,0.540823,0.525678,8,4,0.525678,0
+ieee24,89007,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.709763,0.457096,0.511613,0.525678,7,2,0.538764,2
+ieee24,89007,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.709763,0.689731,0.525678,0.525678,8,0,0.525678,0
+ieee24,89007,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.709763,0.333458,0.333458,0.525678,7,7,0.359781,9
+ieee30,89007,overload on every neighbour,isolated -> any neighbour -> any node,0.728035,0.634591,0.666937,0.304715,6,0,0.666937,0
+ieee30,89007,overload on generators only,isolated -> what feeds it -> a generator,0.728035,0.395117,0.325615,0.304715,5,2,0.325615,2
+ieee30,89007,overload after a generator is isolated,isolated -> what it feeds -> any node,0.728035,0.209883,0.217276,0.304715,3,2,0.337606,3
+ieee30,89007,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.728035,0.395117,0.325615,0.304715,5,2,0.325615,2
+ieee30,89007,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.728035,0.634591,0.666937,0.304715,6,0,0.666937,0
+ieee30,89007,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.728035,0.209883,0.209883,0.304715,3,3,0.548662,8
+ieee39,89007,overload on every neighbour,isolated -> any neighbour -> any node,0.472791,0.671225,0.518103,0.503584,4,0,0.518103,0
+ieee39,89007,overload on generators only,isolated -> what it feeds -> a generator,0.472791,0.47521,0.478848,0.503584,4,3,0.478848,3
+ieee39,89007,overload after a generator is isolated,failed -> what feeds it -> any node,0.472791,0.47521,0.47521,0.503584,4,4,0.399156,5
+ieee39,89007,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.472791,0.47521,0.478848,0.503584,4,3,0.478848,3
+ieee39,89007,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.472791,0.671225,0.518103,0.503584,4,0,0.518103,0
+ieee39,89007,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.472791,0.47521,0.47521,0.503584,4,4,0.472069,6
+ieee57,89007,overload on every neighbour,isolated -> any neighbour -> any node,0.620849,0.581729,0.326529,0.326529,5,0,0.326529,0
+ieee57,89007,overload on generators only,failed -> what feeds it -> any node,0.620849,0.270653,0.270653,0.326529,6,6,0.315852,8
+ieee57,89007,overload after a generator is isolated,failed -> what feeds it -> any node,0.620849,0.270653,0.270653,0.326529,6,6,0.280228,7
+ieee57,89007,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.620849,0.270653,0.270653,0.326529,6,6,0.270653,6
+ieee57,89007,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.620849,0.581729,0.326529,0.326529,5,0,0.326529,0
+ieee57,89007,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.620849,0.270653,0.270653,0.326529,6,6,0.280228,7
+rts73,89007,overload on every neighbour,isolated -> any neighbour -> any node,0.634768,0.669678,0.649414,0.641839,3,0,0.649414,0
+rts73,89007,overload on generators only,isolated -> any neighbour -> a generator,0.634768,0.622904,0.610085,0.641839,4,5,0.610085,5
+rts73,89007,overload after a generator is isolated,isolated -> any neighbour -> any node,0.634768,0.625103,0.624618,0.641839,4,3,0.649414,0
+rts73,89007,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.634768,0.622904,0.610085,0.641839,4,5,0.610085,5
+rts73,89007,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.634768,0.669678,0.649414,0.641839,3,0,0.649414,0
+rts73,89007,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.634768,0.530623,0.530623,0.641839,7,7,0.529756,7
+ieee14,89008,overload on every neighbour,isolated -> any neighbour -> any node,0.782138,0.821905,0.155704,0.155704,8,0,0.155704,0
+ieee14,89008,overload on generators only,isolated -> what it feeds -> a generator,0.782138,0.30789,0.155704,0.155704,2,0,0.155704,0
+ieee14,89008,overload after a generator is isolated,remote,0.782138,0.777622,0.155704,0.155704,8,0,0.821303,7
+ieee14,89008,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.782138,0.30789,0.155704,0.155704,2,0,0.155704,0
+ieee14,89008,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.782138,0.821905,0.155704,0.155704,8,0,0.155704,0
+ieee14,89008,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.782138,0.279283,0.279283,0.155704,1,1,0.404876,4
+ieee24,89008,overload on every neighbour,isolated -> any neighbour -> any node,0.573539,0.680771,0.567629,0.564655,7,0,0.567629,0
+ieee24,89008,overload on generators only,isolated -> any neighbour -> a generator,0.573539,0.665014,0.574081,0.564655,7,3,0.574081,3
+ieee24,89008,overload after a generator is isolated,isolated -> what it feeds -> any node,0.573539,0.570198,0.583437,0.564655,7,8,0.555069,0
+ieee24,89008,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.573539,0.665014,0.574081,0.564655,7,3,0.574081,3
+ieee24,89008,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.573539,0.680771,0.567629,0.564655,7,0,0.567629,0
+ieee24,89008,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.573539,0.513592,0.513592,0.564655,7,7,0.38426,7
+ieee30,89008,overload on every neighbour,isolated -> any neighbour -> any node,0.651676,0.575116,0.430764,0.430764,6,0,0.430764,0
+ieee30,89008,overload on generators only,isolated -> any neighbour -> a generator,0.651676,0.410973,0.404052,0.430764,6,5,0.404052,5
+ieee30,89008,overload after a generator is isolated,failed -> any neighbour -> any node,0.651676,0.466647,0.404858,0.430764,6,4,0.402629,8
+ieee30,89008,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.651676,0.410973,0.404052,0.430764,6,5,0.404052,5
+ieee30,89008,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.651676,0.575116,0.430764,0.430764,6,0,0.430764,0
+ieee30,89008,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.651676,0.410973,0.410973,0.430764,6,6,0.33926,8
+ieee39,89008,overload on every neighbour,isolated -> any neighbour -> any node,0.3906,0.648361,0.189997,0.183092,5,0,0.189997,0
+ieee39,89008,overload on generators only,isolated -> what feeds it -> a generator,0.3906,0.384139,0.203935,0.183092,5,2,0.203935,2
+ieee39,89008,overload after a generator is isolated,failed -> what feeds it -> any node,0.3906,0.21892,0.21892,0.183092,4,4,0.360021,7
+ieee39,89008,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.3906,0.384139,0.203935,0.183092,5,2,0.203935,2
+ieee39,89008,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.3906,0.648361,0.189997,0.183092,5,0,0.189997,0
+ieee39,89008,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.3906,0.21892,0.21892,0.183092,4,4,0.245069,4
+ieee57,89008,overload on every neighbour,isolated -> any neighbour -> any node,0.667086,0.688761,0.620464,0.611705,6,0,0.620464,0
+ieee57,89008,overload on generators only,failed -> what feeds it -> any node,0.667086,0.614355,0.531974,0.611705,8,5,0.596411,9
+ieee57,89008,overload after a generator is isolated,failed -> any neighbour -> any node,0.667086,0.313614,0.301815,0.611705,9,8,0.301815,8
+ieee57,89008,"overload on generators, reactive operators",failed -> any neighbour -> any node,0.667086,0.614355,0.531974,0.611705,8,5,0.596411,9
+ieee57,89008,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.667086,0.688761,0.620464,0.611705,6,0,0.620464,0
+ieee57,89008,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.667086,0.313614,0.313614,0.611705,9,9,0.301815,8
+rts73,89008,overload on every neighbour,isolated -> any neighbour -> any node,0.578381,0.645642,0.509101,0.534431,5,0,0.509101,0
+rts73,89008,overload on generators only,isolated -> any neighbour -> a generator,0.578381,0.468123,0.454361,0.534431,7,2,0.454361,2
+rts73,89008,overload after a generator is isolated,failed -> what feeds it -> any node,0.578381,0.581511,0.457283,0.534431,6,6,0.60263,5
+rts73,89008,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.578381,0.468123,0.454361,0.534431,7,2,0.490156,3
+rts73,89008,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.578381,0.645642,0.509101,0.534431,5,0,0.509101,0
+rts73,89008,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.578381,0.40794,0.40794,0.534431,7,7,0.410549,9
+ieee14,89009,overload on every neighbour,isolated -> any neighbour -> any node,0.822974,0.918045,0.706503,0.720186,7,0,0.706503,0
+ieee14,89009,overload on generators only,isolated -> any neighbour -> a generator,0.822974,0.847417,0.697705,0.720186,6,4,0.697705,4
+ieee14,89009,overload after a generator is isolated,isolated -> any neighbour -> any node,0.822974,0.848537,0.781715,0.720186,8,6,0.701868,3
+ieee14,89009,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.822974,0.847417,0.697705,0.720186,6,4,0.697705,4
+ieee14,89009,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.822974,0.918045,0.706503,0.720186,7,0,0.706503,0
+ieee14,89009,"no hidden cause, reactive operators",none,0.822974,0.71431,0.71431,0.720186,6,6,0.71431,6
+ieee24,89009,overload on every neighbour,isolated -> any neighbour -> any node,0.507899,0.888987,0.463711,0.502578,6,0,0.463711,0
+ieee24,89009,overload on generators only,isolated -> what feeds it -> a generator,0.507899,0.778579,0.426368,0.502578,9,4,0.426368,4
+ieee24,89009,overload after a generator is isolated,isolated -> what it feeds -> any node,0.507899,0.793012,0.444724,0.502578,8,6,0.325149,3
+ieee24,89009,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.507899,0.778579,0.426368,0.502578,9,4,0.426368,4
+ieee24,89009,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.507899,0.888987,0.463711,0.502578,6,0,0.463711,0
+ieee24,89009,"no hidden cause, reactive operators",none,0.507899,0.453176,0.453176,0.502578,8,8,0.453176,8
+ieee30,89009,overload on every neighbour,isolated -> any neighbour -> any node,0.656184,0.774327,0.630898,0.583875,6,0,0.630898,0
+ieee30,89009,overload on generators only,isolated -> any neighbour -> a generator,0.656184,0.598369,0.602912,0.583875,6,2,0.602912,2
+ieee30,89009,overload after a generator is isolated,isolated -> any neighbour -> any node,0.656184,0.505585,0.505585,0.583875,8,8,0.549603,8
+ieee30,89009,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.656184,0.598369,0.602912,0.583875,6,2,0.602912,2
+ieee30,89009,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.656184,0.774327,0.630898,0.583875,6,0,0.630898,0
+ieee30,89009,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.656184,0.505585,0.505585,0.583875,8,8,0.506545,10
+ieee39,89009,overload on every neighbour,isolated -> any neighbour -> any node,0.602648,0.698349,0.606855,0.606855,7,0,0.606855,0
+ieee39,89009,overload on generators only,isolated -> what it feeds -> a generator,0.602648,0.43623,0.439044,0.606855,9,9,0.439044,9
+ieee39,89009,overload after a generator is isolated,failed -> what feeds it -> any node,0.602648,0.370249,0.370249,0.606855,9,9,0.371099,9
+ieee39,89009,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.602648,0.43623,0.439044,0.606855,9,9,0.439044,9
+ieee39,89009,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.602648,0.698349,0.606855,0.606855,7,0,0.606855,0
+ieee39,89009,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.602648,0.370249,0.370249,0.606855,9,9,0.349972,9
+ieee57,89009,overload on every neighbour,isolated -> any neighbour -> any node,0.694576,0.703912,0.630123,0.630123,4,0,0.630123,0
+ieee57,89009,overload on generators only,failed -> what feeds it -> any node,0.694576,0.623779,0.513101,0.630123,6,5,0.633284,6
+ieee57,89009,overload after a generator is isolated,failed -> what feeds it -> any node,0.694576,0.671654,0.521235,0.630123,8,6,0.664044,6
+ieee57,89009,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.694576,0.623779,0.513101,0.630123,6,5,0.513101,5
+ieee57,89009,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.694576,0.703912,0.630123,0.630123,4,0,0.630123,0
+ieee57,89009,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.694576,0.588712,0.588712,0.630123,8,8,0.489758,8
+rts73,89009,overload on every neighbour,isolated -> any neighbour -> any node,0.713748,0.757125,0.6793,0.686763,5,0,0.6793,0
+rts73,89009,overload on generators only,isolated -> any neighbour -> a generator,0.713748,0.643238,0.565845,0.686763,5,2,0.565845,2
+rts73,89009,overload after a generator is isolated,isolated -> what it feeds -> any node,0.713748,0.670257,0.502858,0.686763,5,4,0.6793,0
+rts73,89009,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.713748,0.643238,0.565845,0.686763,5,2,0.565845,2
+rts73,89009,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.713748,0.757125,0.6793,0.686763,5,0,0.6793,0
+rts73,89009,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.713748,0.467121,0.467121,0.686763,4,4,0.477103,5
+ieee14,89010,overload on every neighbour,isolated -> any neighbour -> any node,0.766439,0.78723,0.731245,0.699125,6,2,0.736764,1
+ieee14,89010,overload on generators only,isolated -> any neighbour -> a generator,0.766439,0.765624,0.406896,0.699125,5,4,0.406896,4
+ieee14,89010,overload after a generator is isolated,remote,0.766439,0.765624,0.763066,0.699125,5,5,0.472539,8
+ieee14,89010,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.766439,0.765624,0.406896,0.699125,5,4,0.406896,4
+ieee14,89010,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.766439,0.78723,0.731245,0.699125,6,2,0.731245,2
+ieee14,89010,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.766439,0.763175,0.763175,0.699125,5,5,0.509219,8
+ieee24,89010,overload on every neighbour,isolated -> any neighbour -> any node,0.726304,0.765183,0.734636,0.721473,6,0,0.734636,0
+ieee24,89010,overload on generators only,isolated -> any neighbour -> a generator,0.726304,0.516269,0.52731,0.721473,6,3,0.52731,3
+ieee24,89010,overload after a generator is isolated,isolated -> what feeds it -> any node,0.726304,0.516269,0.423871,0.721473,6,5,0.734749,2
+ieee24,89010,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.726304,0.516269,0.52731,0.721473,6,3,0.52731,3
+ieee24,89010,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.726304,0.765183,0.734636,0.721473,6,0,0.734636,0
+ieee24,89010,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.726304,0.417716,0.417716,0.721473,6,6,0.507239,8
+ieee30,89010,overload on every neighbour,isolated -> any neighbour -> any node,0.491172,0.659911,0.429867,0.319209,6,0,0.429867,0
+ieee30,89010,overload on generators only,isolated -> what feeds it -> a generator,0.491172,0.349039,0.430602,0.319209,4,3,0.430602,3
+ieee30,89010,overload after a generator is isolated,failed -> any neighbour -> any node,0.491172,0.490467,0.379997,0.319209,7,6,0.437375,9
+ieee30,89010,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.491172,0.349039,0.430602,0.319209,4,3,0.430602,3
+ieee30,89010,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.491172,0.659911,0.429867,0.319209,6,0,0.429867,0
+ieee30,89010,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.491172,0.289532,0.289532,0.319209,5,5,0.336676,5
+ieee39,89010,overload on every neighbour,isolated -> any neighbour -> any node,0.414195,0.483404,0.399304,0.35172,7,0,0.399304,0
+ieee39,89010,overload on generators only,failed -> any neighbour -> any node,0.414195,0.378634,0.409207,0.35172,9,2,0.454744,9
+ieee39,89010,overload after a generator is isolated,failed -> any neighbour -> any node,0.414195,0.347972,0.347972,0.35172,8,8,0.342542,9
+ieee39,89010,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.414195,0.378634,0.409207,0.35172,9,2,0.409207,2
+ieee39,89010,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.414195,0.483404,0.399304,0.35172,7,0,0.399304,0
+ieee39,89010,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.414195,0.347972,0.347972,0.35172,8,8,0.396232,9
+ieee57,89010,overload on every neighbour,isolated -> any neighbour -> any node,0.647748,0.720821,0.688209,0.688209,5,0,0.688209,0
+ieee57,89010,overload on generators only,failed -> any neighbour -> any node,0.647748,0.700326,0.677608,0.688209,5,2,0.680586,4
+ieee57,89010,overload after a generator is isolated,failed -> any neighbour -> any node,0.647748,0.701426,0.669414,0.688209,5,3,0.692079,4
+ieee57,89010,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.647748,0.700326,0.677608,0.688209,5,2,0.677608,2
+ieee57,89010,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.647748,0.720821,0.688209,0.688209,5,0,0.688209,0
+ieee57,89010,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.647748,0.689555,0.689555,0.688209,5,5,0.683657,5
+rts73,89010,overload on every neighbour,isolated -> any neighbour -> any node,0.585183,0.674999,0.578565,0.578565,6,0,0.578565,0
+rts73,89010,overload on generators only,isolated -> any neighbour -> a generator,0.585183,0.549141,0.534963,0.578565,7,6,0.534963,6
+rts73,89010,overload after a generator is isolated,isolated -> any neighbour -> any node,0.585183,0.617364,0.512496,0.578565,6,7,0.578565,0
+rts73,89010,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.585183,0.549141,0.534963,0.578565,7,6,0.534963,6
+rts73,89010,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.585183,0.674999,0.578565,0.578565,6,0,0.578565,0
+rts73,89010,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.585183,0.549141,0.549141,0.578565,7,7,0.533116,7
+ieee14,89011,overload on every neighbour,isolated -> any neighbour -> any node,0.725191,0.559995,0.609809,0.609809,5,0,0.609809,0
+ieee14,89011,overload on generators only,isolated -> what it feeds -> a generator,0.725191,0.364401,0.586297,0.609809,3,2,0.586297,2
+ieee14,89011,overload after a generator is isolated,remote,0.725191,0.311735,0.310215,0.609809,3,4,0.790953,11
+ieee14,89011,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.725191,0.364401,0.586297,0.609809,3,2,0.586297,2
+ieee14,89011,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.725191,0.559995,0.609809,0.609809,5,0,0.609809,0
+ieee14,89011,"no hidden cause, reactive operators",remote,0.725191,0.311735,0.311735,0.609809,3,3,0.263757,3
+ieee24,89011,overload on every neighbour,isolated -> any neighbour -> any node,0.580032,0.701888,0.627799,0.627799,7,0,0.627799,0
+ieee24,89011,overload on generators only,isolated -> what it feeds -> a generator,0.580032,0.695716,0.634492,0.627799,7,1,0.634492,1
+ieee24,89011,overload after a generator is isolated,isolated -> what feeds it -> any node,0.580032,0.491342,0.454709,0.627799,7,7,0.627799,0
+ieee24,89011,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.580032,0.695716,0.634492,0.627799,7,1,0.634492,1
+ieee24,89011,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.580032,0.701888,0.627799,0.627799,7,0,0.627799,0
+ieee24,89011,"no hidden cause, reactive operators",remote,0.580032,0.462432,0.462432,0.627799,8,8,0.422144,9
+ieee30,89011,overload on every neighbour,isolated -> any neighbour -> any node,0.606687,0.809957,0.602893,0.602893,6,0,0.602893,0
+ieee30,89011,overload on generators only,remote,0.606687,0.423246,0.183746,0.602893,6,1,0.422162,5
+ieee30,89011,overload after a generator is isolated,remote,0.606687,0.235176,0.235176,0.602893,4,4,0.225339,3
+ieee30,89011,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.606687,0.423246,0.183746,0.602893,6,1,0.183746,1
+ieee30,89011,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.606687,0.809957,0.602893,0.602893,6,0,0.602893,0
+ieee30,89011,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.606687,0.235176,0.235176,0.602893,4,4,0.25374,5
+ieee39,89011,overload on every neighbour,isolated -> any neighbour -> any node,0.54493,0.595256,0.522376,0.512091,5,0,0.522376,0
+ieee39,89011,overload on generators only,isolated -> what it feeds -> a generator,0.54493,0.55433,0.552976,0.512091,5,3,0.552976,3
+ieee39,89011,overload after a generator is isolated,failed -> what feeds it -> a load,0.54493,0.54437,0.566265,0.512091,5,6,0.591186,5
+ieee39,89011,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.54493,0.55433,0.552976,0.512091,5,3,0.552976,3
+ieee39,89011,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.54493,0.595256,0.522376,0.512091,5,0,0.522376,0
+ieee39,89011,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.54493,0.54437,0.54437,0.512091,5,5,0.595032,5
+ieee57,89011,overload on every neighbour,isolated -> any neighbour -> any node,0.649129,0.763458,0.653785,0.64127,5,0,0.653785,0
+ieee57,89011,overload on generators only,remote,0.649129,0.585787,0.604043,0.64127,7,4,0.590997,8
+ieee57,89011,overload after a generator is isolated,remote,0.649129,0.710671,0.595517,0.64127,6,7,0.670769,7
+ieee57,89011,"overload on generators, reactive operators",remote,0.649129,0.585787,0.604043,0.64127,7,4,0.646879,7
+ieee57,89011,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.649129,0.763458,0.653785,0.64127,5,0,0.653785,0
+ieee57,89011,"no hidden cause, reactive operators",remote,0.649129,0.575659,0.575659,0.64127,7,7,0.585338,9
+rts73,89011,overload on every neighbour,isolated -> any neighbour -> any node,0.662817,0.736055,0.661239,0.661239,4,0,0.661239,0
+rts73,89011,overload on generators only,isolated -> any neighbour -> a generator,0.662817,0.722812,0.663539,0.661239,4,1,0.663539,1
+rts73,89011,overload after a generator is isolated,isolated -> any neighbour -> any node,0.662817,0.689558,0.68856,0.661239,4,3,0.661239,0
+rts73,89011,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.662817,0.722812,0.663539,0.661239,4,1,0.663539,1
+rts73,89011,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.662817,0.736055,0.661239,0.661239,4,0,0.661239,0
+rts73,89011,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.662817,0.649776,0.649776,0.661239,5,5,0.649776,5
+ieee14,89012,overload on every neighbour,isolated -> any neighbour -> any node,0.786488,0.827897,0.270177,0.270177,9,0,0.270177,0
+ieee14,89012,overload on generators only,isolated -> what it feeds -> a generator,0.786488,0.640471,0.678925,0.270177,9,4,0.678925,4
+ieee14,89012,overload after a generator is isolated,isolated -> what feeds it -> any node,0.786488,0.677041,0.697602,0.270177,10,9,0.270177,0
+ieee14,89012,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.786488,0.640471,0.678925,0.270177,9,4,0.678925,4
+ieee14,89012,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.786488,0.827897,0.270177,0.270177,9,0,0.270177,0
+ieee14,89012,"no hidden cause, reactive operators",remote,0.786488,0.559035,0.559035,0.270177,8,8,0.559035,8
+ieee24,89012,overload on every neighbour,isolated -> any neighbour -> any node,0.590622,0.708499,0.579776,0.46726,7,0,0.579776,0
+ieee24,89012,overload on generators only,isolated -> what it feeds -> a generator,0.590622,0.571962,0.587431,0.46726,7,3,0.593846,3
+ieee24,89012,overload after a generator is isolated,isolated -> what feeds it -> any node,0.590622,0.517072,0.384016,0.46726,7,5,0.579776,0
+ieee24,89012,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.590622,0.571962,0.587431,0.46726,7,3,0.593846,3
+ieee24,89012,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.590622,0.708499,0.579776,0.46726,7,0,0.579776,0
+ieee24,89012,"no hidden cause, reactive operators",none,0.590622,0.421384,0.421384,0.46726,7,7,0.421384,7
+ieee30,89012,overload on every neighbour,isolated -> any neighbour -> any node,0.647957,0.733223,0.530784,0.624396,7,0,0.530784,0
+ieee30,89012,overload on generators only,isolated -> what feeds it -> a generator,0.647957,0.622113,0.483567,0.624396,8,5,0.483567,5
+ieee30,89012,overload after a generator is isolated,isolated -> any neighbour -> any node,0.647957,0.602798,0.447004,0.624396,7,6,0.530784,0
+ieee30,89012,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.647957,0.622113,0.483567,0.624396,8,5,0.483567,5
+ieee30,89012,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.647957,0.733223,0.530784,0.624396,7,0,0.530784,0
+ieee30,89012,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.647957,0.502483,0.502483,0.624396,9,9,0.468895,10
+ieee39,89012,overload on every neighbour,isolated -> any neighbour -> any node,0.548261,0.728158,0.588742,0.588742,6,0,0.588742,0
+ieee39,89012,overload on generators only,isolated -> what it feeds -> a generator,0.548261,0.503749,0.5136,0.588742,9,6,0.5136,6
+ieee39,89012,overload after a generator is isolated,failed -> what feeds it -> any node,0.548261,0.458939,0.458939,0.588742,9,9,0.486349,9
+ieee39,89012,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.548261,0.503749,0.5136,0.588742,9,6,0.5136,6
+ieee39,89012,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.548261,0.728158,0.588742,0.588742,6,0,0.588742,0
+ieee39,89012,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.548261,0.458939,0.458939,0.588742,9,9,0.482694,10
+ieee57,89012,overload on every neighbour,isolated -> what feeds it -> any node,0.638352,0.740876,0.545548,0.545548,4,0,0.545548,0
+ieee57,89012,overload on generators only,isolated -> any neighbour -> a generator,0.638352,0.581059,0.473531,0.545548,7,4,0.473531,4
+ieee57,89012,overload after a generator is isolated,failed -> what feeds it -> any node,0.638352,0.496021,0.492819,0.545548,7,6,0.496697,9
+ieee57,89012,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.638352,0.581059,0.473531,0.545548,7,4,0.473531,4
+ieee57,89012,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.638352,0.740876,0.545548,0.545548,4,0,0.545548,0
+ieee57,89012,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.638352,0.488051,0.488051,0.545548,7,7,0.499614,9
+rts73,89012,overload on every neighbour,isolated -> any neighbour -> any node,0.677197,0.738293,0.62599,0.62599,6,0,0.62599,0
+rts73,89012,overload on generators only,isolated -> any neighbour -> a generator,0.677197,0.688548,0.548507,0.62599,6,1,0.548507,1
+rts73,89012,overload after a generator is isolated,failed -> any neighbour -> any node,0.677197,0.610872,0.539791,0.62599,6,5,0.610872,6
+rts73,89012,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.677197,0.688548,0.548507,0.62599,6,1,0.548507,1
+rts73,89012,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.677197,0.738293,0.62599,0.62599,6,0,0.62599,0
+rts73,89012,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.677197,0.547215,0.547215,0.62599,6,6,0.554284,7
+ieee14,89013,overload on every neighbour,isolated -> any neighbour -> any node,0.717281,0.660507,0.592487,0.592487,4,0,0.592487,0
+ieee14,89013,overload on generators only,isolated -> what feeds it -> a generator,0.717281,0.324969,0.324969,0.592487,4,4,0.324969,4
+ieee14,89013,overload after a generator is isolated,isolated -> what it feeds -> any node,0.717281,0.627979,0.353772,0.592487,4,4,0.627979,4
+ieee14,89013,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.717281,0.324969,0.324969,0.592487,4,4,0.324969,4
+ieee14,89013,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.717281,0.660507,0.592487,0.592487,4,0,0.592487,0
+ieee14,89013,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.717281,0.324969,0.324969,0.592487,4,4,0.425102,5
+ieee24,89013,overload on every neighbour,isolated -> any neighbour -> any node,0.646688,0.699692,0.24158,0.24158,6,0,0.24158,0
+ieee24,89013,overload on generators only,isolated -> any neighbour -> a generator,0.646688,0.449162,0.24158,0.24158,4,0,0.24158,0
+ieee24,89013,overload after a generator is isolated,isolated -> any neighbour -> any node,0.646688,0.515205,0.28415,0.24158,4,2,0.24158,0
+ieee24,89013,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.646688,0.449162,0.24158,0.24158,4,0,0.24158,0
+ieee24,89013,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.646688,0.699692,0.24158,0.24158,6,0,0.24158,0
+ieee24,89013,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.646688,0.288775,0.288775,0.24158,4,4,0.311072,7
+ieee30,89013,overload on every neighbour,isolated -> any neighbour -> any node,0.67109,0.854218,0.566441,0.558403,5,0,0.566441,0
+ieee30,89013,overload on generators only,isolated -> what feeds it -> a generator,0.67109,0.646917,0.587288,0.558403,7,4,0.587288,4
+ieee30,89013,overload after a generator is isolated,failed -> what feeds it -> a load,0.67109,0.514921,0.514921,0.558403,7,7,0.502816,9
+ieee30,89013,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.67109,0.646917,0.587288,0.558403,7,4,0.587288,4
+ieee30,89013,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.67109,0.854218,0.566441,0.558403,5,0,0.566441,0
+ieee30,89013,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.67109,0.514921,0.514921,0.558403,7,7,0.515865,8
+ieee39,89013,overload on every neighbour,isolated -> any neighbour -> any node,0.457193,0.629584,0.496622,0.496622,5,0,0.496622,0
+ieee39,89013,overload on generators only,isolated -> what it feeds -> a generator,0.457193,0.524257,0.500182,0.496622,7,5,0.500182,5
+ieee39,89013,overload after a generator is isolated,remote,0.457193,0.500903,0.500903,0.496622,7,7,0.488308,7
+ieee39,89013,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.457193,0.524257,0.500182,0.496622,7,5,0.500182,5
+ieee39,89013,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.457193,0.629584,0.496622,0.496622,5,0,0.496622,0
+ieee39,89013,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.457193,0.500903,0.500903,0.496622,7,7,0.364729,7
+ieee57,89013,overload on every neighbour,isolated -> any neighbour -> any node,0.670896,0.725259,0.640515,0.640515,3,0,0.640515,0
+ieee57,89013,overload on generators only,isolated -> any neighbour -> a generator,0.670896,0.708738,0.567313,0.640515,4,3,0.567313,3
+ieee57,89013,overload after a generator is isolated,failed -> any neighbour -> any node,0.670896,0.655484,0.618752,0.640515,5,4,0.634903,4
+ieee57,89013,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.670896,0.708738,0.567313,0.640515,4,3,0.567313,3
+ieee57,89013,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.670896,0.725259,0.640515,0.640515,3,0,0.640515,0
+ieee57,89013,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.670896,0.648852,0.648852,0.640515,5,5,0.579912,6
+rts73,89013,overload on every neighbour,isolated -> any neighbour -> any node,0.689848,0.810631,0.631262,0.6867,3,0,0.631262,0
+rts73,89013,overload on generators only,isolated -> any neighbour -> a generator,0.689848,0.745444,0.631262,0.6867,5,0,0.631262,0
+rts73,89013,overload after a generator is isolated,isolated -> any neighbour -> any node,0.689848,0.656744,0.587443,0.6867,8,5,0.631262,0
+rts73,89013,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.689848,0.745444,0.631262,0.6867,5,0,0.631262,0
+rts73,89013,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.689848,0.810631,0.631262,0.6867,3,0,0.631262,0
+rts73,89013,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.689848,0.590907,0.590907,0.6867,9,9,0.590907,9
+ieee14,89014,overload on every neighbour,isolated -> any neighbour -> any node,0.776142,0.83401,0.508622,0.508622,3,0,0.508622,0
+ieee14,89014,overload on generators only,isolated -> any neighbour -> a generator,0.776142,0.818244,0.508062,0.508622,5,3,0.508062,3
+ieee14,89014,overload after a generator is isolated,isolated -> any neighbour -> any node,0.776142,0.548285,0.548285,0.508622,3,3,0.508622,0
+ieee14,89014,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.776142,0.818244,0.508062,0.508622,5,3,0.508062,3
+ieee14,89014,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.776142,0.83401,0.508622,0.508622,3,0,0.508622,0
+ieee14,89014,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.776142,0.548285,0.548285,0.508622,3,3,0.548285,3
+ieee24,89014,overload on every neighbour,isolated -> any neighbour -> any node,0.613414,0.843228,0.491521,0.582772,7,0,0.491521,0
+ieee24,89014,overload on generators only,isolated -> any neighbour -> a generator,0.613414,0.752474,0.595697,0.582772,8,4,0.595697,4
+ieee24,89014,overload after a generator is isolated,isolated -> any neighbour -> any node,0.613414,0.794868,0.600887,0.582772,8,8,0.502973,1
+ieee24,89014,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.613414,0.752474,0.595697,0.582772,8,4,0.601261,3
+ieee24,89014,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.613414,0.843228,0.491521,0.582772,7,0,0.491521,0
+ieee24,89014,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.613414,0.462015,0.462015,0.582772,7,7,0.487667,9
+ieee30,89014,overload on every neighbour,isolated -> any neighbour -> any node,0.57787,0.735384,0.406494,0.406494,8,0,0.406494,0
+ieee30,89014,overload on generators only,isolated -> what feeds it -> a generator,0.57787,0.455282,0.584983,0.406494,7,6,0.584983,6
+ieee30,89014,overload after a generator is isolated,failed -> what feeds it -> any node,0.57787,0.587443,0.450222,0.406494,8,5,0.58508,8
+ieee30,89014,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.57787,0.455282,0.584983,0.406494,7,6,0.584983,6
+ieee30,89014,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.57787,0.735384,0.406494,0.406494,8,0,0.406494,0
+ieee30,89014,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.57787,0.452297,0.452297,0.406494,7,7,0.441368,8
+ieee39,89014,overload on every neighbour,isolated -> any neighbour -> any node,0.555564,0.653379,0.504073,0.504073,6,0,0.504073,0
+ieee39,89014,overload on generators only,isolated -> what it feeds -> a generator,0.555564,0.50348,0.494201,0.504073,6,5,0.494201,5
+ieee39,89014,overload after a generator is isolated,failed -> any neighbour -> any node,0.555564,0.488401,0.488401,0.504073,6,6,0.500482,7
+ieee39,89014,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.555564,0.50348,0.494201,0.504073,6,5,0.494201,5
+ieee39,89014,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.555564,0.653379,0.504073,0.504073,6,0,0.504073,0
+ieee39,89014,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.555564,0.488401,0.488401,0.504073,6,6,0.491612,7
+ieee57,89014,overload on every neighbour,isolated -> any neighbour -> any node,0.671296,0.718287,0.676401,0.676401,5,0,0.676401,0
+ieee57,89014,overload on generators only,failed -> what feeds it -> any node,0.671296,0.629873,0.633428,0.676401,5,3,0.555988,8
+ieee57,89014,overload after a generator is isolated,failed -> what feeds it -> any node,0.671296,0.636002,0.579278,0.676401,5,6,0.570084,8
+ieee57,89014,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.671296,0.629873,0.633428,0.676401,5,3,0.624909,8
+ieee57,89014,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.671296,0.718287,0.676401,0.676401,5,0,0.676401,0
+ieee57,89014,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.671296,0.625628,0.625628,0.676401,5,5,0.573433,9
+rts73,89014,overload on every neighbour,isolated -> any neighbour -> any node,0.588944,0.662491,0.639076,0.632091,5,0,0.639076,0
+rts73,89014,overload on generators only,isolated -> any neighbour -> a generator,0.588944,0.646195,0.617498,0.632091,5,1,0.617498,1
+rts73,89014,overload after a generator is isolated,isolated -> any neighbour -> any node,0.588944,0.650497,0.579108,0.632091,5,8,0.639076,0
+rts73,89014,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.588944,0.646195,0.617498,0.632091,5,1,0.617498,1
+rts73,89014,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.588944,0.662491,0.639076,0.632091,5,0,0.639076,0
+rts73,89014,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.588944,0.629605,0.629605,0.632091,7,7,0.608157,5
+ieee14,89015,overload on every neighbour,isolated -> any neighbour -> any node,0.706486,0.795409,0.482837,0.482837,7,0,0.482837,0
+ieee14,89015,overload on generators only,isolated -> what it feeds -> a generator,0.706486,0.563426,0.482837,0.482837,5,0,0.482837,0
+ieee14,89015,overload after a generator is isolated,isolated -> what feeds it -> any node,0.706486,0.665458,0.482837,0.482837,8,0,0.482837,0
+ieee14,89015,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.706486,0.563426,0.482837,0.482837,5,0,0.482837,0
+ieee14,89015,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.706486,0.795409,0.482837,0.482837,7,0,0.482837,0
+ieee14,89015,"no hidden cause, reactive operators",none,0.706486,0.440005,0.440005,0.482837,5,5,0.440005,5
+ieee24,89015,overload on every neighbour,isolated -> any neighbour -> any node,0.610262,0.700899,0.563543,0.563543,5,0,0.563543,0
+ieee24,89015,overload on generators only,isolated -> any neighbour -> a generator,0.610262,0.652593,0.535727,0.563543,6,1,0.535727,1
+ieee24,89015,overload after a generator is isolated,isolated -> what it feeds -> any node,0.610262,0.653905,0.547306,0.563543,5,4,0.535727,1
+ieee24,89015,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.610262,0.652593,0.535727,0.563543,6,1,0.535727,1
+ieee24,89015,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.610262,0.700899,0.563543,0.563543,5,0,0.563543,0
+ieee24,89015,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.610262,0.564086,0.564086,0.563543,5,5,0.587119,6
+ieee30,89015,overload on every neighbour,isolated -> any neighbour -> any node,0.505808,0.594031,0.392583,0.451695,6,0,0.392583,0
+ieee30,89015,overload on generators only,isolated -> what feeds it -> a generator,0.505808,0.5004,0.466659,0.451695,6,2,0.466659,2
+ieee30,89015,overload after a generator is isolated,failed -> what feeds it -> any node,0.505808,0.446257,0.446257,0.451695,4,4,0.488518,6
+ieee30,89015,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.505808,0.5004,0.466659,0.451695,6,2,0.466659,2
+ieee30,89015,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.505808,0.594031,0.392583,0.451695,6,0,0.392583,0
+ieee30,89015,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.505808,0.446257,0.446257,0.451695,4,4,0.407801,4
+ieee39,89015,overload on every neighbour,isolated -> any neighbour -> any node,0.379936,0.502343,0.353234,0.353234,6,0,0.353234,0
+ieee39,89015,overload on generators only,isolated -> what it feeds -> a generator,0.379936,0.374424,0.374424,0.353234,5,5,0.374424,5
+ieee39,89015,overload after a generator is isolated,failed -> what feeds it -> a transfer,0.379936,0.43616,0.382325,0.353234,6,5,0.420118,6
+ieee39,89015,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.379936,0.374424,0.374424,0.353234,5,5,0.374424,5
+ieee39,89015,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.379936,0.502343,0.353234,0.353234,6,0,0.353234,0
+ieee39,89015,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.379936,0.374424,0.374424,0.353234,5,5,0.409833,5
+ieee57,89015,overload on every neighbour,isolated -> any neighbour -> any node,0.55386,0.660733,0.607694,0.607694,7,0,0.607694,0
+ieee57,89015,overload on generators only,isolated -> what it feeds -> a generator,0.55386,0.581213,0.615151,0.607694,7,1,0.615151,1
+ieee57,89015,overload after a generator is isolated,failed -> any neighbour -> any node,0.55386,0.654347,0.553181,0.607694,7,5,0.652702,7
+ieee57,89015,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.55386,0.581213,0.615151,0.607694,7,1,0.615151,1
+ieee57,89015,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.55386,0.660733,0.607694,0.607694,7,0,0.607694,0
+ieee57,89015,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.55386,0.541173,0.541173,0.607694,7,7,0.55352,7
+rts73,89015,overload on every neighbour,isolated -> any neighbour -> any node,0.556008,0.59089,0.567759,0.567759,3,0,0.567759,0
+rts73,89015,overload on generators only,isolated -> any neighbour -> a generator,0.556008,0.620859,0.603745,0.567759,4,1,0.603745,1
+rts73,89015,overload after a generator is isolated,isolated -> what feeds it -> any node,0.556008,0.618863,0.604452,0.567759,4,3,0.567759,0
+rts73,89015,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.556008,0.620859,0.603745,0.567759,4,1,0.603745,1
+rts73,89015,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.556008,0.59089,0.567759,0.567759,3,0,0.567759,0
+rts73,89015,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.556008,0.604781,0.604781,0.567759,4,4,0.604781,4
+ieee14,89016,overload on every neighbour,isolated -> what it feeds -> any node,0.690988,0.677528,0.626516,0.580267,7,0,0.626516,0
+ieee14,89016,overload on generators only,isolated -> what it feeds -> a generator,0.690988,0.588659,0.612897,0.580267,5,3,0.612897,3
+ieee14,89016,overload after a generator is isolated,isolated -> what it feeds -> any node,0.690988,0.574772,0.574772,0.580267,6,6,0.588468,1
+ieee14,89016,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.690988,0.588659,0.612897,0.580267,5,3,0.612897,3
+ieee14,89016,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.690988,0.677528,0.626516,0.580267,7,0,0.626516,0
+ieee14,89016,"no hidden cause, reactive operators",none,0.690988,0.574772,0.574772,0.580267,6,6,0.574772,6
+ieee24,89016,overload on every neighbour,isolated -> any neighbour -> any node,0.571547,0.617501,0.58535,0.581977,3,0,0.58535,0
+ieee24,89016,overload on generators only,isolated -> any neighbour -> a generator,0.571547,0.61633,0.558237,0.581977,3,4,0.558237,4
+ieee24,89016,overload after a generator is isolated,isolated -> any neighbour -> any node,0.571547,0.475165,0.502677,0.581977,6,6,0.486276,4
+ieee24,89016,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.571547,0.61633,0.558237,0.581977,3,4,0.558237,4
+ieee24,89016,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.571547,0.617501,0.58535,0.581977,3,0,0.58535,0
+ieee24,89016,"no hidden cause, reactive operators",none,0.571547,0.475165,0.475165,0.581977,6,6,0.475165,6
+ieee30,89016,overload on every neighbour,isolated -> any neighbour -> any node,0.5971,0.729144,0.602995,0.602995,5,0,0.602995,0
+ieee30,89016,overload on generators only,isolated -> what it feeds -> a generator,0.5971,0.554911,0.572485,0.602995,8,3,0.584925,3
+ieee30,89016,overload after a generator is isolated,isolated -> what feeds it -> any node,0.5971,0.579145,0.582043,0.602995,7,6,0.587489,2
+ieee30,89016,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.5971,0.554911,0.572485,0.602995,8,3,0.572485,3
+ieee30,89016,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.5971,0.729144,0.602995,0.602995,5,0,0.602995,0
+ieee30,89016,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.5971,0.501791,0.501791,0.602995,7,7,0.498892,7
+ieee39,89016,overload on every neighbour,isolated -> any neighbour -> any node,0.343041,0.468928,0.151063,0.151063,6,0,0.151063,0
+ieee39,89016,overload on generators only,isolated -> what feeds it -> a generator,0.343041,0.237231,0.236836,0.151063,5,2,0.236836,2
+ieee39,89016,overload after a generator is isolated,failed -> what feeds it -> any node,0.343041,0.35333,0.35333,0.151063,4,4,0.24756,5
+ieee39,89016,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.343041,0.237231,0.236836,0.151063,5,2,0.236836,2
+ieee39,89016,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.343041,0.468928,0.151063,0.151063,6,0,0.151063,0
+ieee39,89016,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.343041,0.35333,0.35333,0.151063,4,4,0.24756,5
+ieee57,89016,overload on every neighbour,isolated -> any neighbour -> any node,0.682988,0.720732,0.59094,0.711802,3,0,0.59094,0
+ieee57,89016,overload on generators only,isolated -> what it feeds -> a generator,0.682988,0.645549,0.546817,0.711802,6,2,0.541415,2
+ieee57,89016,overload after a generator is isolated,failed -> what feeds it -> any node,0.682988,0.674459,0.514698,0.711802,4,8,0.673955,6
+ieee57,89016,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.682988,0.645549,0.546817,0.711802,6,2,0.546817,2
+ieee57,89016,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.682988,0.720732,0.59094,0.711802,3,0,0.59094,0
+ieee57,89016,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.682988,0.632316,0.632316,0.711802,6,6,0.611226,6
+rts73,89016,overload on every neighbour,isolated -> any neighbour -> any node,0.506105,0.64749,0.526436,0.526436,4,0,0.526436,0
+rts73,89016,overload on generators only,isolated -> any neighbour -> a generator,0.506105,0.599386,0.526436,0.526436,5,0,0.526436,0
+rts73,89016,overload after a generator is isolated,isolated -> any neighbour -> any node,0.506105,0.516642,0.405731,0.526436,7,7,0.526436,0
+rts73,89016,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.506105,0.599386,0.526436,0.526436,5,0,0.526436,0
+rts73,89016,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.506105,0.64749,0.526436,0.526436,4,0,0.526436,0
+rts73,89016,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.506105,0.415966,0.415966,0.526436,8,8,0.404728,7
+ieee14,89017,overload on every neighbour,isolated -> any neighbour -> any node,0.744226,0.423244,0.206746,0.206746,2,0,0.206746,0
+ieee14,89017,overload on generators only,isolated -> what feeds it -> a generator,0.744226,0.217945,0.217945,0.206746,1,1,0.217945,1
+ieee14,89017,overload after a generator is isolated,remote,0.744226,0.217945,0.217945,0.206746,1,1,0.526595,10
+ieee14,89017,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.744226,0.217945,0.217945,0.206746,1,1,0.217945,1
+ieee14,89017,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.744226,0.423244,0.206746,0.206746,2,0,0.206746,0
+ieee14,89017,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.744226,0.217945,0.217945,0.206746,1,1,0.493106,8
+ieee24,89017,overload on every neighbour,isolated -> any neighbour -> any node,0.650345,0.753562,0.684898,0.666656,7,0,0.684898,0
+ieee24,89017,overload on generators only,isolated -> any neighbour -> a generator,0.650345,0.740604,0.664892,0.666656,7,2,0.664892,2
+ieee24,89017,overload after a generator is isolated,isolated -> any neighbour -> any node,0.650345,0.744163,0.675807,0.666656,7,5,0.675517,1
+ieee24,89017,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.650345,0.740604,0.664892,0.666656,7,2,0.664892,2
+ieee24,89017,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.650345,0.753562,0.684898,0.666656,7,0,0.684898,0
+ieee24,89017,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.650345,0.539564,0.539564,0.666656,7,7,0.436338,8
+ieee30,89017,overload on every neighbour,isolated -> any neighbour -> any node,0.659397,0.796517,0.3981,0.364164,5,0,0.3981,0
+ieee30,89017,overload on generators only,isolated -> any neighbour -> a generator,0.659397,0.426669,0.26967,0.364164,7,5,0.26967,5
+ieee30,89017,overload after a generator is isolated,failed -> what feeds it -> any node,0.659397,0.359156,0.309806,0.364164,7,7,0.393333,8
+ieee30,89017,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.659397,0.426669,0.26967,0.364164,7,5,0.26967,5
+ieee30,89017,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.659397,0.796517,0.3981,0.364164,5,0,0.3981,0
+ieee30,89017,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.659397,0.321491,0.321491,0.364164,7,7,0.345438,8
+ieee39,89017,overload on every neighbour,isolated -> any neighbour -> any node,0.627925,0.515546,0.286405,0.286405,3,0,0.286405,0
+ieee39,89017,overload on generators only,isolated -> what feeds it -> a generator,0.627925,0.298797,0.330844,0.286405,5,5,0.330844,5
+ieee39,89017,overload after a generator is isolated,failed -> any neighbour -> any node,0.627925,0.482931,0.284658,0.286405,3,6,0.438777,7
+ieee39,89017,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.627925,0.298797,0.330844,0.286405,5,5,0.330844,5
+ieee39,89017,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.627925,0.515546,0.286405,0.286405,3,0,0.286405,0
+ieee39,89017,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.627925,0.298797,0.298797,0.286405,5,5,0.447607,8
+ieee57,89017,overload on every neighbour,isolated -> any neighbour -> any node,0.601024,0.704353,0.563573,0.563573,5,0,0.563573,0
+ieee57,89017,overload on generators only,failed -> what feeds it -> any node,0.601024,0.554552,0.241634,0.563573,6,5,0.561579,6
+ieee57,89017,overload after a generator is isolated,failed -> what feeds it -> any node,0.601024,0.549638,0.244081,0.563573,6,6,0.579299,6
+ieee57,89017,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.601024,0.554552,0.241634,0.563573,6,5,0.514597,5
+ieee57,89017,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.601024,0.704353,0.563573,0.563573,5,0,0.563573,0
+ieee57,89017,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.601024,0.475009,0.475009,0.563573,7,7,0.451577,6
+rts73,89017,overload on every neighbour,isolated -> any neighbour -> any node,0.616642,0.668634,0.626624,0.626624,6,0,0.626624,0
+rts73,89017,overload on generators only,isolated -> any neighbour -> a generator,0.616642,0.631057,0.624288,0.626624,5,1,0.624288,1
+rts73,89017,overload after a generator is isolated,failed -> any neighbour -> any node,0.616642,0.6384,0.621471,0.626624,5,4,0.687761,6
+rts73,89017,"overload on generators, reactive operators",failed -> any neighbour -> any node,0.616642,0.631057,0.624288,0.626624,5,1,0.655751,6
+rts73,89017,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.616642,0.668634,0.626624,0.626624,6,0,0.626624,0
+rts73,89017,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.616642,0.629812,0.629812,0.626624,5,5,0.62637,6
+ieee14,89018,overload on every neighbour,isolated -> any neighbour -> any node,0.715382,0.824554,0.221891,0.221891,8,0,0.221891,0
+ieee14,89018,overload on generators only,isolated -> any neighbour -> a generator,0.715382,0.498394,0.228566,0.221891,5,1,0.228566,1
+ieee14,89018,overload after a generator is isolated,isolated -> any neighbour -> any node,0.715382,0.276114,0.276114,0.221891,2,2,0.221891,0
+ieee14,89018,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.715382,0.498394,0.228566,0.221891,5,1,0.228566,1
+ieee14,89018,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.715382,0.824554,0.221891,0.221891,8,0,0.221891,0
+ieee14,89018,"no hidden cause, reactive operators",remote,0.715382,0.276114,0.276114,0.221891,2,2,0.327117,4
+ieee24,89018,overload on every neighbour,isolated -> any neighbour -> any node,0.465708,0.597202,0.339439,0.339439,8,0,0.339439,0
+ieee24,89018,overload on generators only,isolated -> any neighbour -> a generator,0.465708,0.474028,0.339439,0.339439,7,0,0.339439,0
+ieee24,89018,overload after a generator is isolated,isolated -> any neighbour -> any node,0.465708,0.426981,0.336492,0.339439,7,6,0.339439,0
+ieee24,89018,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.465708,0.474028,0.339439,0.339439,7,0,0.339439,0
+ieee24,89018,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.465708,0.597202,0.339439,0.339439,8,0,0.339439,0
+ieee24,89018,"no hidden cause, reactive operators",failed -> what feeds it -> a generator,0.465708,0.350615,0.350615,0.339439,7,7,0.408983,8
+ieee30,89018,overload on every neighbour,isolated -> any neighbour -> any node,0.563905,0.633976,0.303742,0.322293,8,0,0.303742,0
+ieee30,89018,overload on generators only,isolated -> any neighbour -> a generator,0.563905,0.385868,0.31204,0.322293,8,5,0.31204,5
+ieee30,89018,overload after a generator is isolated,isolated -> what it feeds -> any node,0.563905,0.272107,0.272107,0.322293,8,8,0.307482,3
+ieee30,89018,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.563905,0.385868,0.31204,0.322293,8,5,0.31204,5
+ieee30,89018,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.563905,0.633976,0.303742,0.322293,8,0,0.303742,0
+ieee30,89018,"no hidden cause, reactive operators",failed -> what feeds it -> a transfer,0.563905,0.272107,0.272107,0.322293,8,8,0.273884,7
+ieee39,89018,overload on every neighbour,isolated -> any neighbour -> any node,0.533707,0.605406,0.583524,0.582083,4,0,0.583524,0
+ieee39,89018,overload on generators only,isolated -> what it feeds -> a generator,0.533707,0.565988,0.565988,0.582083,5,5,0.565988,5
+ieee39,89018,overload after a generator is isolated,failed -> what feeds it -> a load,0.533707,0.565988,0.565988,0.582083,5,5,0.382237,7
+ieee39,89018,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.533707,0.565988,0.565988,0.582083,5,5,0.565988,5
+ieee39,89018,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.533707,0.605406,0.583524,0.582083,4,0,0.583524,0
+ieee39,89018,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.533707,0.565988,0.565988,0.582083,5,5,0.560266,6
+ieee57,89018,overload on every neighbour,isolated -> any neighbour -> any node,0.528515,0.630219,0.456596,0.456596,5,0,0.456596,0
+ieee57,89018,overload on generators only,isolated -> any neighbour -> a generator,0.528515,0.497106,0.379831,0.456596,8,5,0.379831,5
+ieee57,89018,overload after a generator is isolated,failed -> what feeds it -> any node,0.528515,0.444756,0.354029,0.456596,7,8,0.443134,8
+ieee57,89018,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.528515,0.497106,0.379831,0.456596,8,5,0.379831,5
+ieee57,89018,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.528515,0.630219,0.456596,0.456596,5,0,0.456596,0
+ieee57,89018,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.528515,0.384046,0.384046,0.456596,8,8,0.384899,8
+rts73,89018,overload on every neighbour,isolated -> any neighbour -> any node,0.614811,0.641558,0.604089,0.604089,3,0,0.604089,0
+rts73,89018,overload on generators only,isolated -> any neighbour -> a generator,0.614811,0.592387,0.609767,0.604089,3,3,0.609767,3
+rts73,89018,overload after a generator is isolated,isolated -> what it feeds -> any node,0.614811,0.567663,0.556491,0.604089,5,4,0.604089,0
+rts73,89018,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.614811,0.592387,0.609767,0.604089,3,3,0.609767,3
+rts73,89018,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.614811,0.641558,0.604089,0.604089,3,0,0.604089,0
+rts73,89018,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.614811,0.544678,0.544678,0.604089,5,5,0.544678,5
+ieee14,89019,overload on every neighbour,isolated -> what it feeds -> any node,0.780422,0.786659,0.605525,0.814638,6,0,0.605525,0
+ieee14,89019,overload on generators only,isolated -> what it feeds -> a generator,0.780422,0.715455,0.639779,0.814638,6,4,0.639779,4
+ieee14,89019,overload after a generator is isolated,isolated -> what it feeds -> any node,0.780422,0.765035,0.633255,0.814638,6,4,0.677726,0
+ieee14,89019,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.780422,0.715455,0.639779,0.814638,6,4,0.639779,4
+ieee14,89019,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.780422,0.786659,0.605525,0.814638,6,0,0.605525,0
+ieee14,89019,"no hidden cause, reactive operators",none,0.780422,0.642899,0.642899,0.814638,5,5,0.642899,5
+ieee24,89019,overload on every neighbour,isolated -> any neighbour -> any node,0.751967,0.797414,0.819017,0.786752,4,0,0.819017,0
+ieee24,89019,overload on generators only,isolated -> any neighbour -> a generator,0.751967,0.742961,0.811705,0.786752,7,2,0.811705,2
+ieee24,89019,overload after a generator is isolated,isolated -> any neighbour -> any node,0.751967,0.777979,0.744639,0.786752,4,5,0.793735,1
+ieee24,89019,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.751967,0.742961,0.811705,0.786752,7,2,0.811705,2
+ieee24,89019,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.751967,0.797414,0.819017,0.786752,4,0,0.819017,0
+ieee24,89019,"no hidden cause, reactive operators",none,0.751967,0.678596,0.678596,0.786752,6,6,0.678596,6
+ieee30,89019,overload on every neighbour,isolated -> any neighbour -> any node,0.691859,0.766784,0.479639,0.479639,4,0,0.479639,0
+ieee30,89019,overload on generators only,isolated -> what it feeds -> a generator,0.691859,0.426458,0.426458,0.479639,6,6,0.426458,6
+ieee30,89019,overload after a generator is isolated,isolated -> any neighbour -> any node,0.691859,0.65894,0.490048,0.479639,6,6,0.520489,4
+ieee30,89019,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.691859,0.426458,0.426458,0.479639,6,6,0.426458,6
+ieee30,89019,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.691859,0.766784,0.479639,0.479639,4,0,0.479639,0
+ieee30,89019,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.691859,0.424862,0.424862,0.479639,6,6,0.424862,6
+ieee39,89019,overload on every neighbour,isolated -> any neighbour -> any node,0.477851,0.651939,0.349707,0.342297,6,0,0.349707,0
+ieee39,89019,overload on generators only,isolated -> what it feeds -> a generator,0.477851,0.449646,0.284971,0.342297,7,5,0.284971,5
+ieee39,89019,overload after a generator is isolated,failed -> everyone -> a transfer,0.477851,0.376504,0.376504,0.342297,6,6,0.411453,7
+ieee39,89019,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.477851,0.449646,0.284971,0.342297,7,5,0.284971,5
+ieee39,89019,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.477851,0.651939,0.349707,0.342297,6,0,0.349707,0
+ieee39,89019,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.477851,0.376504,0.376504,0.342297,6,6,0.384781,7
+ieee57,89019,overload on every neighbour,isolated -> any neighbour -> any node,0.582819,0.672224,0.606188,0.606188,2,0,0.606188,0
+ieee57,89019,overload on generators only,failed -> any neighbour -> a load,0.582819,0.680976,0.617977,0.606188,5,2,0.692523,5
+ieee57,89019,overload after a generator is isolated,failed -> any neighbour -> a load,0.582819,0.629817,0.621694,0.606188,6,4,0.617561,6
+ieee57,89019,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.582819,0.680976,0.617977,0.606188,5,2,0.617977,2
+ieee57,89019,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.582819,0.672224,0.606188,0.606188,2,0,0.606188,0
+ieee57,89019,"no hidden cause, reactive operators",failed -> any neighbour -> a load,0.582819,0.597168,0.597168,0.606188,7,7,0.605601,7
+rts73,89019,overload on every neighbour,isolated -> any neighbour -> any node,0.588572,0.696052,0.601117,0.601117,2,0,0.601117,0
+rts73,89019,overload on generators only,isolated -> any neighbour -> a generator,0.588572,0.618994,0.601117,0.601117,3,0,0.601117,0
+rts73,89019,overload after a generator is isolated,isolated -> any neighbour -> any node,0.588572,0.588165,0.588165,0.601117,4,4,0.601117,0
+rts73,89019,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.588572,0.618994,0.601117,0.601117,3,0,0.601117,0
+rts73,89019,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.588572,0.696052,0.601117,0.601117,2,0,0.601117,0
+rts73,89019,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.588572,0.588165,0.588165,0.601117,4,4,0.595444,5
+ieee14,89020,overload on every neighbour,isolated -> any neighbour -> any node,0.762213,0.899109,0.58191,0.551565,6,0,0.58191,0
+ieee14,89020,overload on generators only,isolated -> any neighbour -> a generator,0.762213,0.573579,0.55136,0.551565,5,6,0.55136,6
+ieee14,89020,overload after a generator is isolated,isolated -> any neighbour -> any node,0.762213,0.323096,0.323096,0.551565,1,1,0.60866,4
+ieee14,89020,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.762213,0.573579,0.55136,0.551565,5,6,0.55136,6
+ieee14,89020,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.762213,0.899109,0.58191,0.551565,6,0,0.58191,0
+ieee14,89020,"no hidden cause, reactive operators",none,0.762213,0.323096,0.323096,0.551565,1,1,0.323096,1
+ieee24,89020,overload on every neighbour,isolated -> any neighbour -> any node,0.654266,0.781084,0.652864,0.641124,8,0,0.652864,0
+ieee24,89020,overload on generators only,isolated -> any neighbour -> a generator,0.654266,0.716413,0.643834,0.641124,9,2,0.643834,2
+ieee24,89020,overload after a generator is isolated,isolated -> what feeds it -> any node,0.654266,0.726105,0.401561,0.641124,7,5,0.655586,1
+ieee24,89020,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.654266,0.716413,0.643834,0.641124,9,2,0.643834,2
+ieee24,89020,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.654266,0.781084,0.652864,0.641124,8,0,0.652864,0
+ieee24,89020,"no hidden cause, reactive operators",remote,0.654266,0.356569,0.356569,0.641124,6,6,0.36934,7
+ieee30,89020,overload on every neighbour,isolated -> any neighbour -> any node,0.243254,0.45935,0.456835,0.456835,4,0,0.456835,0
+ieee30,89020,overload on generators only,isolated -> any neighbour -> a generator,0.243254,0.217732,0.38196,0.456835,2,2,0.38196,2
+ieee30,89020,overload after a generator is isolated,failed -> what feeds it -> a generator,0.243254,0.161758,0.161758,0.456835,1,1,0.43049,7
+ieee30,89020,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.243254,0.217732,0.38196,0.456835,2,2,0.38196,2
+ieee30,89020,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.243254,0.45935,0.456835,0.456835,4,0,0.456835,0
+ieee30,89020,"no hidden cause, reactive operators",failed -> what feeds it -> a generator,0.243254,0.161758,0.161758,0.456835,1,1,0.205033,4
+ieee39,89020,overload on every neighbour,isolated -> any neighbour -> any node,0.62626,0.618187,0.41734,0.388072,7,0,0.41734,0
+ieee39,89020,overload on generators only,isolated -> what it feeds -> a generator,0.62626,0.462773,0.407695,0.388072,7,5,0.407695,5
+ieee39,89020,overload after a generator is isolated,failed -> what feeds it -> a load,0.62626,0.416635,0.416635,0.388072,7,7,0.420398,7
+ieee39,89020,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.62626,0.462773,0.407695,0.388072,7,5,0.407695,5
+ieee39,89020,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.62626,0.618187,0.41734,0.388072,7,0,0.41734,0
+ieee39,89020,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.62626,0.416635,0.416635,0.388072,7,7,0.398502,6
+ieee57,89020,overload on every neighbour,isolated -> any neighbour -> any node,0.677322,0.719227,0.609214,0.609214,4,0,0.609214,0
+ieee57,89020,overload on generators only,isolated -> any neighbour -> a generator,0.677322,0.676394,0.592034,0.609214,7,3,0.592034,3
+ieee57,89020,overload after a generator is isolated,failed -> any neighbour -> any node,0.677322,0.691465,0.534168,0.609214,4,5,0.677523,7
+ieee57,89020,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.677322,0.676394,0.592034,0.609214,7,3,0.592034,3
+ieee57,89020,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.677322,0.719227,0.609214,0.609214,4,0,0.609214,0
+ieee57,89020,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.677322,0.584262,0.584262,0.609214,6,6,0.651679,6
+rts73,89020,overload on every neighbour,isolated -> any neighbour -> any node,0.472542,0.58298,0.499128,0.499128,3,0,0.499128,0
+rts73,89020,overload on generators only,isolated -> any neighbour -> a generator,0.472542,0.576533,0.474949,0.499128,3,2,0.474949,2
+rts73,89020,overload after a generator is isolated,isolated -> any neighbour -> any node,0.472542,0.593156,0.481496,0.499128,3,3,0.499128,0
+rts73,89020,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.472542,0.576533,0.474949,0.499128,3,2,0.474949,2
+rts73,89020,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.472542,0.58298,0.499128,0.499128,3,0,0.499128,0
+rts73,89020,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.472542,0.472536,0.472536,0.499128,6,6,0.48362,7
+ieee14,89021,overload on every neighbour,isolated -> any neighbour -> any node,0.768213,0.896154,0.404568,0.404568,9,0,0.404568,0
+ieee14,89021,overload on generators only,isolated -> any neighbour -> a generator,0.768213,0.634649,0.339836,0.404568,7,2,0.339836,2
+ieee14,89021,overload after a generator is isolated,isolated -> any neighbour -> any node,0.768213,0.79439,0.395134,0.404568,9,3,0.404568,0
+ieee14,89021,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.768213,0.634649,0.339836,0.404568,7,2,0.339836,2
+ieee14,89021,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.768213,0.896154,0.404568,0.404568,9,0,0.404568,0
+ieee14,89021,"no hidden cause, reactive operators",failed -> any neighbour -> a generator,0.768213,0.352556,0.352556,0.404568,3,3,0.259664,3
+ieee24,89021,overload on every neighbour,isolated -> any neighbour -> any node,0.273964,0.579585,0.370483,0.370483,4,0,0.370483,0
+ieee24,89021,overload on generators only,isolated -> any neighbour -> a generator,0.273964,0.413248,0.395761,0.370483,3,1,0.395761,1
+ieee24,89021,overload after a generator is isolated,isolated -> any neighbour -> any node,0.273964,0.415629,0.404871,0.370483,4,3,0.370483,0
+ieee24,89021,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.273964,0.413248,0.395761,0.370483,3,1,0.395761,1
+ieee24,89021,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.273964,0.579585,0.370483,0.370483,4,0,0.370483,0
+ieee24,89021,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.273964,0.359221,0.359221,0.370483,4,4,0.278303,3
+ieee30,89021,overload on every neighbour,isolated -> any neighbour -> any node,0.649682,0.82059,0.464942,0.464942,8,0,0.464942,0
+ieee30,89021,overload on generators only,isolated -> any neighbour -> a generator,0.649682,0.722099,0.573955,0.464942,8,6,0.581331,8
+ieee30,89021,overload after a generator is isolated,failed -> what feeds it -> any node,0.649682,0.594398,0.594398,0.464942,9,9,0.540883,7
+ieee30,89021,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.649682,0.722099,0.573955,0.464942,8,6,0.573955,6
+ieee30,89021,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.649682,0.82059,0.464942,0.464942,8,0,0.464942,0
+ieee30,89021,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.649682,0.594398,0.594398,0.464942,9,9,0.540883,7
+ieee39,89021,overload on every neighbour,isolated -> any neighbour -> any node,0.46765,0.548007,0.420169,0.420169,6,0,0.420169,0
+ieee39,89021,overload on generators only,isolated -> what feeds it -> a generator,0.46765,0.469682,0.427661,0.420169,5,3,0.427661,3
+ieee39,89021,overload after a generator is isolated,failed -> what feeds it -> any node,0.46765,0.442387,0.442387,0.420169,5,5,0.269848,6
+ieee39,89021,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.46765,0.469682,0.427661,0.420169,5,3,0.427661,3
+ieee39,89021,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.46765,0.548007,0.420169,0.420169,6,0,0.420169,0
+ieee39,89021,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.46765,0.442387,0.442387,0.420169,5,5,0.276173,6
+ieee57,89021,overload on every neighbour,isolated -> any neighbour -> any node,0.499794,0.671572,0.466789,0.466789,4,0,0.466789,0
+ieee57,89021,overload on generators only,failed -> any neighbour -> any node,0.499794,0.403757,0.383404,0.466789,6,5,0.417262,8
+ieee57,89021,overload after a generator is isolated,failed -> any neighbour -> any node,0.499794,0.372383,0.372383,0.466789,6,6,0.402724,8
+ieee57,89021,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.499794,0.403757,0.383404,0.466789,6,5,0.383404,5
+ieee57,89021,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.499794,0.671572,0.466789,0.466789,4,0,0.466789,0
+ieee57,89021,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.499794,0.372383,0.372383,0.466789,6,6,0.389138,7
+rts73,89021,overload on every neighbour,isolated -> any neighbour -> any node,0.519199,0.606524,0.537474,0.537474,4,0,0.537474,0
+rts73,89021,overload on generators only,isolated -> any neighbour -> a generator,0.519199,0.49742,0.537474,0.537474,5,0,0.537474,0
+rts73,89021,overload after a generator is isolated,failed -> what feeds it -> any node,0.519199,0.496857,0.444257,0.537474,5,2,0.537085,6
+rts73,89021,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.519199,0.49742,0.537474,0.537474,5,0,0.53338,6
+rts73,89021,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.519199,0.606524,0.537474,0.537474,4,0,0.537474,0
+rts73,89021,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.519199,0.451174,0.451174,0.537474,5,5,0.454311,5
+ieee14,89022,overload on every neighbour,isolated -> what it feeds -> any node,0.72464,0.830114,0.477762,0.537813,7,0,0.477762,0
+ieee14,89022,overload on generators only,isolated -> what it feeds -> a generator,0.72464,0.551396,0.554665,0.537813,6,6,0.554665,6
+ieee14,89022,overload after a generator is isolated,isolated -> what it feeds -> any node,0.72464,0.717126,0.506327,0.537813,7,5,0.583355,3
+ieee14,89022,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.72464,0.551396,0.554665,0.537813,6,6,0.554665,6
+ieee14,89022,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.72464,0.830114,0.477762,0.537813,7,0,0.477762,0
+ieee14,89022,"no hidden cause, reactive operators",none,0.72464,0.547163,0.547163,0.537813,6,6,0.547163,6
+ieee24,89022,overload on every neighbour,isolated -> any neighbour -> any node,0.560193,0.686004,0.592591,0.592591,7,0,0.592591,0
+ieee24,89022,overload on generators only,isolated -> any neighbour -> a generator,0.560193,0.646673,0.524185,0.592591,7,6,0.524185,6
+ieee24,89022,overload after a generator is isolated,isolated -> any neighbour -> any node,0.560193,0.516054,0.49857,0.592591,8,7,0.598616,1
+ieee24,89022,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.560193,0.646673,0.524185,0.592591,7,6,0.524185,6
+ieee24,89022,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.560193,0.686004,0.592591,0.592591,7,0,0.592591,0
+ieee24,89022,"no hidden cause, reactive operators",remote,0.560193,0.514668,0.514668,0.592591,8,8,0.539365,10
+ieee30,89022,overload on every neighbour,isolated -> any neighbour -> any node,0.727722,0.774431,0.757155,0.750512,6,0,0.757155,0
+ieee30,89022,overload on generators only,isolated -> any neighbour -> a generator,0.727722,0.688716,0.773253,0.750512,7,3,0.773253,3
+ieee30,89022,overload after a generator is isolated,failed -> any neighbour -> any node,0.727722,0.665455,0.665455,0.750512,8,8,0.522618,10
+ieee30,89022,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.727722,0.688716,0.773253,0.750512,7,3,0.718551,5
+ieee30,89022,"overload on every neighbour, reactive operators",isolated -> what feeds it -> any node,0.727722,0.774431,0.757155,0.750512,6,0,0.757155,0
+ieee30,89022,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.727722,0.665455,0.665455,0.750512,8,8,0.521503,10
+ieee39,89022,overload on every neighbour,isolated -> any neighbour -> any node,0.497307,0.679996,0.469401,0.469401,7,0,0.469401,0
+ieee39,89022,overload on generators only,isolated -> what it feeds -> a generator,0.497307,0.517329,0.520186,0.469401,7,5,0.520186,5
+ieee39,89022,overload after a generator is isolated,failed -> what feeds it -> any node,0.497307,0.517329,0.517329,0.469401,7,7,0.380658,9
+ieee39,89022,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.497307,0.517329,0.520186,0.469401,7,5,0.520186,5
+ieee39,89022,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.497307,0.679996,0.469401,0.469401,7,0,0.469401,0
+ieee39,89022,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.497307,0.517329,0.517329,0.469401,7,7,0.48489,8
+ieee57,89022,overload on every neighbour,isolated -> any neighbour -> any node,0.628419,0.705541,0.672541,0.672541,4,0,0.672541,0
+ieee57,89022,overload on generators only,failed -> what feeds it -> any node,0.628419,0.665647,0.657995,0.672541,5,4,0.656492,3
+ieee57,89022,overload after a generator is isolated,failed -> what feeds it -> any node,0.628419,0.688938,0.63265,0.672541,5,5,0.686399,3
+ieee57,89022,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.628419,0.665647,0.657995,0.672541,5,4,0.657995,4
+ieee57,89022,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.628419,0.705541,0.672541,0.672541,4,0,0.672541,0
+ieee57,89022,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.628419,0.653594,0.653594,0.672541,5,5,0.66134,4
+rts73,89022,overload on every neighbour,isolated -> any neighbour -> any node,0.650864,0.693852,0.650864,0.650864,5,0,0.650864,0
+rts73,89022,overload on generators only,isolated -> any neighbour -> a generator,0.650864,0.691892,0.672735,0.650864,6,2,0.672735,2
+rts73,89022,overload after a generator is isolated,isolated -> any neighbour -> any node,0.650864,0.691961,0.597101,0.650864,5,5,0.650864,0
+rts73,89022,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.650864,0.691892,0.672735,0.650864,6,2,0.669321,6
+rts73,89022,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.650864,0.693852,0.650864,0.650864,5,0,0.650864,0
+rts73,89022,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.650864,0.645682,0.645682,0.650864,7,7,0.583884,8
+ieee14,89023,overload on every neighbour,isolated -> any neighbour -> any node,0.033361,0.729174,0.157989,0.157989,5,0,0.157989,0
+ieee14,89023,overload on generators only,isolated -> what it feeds -> a generator,0.033361,0.152718,0.152718,0.157989,1,1,0.152718,1
+ieee14,89023,overload after a generator is isolated,isolated -> any neighbour -> any node,0.033361,0.152718,0.152718,0.157989,1,1,0.157989,0
+ieee14,89023,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.033361,0.152718,0.152718,0.157989,1,1,0.152718,1
+ieee14,89023,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.033361,0.729174,0.157989,0.157989,5,0,0.157989,0
+ieee14,89023,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.033361,0.152718,0.152718,0.157989,1,1,0.183109,1
+ieee24,89023,overload on every neighbour,isolated -> any neighbour -> any node,0.493921,0.586683,0.30842,0.369854,6,0,0.30842,0
+ieee24,89023,overload on generators only,isolated -> any neighbour -> a generator,0.493921,0.456116,0.342369,0.369854,5,1,0.342369,1
+ieee24,89023,overload after a generator is isolated,isolated -> what it feeds -> any node,0.493921,0.229823,0.229823,0.369854,3,3,0.30842,0
+ieee24,89023,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.493921,0.456116,0.342369,0.369854,5,1,0.28833,2
+ieee24,89023,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.493921,0.586683,0.30842,0.369854,6,0,0.30842,0
+ieee24,89023,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.493921,0.229823,0.229823,0.369854,3,3,0.235533,6
+ieee30,89023,overload on every neighbour,isolated -> any neighbour -> any node,0.728222,0.81846,0.667253,0.667253,6,0,0.667253,0
+ieee30,89023,overload on generators only,isolated -> what it feeds -> a generator,0.728222,0.282913,0.143819,0.667253,5,2,0.143819,2
+ieee30,89023,overload after a generator is isolated,failed -> what feeds it -> any node,0.728222,0.23893,0.226785,0.667253,4,5,0.258901,6
+ieee30,89023,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.728222,0.282913,0.143819,0.667253,5,2,0.143819,2
+ieee30,89023,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.728222,0.81846,0.667253,0.667253,6,0,0.667253,0
+ieee30,89023,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.728222,0.23893,0.23893,0.667253,4,4,0.517879,9
+ieee39,89023,overload on every neighbour,isolated -> any neighbour -> any node,0.478222,0.54826,0.334378,0.334378,6,0,0.334378,0
+ieee39,89023,overload on generators only,isolated -> what feeds it -> a generator,0.478222,0.337169,0.306781,0.334378,6,4,0.306781,4
+ieee39,89023,overload after a generator is isolated,failed -> any neighbour -> any node,0.478222,0.314674,0.314674,0.334378,7,7,0.303968,8
+ieee39,89023,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.478222,0.337169,0.306781,0.334378,6,4,0.306781,4
+ieee39,89023,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.478222,0.54826,0.334378,0.334378,6,0,0.334378,0
+ieee39,89023,"no hidden cause, reactive operators",remote,0.478222,0.314674,0.314674,0.334378,7,7,0.292178,8
+ieee57,89023,overload on every neighbour,isolated -> any neighbour -> any node,0.635903,0.737335,0.650031,0.656981,5,0,0.650031,0
+ieee57,89023,overload on generators only,failed -> any neighbour -> a load,0.635903,0.67602,0.625493,0.656981,7,3,0.677616,5
+ieee57,89023,overload after a generator is isolated,failed -> any neighbour -> a load,0.635903,0.576797,0.564572,0.656981,7,8,0.579093,8
+ieee57,89023,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.635903,0.67602,0.625493,0.656981,7,3,0.625493,3
+ieee57,89023,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.635903,0.737335,0.650031,0.656981,5,0,0.650031,0
+ieee57,89023,"no hidden cause, reactive operators",failed -> any neighbour -> a load,0.635903,0.569825,0.569825,0.656981,7,7,0.567677,8
+rts73,89023,overload on every neighbour,isolated -> any neighbour -> any node,0.463518,0.648701,0.463518,0.463518,4,0,0.463518,0
+rts73,89023,overload on generators only,isolated -> any neighbour -> a generator,0.463518,0.584698,0.481278,0.463518,5,1,0.481278,1
+rts73,89023,overload after a generator is isolated,failed -> what feeds it -> any node,0.463518,0.545238,0.505857,0.463518,6,5,0.554186,7
+rts73,89023,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.463518,0.584698,0.481278,0.463518,5,1,0.481278,1
+rts73,89023,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.463518,0.648701,0.463518,0.463518,4,0,0.463518,0
+rts73,89023,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.463518,0.504901,0.504901,0.463518,6,6,0.524117,7
+ieee14,89024,overload on every neighbour,isolated -> any neighbour -> any node,0.748879,0.82186,0.736289,0.736289,6,0,0.736289,0
+ieee14,89024,overload on generators only,isolated -> any neighbour -> a generator,0.748879,0.862068,0.729038,0.736289,4,2,0.729038,2
+ieee14,89024,overload after a generator is isolated,remote,0.748879,0.563079,0.656617,0.736289,5,6,0.671978,8
+ieee14,89024,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.748879,0.862068,0.729038,0.736289,4,2,0.729038,2
+ieee14,89024,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.748879,0.82186,0.736289,0.736289,6,0,0.736289,0
+ieee14,89024,"no hidden cause, reactive operators",remote,0.748879,0.563079,0.563079,0.736289,5,5,0.679851,7
+ieee24,89024,overload on every neighbour,isolated -> any neighbour -> any node,0.616493,0.466417,0.447967,0.448318,4,0,0.447967,0
+ieee24,89024,overload on generators only,isolated -> any neighbour -> a generator,0.616493,0.466417,0.447967,0.448318,4,0,0.447967,0
+ieee24,89024,overload after a generator is isolated,isolated -> any neighbour -> any node,0.616493,0.466417,0.461723,0.448318,4,2,0.447967,0
+ieee24,89024,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.616493,0.466417,0.447967,0.448318,4,0,0.447967,0
+ieee24,89024,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.616493,0.466417,0.447967,0.448318,4,0,0.447967,0
+ieee24,89024,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.616493,0.409737,0.409737,0.448318,6,6,0.437095,9
+ieee30,89024,overload on every neighbour,isolated -> any neighbour -> any node,0.285519,0.609266,0.216943,0.216943,5,0,0.216943,0
+ieee30,89024,overload on generators only,isolated -> any neighbour -> a generator,0.285519,0.26384,0.240735,0.216943,3,2,0.240735,2
+ieee30,89024,overload after a generator is isolated,failed -> what feeds it -> any node,0.285519,0.381645,0.248322,0.216943,5,3,0.410919,8
+ieee30,89024,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.285519,0.26384,0.240735,0.216943,3,2,0.240735,2
+ieee30,89024,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.285519,0.609266,0.216943,0.216943,5,0,0.216943,0
+ieee30,89024,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.285519,0.26384,0.26384,0.216943,3,3,0.251234,2
+ieee39,89024,overload on every neighbour,isolated -> any neighbour -> any node,0.378684,0.458708,0.323221,0.368314,7,0,0.323221,0
+ieee39,89024,overload on generators only,failed -> any neighbour -> any node,0.378684,0.304705,0.313714,0.368314,6,5,0.199005,5
+ieee39,89024,overload after a generator is isolated,failed -> what feeds it -> any node,0.378684,0.289838,0.289838,0.368314,6,6,0.219956,6
+ieee39,89024,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.378684,0.304705,0.313714,0.368314,6,5,0.313714,5
+ieee39,89024,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.378684,0.458708,0.323221,0.368314,7,0,0.323221,0
+ieee39,89024,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.378684,0.289838,0.289838,0.368314,6,6,0.147537,4
+ieee57,89024,overload on every neighbour,isolated -> any neighbour -> any node,0.428025,0.67691,0.356783,0.356783,5,0,0.356783,0
+ieee57,89024,overload on generators only,failed -> what feeds it -> any node,0.428025,0.449688,0.484228,0.356783,5,3,0.636051,6
+ieee57,89024,overload after a generator is isolated,failed -> what feeds it -> any node,0.428025,0.48131,0.450669,0.356783,7,6,0.437639,9
+ieee57,89024,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.428025,0.449688,0.484228,0.356783,5,3,0.484228,3
+ieee57,89024,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.428025,0.67691,0.356783,0.356783,5,0,0.356783,0
+ieee57,89024,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.428025,0.415611,0.415611,0.356783,6,6,0.444823,9
+rts73,89024,overload on every neighbour,isolated -> any neighbour -> any node,0.598021,0.684474,0.626482,0.626482,6,0,0.626482,0
+rts73,89024,overload on generators only,failed -> what feeds it -> any node,0.598021,0.632572,0.597705,0.626482,6,2,0.634006,6
+rts73,89024,overload after a generator is isolated,failed -> what feeds it -> any node,0.598021,0.625538,0.597177,0.626482,7,6,0.619229,6
+rts73,89024,"overload on generators, reactive operators",failed -> what feeds it -> any node,0.598021,0.632572,0.597705,0.626482,6,2,0.634006,6
+rts73,89024,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.598021,0.684474,0.626482,0.626482,6,0,0.626482,0
+rts73,89024,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.598021,0.579821,0.579821,0.626482,7,7,0.554753,6
+ieee14,89025,overload on every neighbour,isolated -> any neighbour -> any node,0.684529,0.573838,0.310102,0.310102,3,0,0.310102,0
+ieee14,89025,overload on generators only,isolated -> what feeds it -> a generator,0.684529,0.573838,0.325944,0.310102,3,1,0.325944,1
+ieee14,89025,overload after a generator is isolated,remote,0.684529,0.351266,0.333822,0.310102,4,4,0.389293,6
+ieee14,89025,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.684529,0.573838,0.325944,0.310102,3,1,0.325944,1
+ieee14,89025,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.684529,0.573838,0.310102,0.310102,3,0,0.310102,0
+ieee14,89025,"no hidden cause, reactive operators",remote,0.684529,0.351266,0.351266,0.310102,4,4,0.376397,5
+ieee24,89025,overload on every neighbour,isolated -> any neighbour -> any node,0.687601,0.681332,0.667743,0.660181,6,0,0.667743,0
+ieee24,89025,overload on generators only,isolated -> any neighbour -> a generator,0.687601,0.667693,0.675348,0.660181,6,1,0.675348,1
+ieee24,89025,overload after a generator is isolated,isolated -> any neighbour -> any node,0.687601,0.657417,0.689262,0.660181,6,6,0.667743,0
+ieee24,89025,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.687601,0.667693,0.675348,0.660181,6,1,0.675348,1
+ieee24,89025,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.687601,0.681332,0.667743,0.660181,6,0,0.667743,0
+ieee24,89025,"no hidden cause, reactive operators",remote,0.687601,0.667681,0.667681,0.660181,6,6,0.667978,6
+ieee30,89025,overload on every neighbour,isolated -> any neighbour -> any node,0.51342,0.671235,0.449526,0.449526,7,0,0.449526,0
+ieee30,89025,overload on generators only,isolated -> what feeds it -> a generator,0.51342,0.38748,0.403768,0.449526,6,5,0.403768,5
+ieee30,89025,overload after a generator is isolated,isolated -> any neighbour -> any node,0.51342,0.401844,0.369011,0.449526,6,4,0.285135,1
+ieee30,89025,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.51342,0.38748,0.403768,0.449526,6,5,0.403768,5
+ieee30,89025,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.51342,0.671235,0.449526,0.449526,7,0,0.449526,0
+ieee30,89025,"no hidden cause, reactive operators",remote,0.51342,0.28599,0.28599,0.449526,5,5,0.311383,6
+ieee39,89025,overload on every neighbour,isolated -> any neighbour -> any node,0.404236,0.581152,0.406365,0.406365,8,0,0.406365,0
+ieee39,89025,overload on generators only,isolated -> what it feeds -> a generator,0.404236,0.469719,0.449633,0.406365,5,2,0.449633,2
+ieee39,89025,overload after a generator is isolated,remote,0.404236,0.421044,0.421044,0.406365,4,4,0.362797,7
+ieee39,89025,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.404236,0.469719,0.449633,0.406365,5,2,0.449633,2
+ieee39,89025,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.404236,0.581152,0.406365,0.406365,8,0,0.406365,0
+ieee39,89025,"no hidden cause, reactive operators",remote,0.404236,0.421044,0.421044,0.406365,4,4,0.398519,7
+ieee57,89025,overload on every neighbour,isolated -> any neighbour -> any node,0.682241,0.711737,0.738034,0.718624,3,0,0.738034,0
+ieee57,89025,overload on generators only,remote,0.682241,0.636346,0.66402,0.718624,5,3,0.63908,4
+ieee57,89025,overload after a generator is isolated,failed -> any neighbour -> any node,0.682241,0.650928,0.678143,0.718624,5,5,0.596092,6
+ieee57,89025,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.682241,0.636346,0.66402,0.718624,5,3,0.66402,3
+ieee57,89025,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.682241,0.711737,0.738034,0.718624,3,0,0.738034,0
+ieee57,89025,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.682241,0.58325,0.58325,0.718624,7,7,0.475509,7
+rts73,89025,overload on every neighbour,isolated -> any neighbour -> any node,0.695391,0.724504,0.692329,0.692329,3,0,0.692329,0
+rts73,89025,overload on generators only,isolated -> any neighbour -> a generator,0.695391,0.710638,0.691799,0.692329,3,1,0.691799,1
+rts73,89025,overload after a generator is isolated,isolated -> any neighbour -> any node,0.695391,0.700718,0.700718,0.692329,3,3,0.692329,0
+rts73,89025,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.695391,0.710638,0.691799,0.692329,3,1,0.691799,1
+rts73,89025,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.695391,0.724504,0.692329,0.692329,3,0,0.692329,0
+rts73,89025,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.695391,0.700718,0.700718,0.692329,3,3,0.700718,3
+ieee14,89026,overload on every neighbour,isolated -> what it feeds -> any node,0.774719,0.78602,0.697517,0.703578,7,0,0.697517,0
+ieee14,89026,overload on generators only,isolated -> what it feeds -> a generator,0.774719,0.652546,0.623148,0.703578,8,6,0.623148,6
+ieee14,89026,overload after a generator is isolated,isolated -> what it feeds -> any node,0.774719,0.613472,0.609152,0.703578,7,5,0.693798,3
+ieee14,89026,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.774719,0.652546,0.623148,0.703578,8,6,0.623148,6
+ieee14,89026,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.774719,0.78602,0.697517,0.703578,7,0,0.697517,0
+ieee14,89026,"no hidden cause, reactive operators",none,0.774719,0.597759,0.597759,0.703578,8,8,0.597759,8
+ieee24,89026,overload on every neighbour,isolated -> any neighbour -> any node,0.586098,0.671637,0.299196,0.299196,8,0,0.299196,0
+ieee24,89026,overload on generators only,isolated -> any neighbour -> a generator,0.586098,0.38059,0.38411,0.299196,6,3,0.38411,3
+ieee24,89026,overload after a generator is isolated,isolated -> any neighbour -> any node,0.586098,0.415442,0.333592,0.299196,9,4,0.299196,0
+ieee24,89026,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.586098,0.38059,0.38411,0.299196,6,3,0.38411,3
+ieee24,89026,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.586098,0.671637,0.299196,0.299196,8,0,0.299196,0
+ieee24,89026,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.586098,0.343752,0.343752,0.299196,6,6,0.363505,7
+ieee30,89026,overload on every neighbour,isolated -> any neighbour -> any node,0.623582,0.632467,0.56022,0.527842,4,0,0.56022,0
+ieee30,89026,overload on generators only,isolated -> any neighbour -> a generator,0.623582,0.583635,0.591554,0.527842,5,3,0.591554,3
+ieee30,89026,overload after a generator is isolated,failed -> any neighbour -> any node,0.623582,0.469352,0.468125,0.527842,6,5,0.496782,8
+ieee30,89026,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.623582,0.583635,0.591554,0.527842,5,3,0.591554,3
+ieee30,89026,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.623582,0.632467,0.56022,0.527842,4,0,0.56022,0
+ieee30,89026,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.623582,0.431023,0.431023,0.527842,6,6,0.522915,9
+ieee39,89026,overload on every neighbour,isolated -> any neighbour -> any node,0.315623,0.566252,0.247154,0.247154,8,0,0.247154,0
+ieee39,89026,overload on generators only,failed -> what feeds it -> any node,0.315623,0.24223,0.267893,0.247154,5,3,0.329671,9
+ieee39,89026,overload after a generator is isolated,remote,0.315623,0.237756,0.237756,0.247154,5,5,0.21085,7
+ieee39,89026,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.315623,0.24223,0.267893,0.247154,5,3,0.267893,3
+ieee39,89026,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.315623,0.566252,0.247154,0.247154,8,0,0.247154,0
+ieee39,89026,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.315623,0.237756,0.237756,0.247154,5,5,0.238078,7
+ieee57,89026,overload on every neighbour,isolated -> any neighbour -> any node,0.637974,0.759555,0.679926,0.676661,5,0,0.679926,0
+ieee57,89026,overload on generators only,failed -> any neighbour -> any node,0.637974,0.69305,0.686488,0.676661,5,5,0.685019,5
+ieee57,89026,overload after a generator is isolated,failed -> any neighbour -> any node,0.637974,0.691553,0.691553,0.676661,5,5,0.692881,5
+ieee57,89026,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.637974,0.69305,0.686488,0.676661,5,5,0.686488,5
+ieee57,89026,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.637974,0.759555,0.679926,0.676661,5,0,0.679926,0
+ieee57,89026,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.637974,0.691553,0.691553,0.676661,5,5,0.680519,5
+rts73,89026,overload on every neighbour,isolated -> any neighbour -> any node,0.466656,0.597582,0.51884,0.506725,6,0,0.51884,0
+rts73,89026,overload on generators only,isolated -> any neighbour -> a generator,0.466656,0.575561,0.51884,0.506725,6,0,0.51884,0
+rts73,89026,overload after a generator is isolated,failed -> any neighbour -> any node,0.466656,0.50253,0.501804,0.506725,7,7,0.502476,6
+rts73,89026,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.466656,0.575561,0.51884,0.506725,6,0,0.51884,0
+rts73,89026,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.466656,0.597582,0.51884,0.506725,6,0,0.51884,0
+rts73,89026,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.466656,0.501142,0.501142,0.506725,7,7,0.501109,6
+ieee14,89027,overload on every neighbour,isolated -> any neighbour -> any node,0.818272,0.677108,0.578909,0.505245,5,0,0.578909,0
+ieee14,89027,overload on generators only,isolated -> any neighbour -> a generator,0.818272,0.578812,0.560247,0.505245,6,2,0.560247,2
+ieee14,89027,overload after a generator is isolated,isolated -> any neighbour -> any node,0.818272,0.532087,0.532087,0.505245,6,6,0.606364,2
+ieee14,89027,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.818272,0.578812,0.560247,0.505245,6,2,0.560247,2
+ieee14,89027,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.818272,0.677108,0.578909,0.505245,5,0,0.578909,0
+ieee14,89027,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.818272,0.532087,0.532087,0.505245,6,6,0.545688,7
+ieee24,89027,overload on every neighbour,isolated -> any neighbour -> any node,0.641298,0.592242,0.538507,0.522838,5,0,0.538507,0
+ieee24,89027,overload on generators only,isolated -> any neighbour -> a generator,0.641298,0.563321,0.534218,0.522838,5,1,0.534218,1
+ieee24,89027,overload after a generator is isolated,isolated -> any neighbour -> any node,0.641298,0.577867,0.502659,0.522838,5,4,0.538507,0
+ieee24,89027,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.641298,0.563321,0.534218,0.522838,5,1,0.534218,1
+ieee24,89027,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.641298,0.592242,0.538507,0.522838,5,0,0.538507,0
+ieee24,89027,"no hidden cause, reactive operators",none,0.641298,0.522227,0.522227,0.522838,6,6,0.522227,6
+ieee30,89027,overload on every neighbour,isolated -> any neighbour -> any node,0.708678,0.84137,0.750736,0.750736,5,0,0.750736,0
+ieee30,89027,overload on generators only,isolated -> what it feeds -> a generator,0.708678,0.769629,0.707244,0.750736,4,3,0.707244,3
+ieee30,89027,overload after a generator is isolated,isolated -> what it feeds -> any node,0.708678,0.681361,0.681361,0.750736,7,7,0.693717,2
+ieee30,89027,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.708678,0.769629,0.707244,0.750736,4,3,0.707244,3
+ieee30,89027,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.708678,0.84137,0.750736,0.750736,5,0,0.750736,0
+ieee30,89027,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.708678,0.681361,0.681361,0.750736,7,7,0.694704,8
+ieee39,89027,overload on every neighbour,isolated -> any neighbour -> any node,0.461676,0.576028,0.504227,0.477728,6,0,0.504227,0
+ieee39,89027,overload on generators only,isolated -> what feeds it -> a generator,0.461676,0.435771,0.358855,0.477728,7,4,0.358855,4
+ieee39,89027,overload after a generator is isolated,failed -> what feeds it -> a generator,0.461676,0.419051,0.351245,0.477728,7,7,0.417998,7
+ieee39,89027,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.461676,0.435771,0.358855,0.477728,7,4,0.358855,4
+ieee39,89027,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.461676,0.576028,0.504227,0.477728,6,0,0.504227,0
+ieee39,89027,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.461676,0.419051,0.419051,0.477728,7,7,0.420702,7
+ieee57,89027,overload on every neighbour,isolated -> any neighbour -> any node,0.629483,0.793911,0.539403,0.578256,4,0,0.539403,0
+ieee57,89027,overload on generators only,failed -> what feeds it -> any node,0.629483,0.722319,0.599478,0.578256,6,4,0.70878,6
+ieee57,89027,overload after a generator is isolated,failed -> what feeds it -> any node,0.629483,0.625954,0.625954,0.578256,7,7,0.702351,6
+ieee57,89027,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.629483,0.722319,0.599478,0.578256,6,4,0.599478,4
+ieee57,89027,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.629483,0.793911,0.539403,0.578256,4,0,0.539403,0
+ieee57,89027,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.629483,0.625954,0.625954,0.578256,7,7,0.651629,9
+rts73,89027,overload on every neighbour,isolated -> any neighbour -> any node,0.54352,0.685318,0.54352,0.54352,5,0,0.54352,0
+rts73,89027,overload on generators only,isolated -> any neighbour -> a generator,0.54352,0.629797,0.54352,0.54352,6,0,0.54352,0
+rts73,89027,overload after a generator is isolated,isolated -> any neighbour -> any node,0.54352,0.586223,0.498485,0.54352,6,6,0.54352,0
+rts73,89027,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.54352,0.629797,0.54352,0.54352,6,0,0.54352,0
+rts73,89027,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.54352,0.685318,0.54352,0.54352,5,0,0.54352,0
+rts73,89027,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.54352,0.539759,0.539759,0.54352,7,7,0.556993,7
+ieee14,89028,overload on every neighbour,isolated -> any neighbour -> any node,0.591113,0.808806,0.259738,0.289989,5,0,0.259738,0
+ieee14,89028,overload on generators only,isolated -> what feeds it -> a generator,0.591113,0.498207,0.352776,0.289989,5,3,0.352776,3
+ieee14,89028,overload after a generator is isolated,isolated -> what it feeds -> any node,0.591113,0.65929,0.35712,0.289989,5,3,0.543399,3
+ieee14,89028,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.591113,0.498207,0.352776,0.289989,5,3,0.352776,3
+ieee14,89028,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.591113,0.808806,0.259738,0.289989,5,0,0.259738,0
+ieee14,89028,"no hidden cause, reactive operators",failed -> what feeds it -> a generator,0.591113,0.49413,0.49413,0.289989,8,8,0.491117,7
+ieee24,89028,overload on every neighbour,isolated -> any neighbour -> any node,0.634519,0.744785,0.654093,0.654093,6,0,0.654093,0
+ieee24,89028,overload on generators only,isolated -> any neighbour -> a generator,0.634519,0.447452,0.433021,0.654093,4,3,0.433021,3
+ieee24,89028,overload after a generator is isolated,isolated -> any neighbour -> any node,0.634519,0.42655,0.42655,0.654093,5,5,0.660331,1
+ieee24,89028,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.634519,0.447452,0.433021,0.654093,4,3,0.433021,3
+ieee24,89028,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.634519,0.744785,0.654093,0.654093,6,0,0.654093,0
+ieee24,89028,"no hidden cause, reactive operators",failed -> what feeds it -> a load,0.634519,0.42655,0.42655,0.654093,5,5,0.42655,5
+ieee30,89028,overload on every neighbour,isolated -> any neighbour -> any node,0.480014,0.677551,0.34649,0.226699,7,0,0.34649,0
+ieee30,89028,overload on generators only,isolated -> any neighbour -> a generator,0.480014,0.431806,0.373991,0.226699,7,5,0.373991,5
+ieee30,89028,overload after a generator is isolated,failed -> any neighbour -> any node,0.480014,0.414938,0.414938,0.226699,6,6,0.43687,7
+ieee30,89028,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.480014,0.431806,0.373991,0.226699,7,5,0.373991,5
+ieee30,89028,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.480014,0.677551,0.34649,0.226699,7,0,0.34649,0
+ieee30,89028,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.480014,0.414938,0.414938,0.226699,6,6,0.430905,7
+ieee39,89028,overload on every neighbour,isolated -> any neighbour -> any node,0.459704,0.553453,0.291298,0.291298,7,0,0.291298,0
+ieee39,89028,overload on generators only,isolated -> what feeds it -> a generator,0.459704,0.312381,0.308628,0.291298,5,3,0.308628,3
+ieee39,89028,overload after a generator is isolated,failed -> what feeds it -> any node,0.459704,0.262533,0.256357,0.291298,6,4,0.266902,6
+ieee39,89028,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.459704,0.312381,0.308628,0.291298,5,3,0.308628,3
+ieee39,89028,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.459704,0.553453,0.291298,0.291298,7,0,0.291298,0
+ieee39,89028,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.459704,0.249841,0.249841,0.291298,5,5,0.254262,5
+ieee57,89028,overload on every neighbour,isolated -> any neighbour -> any node,0.528668,0.738671,0.576692,0.559713,4,0,0.576692,0
+ieee57,89028,overload on generators only,failed -> any neighbour -> any node,0.528668,0.6833,0.52463,0.559713,4,7,0.54731,7
+ieee57,89028,overload after a generator is isolated,failed -> any neighbour -> any node,0.528668,0.575972,0.483715,0.559713,6,6,0.611615,8
+ieee57,89028,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.528668,0.6833,0.52463,0.559713,4,7,0.52463,7
+ieee57,89028,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.528668,0.738671,0.576692,0.559713,4,0,0.576692,0
+ieee57,89028,"no hidden cause, reactive operators",failed -> any neighbour -> any node,0.528668,0.548421,0.548421,0.559713,6,6,0.596893,6
+rts73,89028,overload on every neighbour,isolated -> any neighbour -> any node,0.478943,0.712904,0.465784,0.532168,4,0,0.465784,0
+rts73,89028,overload on generators only,isolated -> any neighbour -> a generator,0.478943,0.690025,0.524044,0.532168,4,0,0.524044,0
+rts73,89028,overload after a generator is isolated,failed -> any neighbour -> any node,0.478943,0.544373,0.480706,0.532168,7,7,0.550773,7
+rts73,89028,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.478943,0.690025,0.524044,0.532168,4,0,0.524044,0
+rts73,89028,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.478943,0.712904,0.465784,0.532168,4,0,0.465784,0
+rts73,89028,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.478943,0.48553,0.48553,0.532168,7,7,0.48666,7
+ieee14,89029,overload on every neighbour,isolated -> what it feeds -> any node,0.654876,0.633869,0.400394,0.400394,3,0,0.400394,0
+ieee14,89029,overload on generators only,isolated -> what it feeds -> a generator,0.654876,0.58538,0.365277,0.400394,4,1,0.365277,1
+ieee14,89029,overload after a generator is isolated,isolated -> what it feeds -> any node,0.654876,0.398195,0.398195,0.400394,4,4,0.400394,0
+ieee14,89029,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.654876,0.58538,0.365277,0.400394,4,1,0.365277,1
+ieee14,89029,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.654876,0.633869,0.400394,0.400394,3,0,0.400394,0
+ieee14,89029,"no hidden cause, reactive operators",none,0.654876,0.398195,0.398195,0.400394,4,4,0.398195,4
+ieee24,89029,overload on every neighbour,isolated -> any neighbour -> any node,0.419195,0.441004,0.115532,0.115532,2,0,0.115532,0
+ieee24,89029,overload on generators only,isolated -> any neighbour -> a generator,0.419195,0.290776,0.115532,0.115532,3,0,0.115532,0
+ieee24,89029,overload after a generator is isolated,isolated -> any neighbour -> any node,0.419195,0.189357,0.160435,0.115532,3,2,0.115532,0
+ieee24,89029,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.419195,0.290776,0.115532,0.115532,3,0,0.115532,0
+ieee24,89029,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.419195,0.441004,0.115532,0.115532,2,0,0.115532,0
+ieee24,89029,"no hidden cause, reactive operators",failed -> what feeds it -> a generator,0.419195,0.174607,0.174607,0.115532,3,3,0.21298,4
+ieee30,89029,overload on every neighbour,isolated -> any neighbour -> any node,0.629353,0.624704,0.520128,0.520128,5,0,0.520128,0
+ieee30,89029,overload on generators only,isolated -> any neighbour -> a generator,0.629353,0.497848,0.466713,0.520128,7,4,0.536141,5
+ieee30,89029,overload after a generator is isolated,failed -> what feeds it -> any node,0.629353,0.527691,0.511813,0.520128,6,7,0.530942,7
+ieee30,89029,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.629353,0.497848,0.466713,0.520128,7,4,0.466713,4
+ieee30,89029,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.629353,0.624704,0.520128,0.520128,5,0,0.520128,0
+ieee30,89029,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.629353,0.478284,0.478284,0.520128,6,6,0.481695,7
+ieee39,89029,overload on every neighbour,isolated -> any neighbour -> any node,0.598554,0.695526,0.309421,0.268374,5,0,0.309421,0
+ieee39,89029,overload on generators only,isolated -> any neighbour -> a generator,0.598554,0.377132,0.274838,0.268374,8,6,0.274838,6
+ieee39,89029,overload after a generator is isolated,failed -> what feeds it -> a generator,0.598554,0.363937,0.363937,0.268374,9,9,0.363937,9
+ieee39,89029,"overload on generators, reactive operators",isolated -> any neighbour -> a generator,0.598554,0.377132,0.274838,0.268374,8,6,0.274838,6
+ieee39,89029,"overload on every neighbour, reactive operators",isolated -> what it feeds -> any node,0.598554,0.695526,0.309421,0.268374,5,0,0.309421,0
+ieee39,89029,"no hidden cause, reactive operators",failed -> what feeds it -> a generator,0.598554,0.363937,0.363937,0.268374,9,9,0.363937,9
+ieee57,89029,overload on every neighbour,isolated -> any neighbour -> any node,0.53311,0.582407,0.571029,0.554731,7,0,0.571029,0
+ieee57,89029,overload on generators only,isolated -> what feeds it -> a generator,0.53311,0.497617,0.511776,0.554731,9,6,0.518924,5
+ieee57,89029,overload after a generator is isolated,failed -> any neighbour -> any node,0.53311,0.550572,0.499481,0.554731,8,8,0.552865,7
+ieee57,89029,"overload on generators, reactive operators",isolated -> what feeds it -> a generator,0.53311,0.497617,0.511776,0.554731,9,6,0.518924,5
+ieee57,89029,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.53311,0.582407,0.571029,0.554731,7,0,0.571029,0
+ieee57,89029,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.53311,0.468538,0.468538,0.554731,8,8,0.472793,9
+rts73,89029,overload on every neighbour,isolated -> any neighbour -> any node,0.446357,0.637766,0.471565,0.459982,5,0,0.471565,0
+rts73,89029,overload on generators only,isolated -> any neighbour -> a generator,0.446357,0.515415,0.491171,0.459982,6,3,0.491171,3
+rts73,89029,overload after a generator is isolated,isolated -> any neighbour -> any node,0.446357,0.515681,0.509815,0.459982,6,5,0.471565,0
+rts73,89029,"overload on generators, reactive operators",isolated -> what it feeds -> a generator,0.446357,0.515415,0.491171,0.459982,6,3,0.491171,3
+rts73,89029,"overload on every neighbour, reactive operators",isolated -> any neighbour -> any node,0.446357,0.637766,0.471565,0.459982,5,0,0.471565,0
+rts73,89029,"no hidden cause, reactive operators",failed -> what feeds it -> any node,0.446357,0.475818,0.475818,0.459982,7,7,0.498826,6

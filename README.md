@@ -26,7 +26,7 @@ nothing else used. Negative results are reported as plainly as positive ones.
 | Do hybrid agentic systems decide better than classical search? | **No.** The hybrid matches greedy Monte Carlo (−0.0008, 95% CI −0.0030 to +0.0014) and costs more. Tools matter more than the number of agents. | [3,600 missions](#result-of-the-main-study) |
 | Would a better model help? | **Barely.** Near-ideal inference gains 0.007 ± 0.011. A perfect reader of incident reports gains about 0.004. | [Value study](docs/value-study.md) |
 | What if the simulator misses a cause? | **Planning can become worse than doing nothing**, in all nine replicated conditions, and a systematic search fixes most of it **without a language model**. | [Figure below](#what-if-the-simulator-is-wrong) |
-| Which simulator errors make planning worse than doing nothing? | **Those that flatter the chosen plans.** On 29 systems, errors that discourage acting never did; a phantom set of links did on 26. Measured optimism predicted harm (rho 0.51), error size did not (0.10). Two of four marks met. | [Direction study](docs/direction.md) |
+| Which simulator errors make planning worse than doing nothing? | **Those that flatter the chosen plans, as a known bound requires.** On 29 systems, errors that discourage acting never did on average; a phantom set of links did on 26. Two of four marks met, and the error that motivated the work did not hurt on average. | [Direction study](docs/direction.md) |
 | Do real failures pair beyond the nearest substation? | **Yes, often.** In 20,566 public power-grid outages, 42% of the pairs one minute to one hour apart, beyond chance, are three or more lines apart. Weather and power flow can both explain it. | [Real outages](docs/wrong-simulator.md) |
 | Do hidden causes written blind by other agents leave room for an AI reader? | **No.** Knowing them exactly gains only 0.0008 (95% CI −0.0027 to +0.0043), and a search that learns them from 20 incidents does worse than ignoring them. | [24 blind systems](docs/meaningful-causes.md) |
 | Can a search find worse attacks with fewer simulations? | **Yes, modestly.** It beats greedy, the two best singles and random pairs, using about 7% fewer simulations. | [Attacker study](docs/attacker.md) |
@@ -130,6 +130,10 @@ simulated world causes of failure that the planner does not know.
   whether it flatters the plans the planner picks ([docs/direction.md](docs/direction.md)). The
   search kept 80% of its repair for a cause outside its language, and failed when past incidents
   contained no action ([docs/search-robustness.md](docs/search-robustness.md)).
+- On six grid topologies where isolating matters, the search learned which isolations are dangerous
+  and beat a planner that never isolates, also with operators who isolate in reaction to coming
+  failures; it did not when the trigger of the overload lay outside its language
+  ([docs/isolation-repair.md](docs/isolation-repair.md), 2 of 3 marks met).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">

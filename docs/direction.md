@@ -140,3 +140,16 @@ Not planned, labelled as such:
 Regret against `reference`, once minus every 6 steps: `storm` −0.0054 ± 0.0079, `remote`
 −0.0194 ± 0.0194, `rebound` −0.0007 ± 0.0375. Not positive for `storm` or `remote`, so the claim
 that re-observation absorbs errors about the world is not supported; the paper withdraws it.
+
+### Added after the second round of reviews (post hoc)
+
+- Mark 3 is weaker than it looks. Measured optimism is the believed gain minus the gain under the
+  true mechanism, and that true gain is itself an estimate of harm: −true gain correlates with harm
+  at 0.83. Against |optimism| instead of size, rho is 0.30 (signed: 0.51). Within one mechanism and
+  direction rho ranges from 0.07 to 0.83; at world level it is 0.28. The planner's own believed gain
+  does not predict harm (rho −0.17). 90 of the 522 cells have optimism exactly 0 (no action).
+- Isolating is worth more than 0.01 (no error, never isolating minus planning) on only three systems:
+  `ieee39` +0.084, `ieee57` +0.078, `cybersecurity` +0.044. On the other 26 it is worth nothing,
+  so most systems cannot test errors about isolation. This led to docs/isolation-repair.md.
+- Phantom `remote` 3 helps on average on the five earlier systems (−0.026); its harm rests on the
+  24 written systems.

@@ -81,3 +81,30 @@ which is why the study uses grids. One timing run on 79950 (one world per system
 runs and how long it takes. Its numbers were seen. The marks above were written before it; after it,
 only the number of judged worlds changed, from 20 to 30 per system, because a world takes about two
 minutes. Two runs before it failed on code errors (the reactive policy, and the 118-bus limit).
+
+## Results (judgement run once, 2026-12-23, commit 215da1d)
+
+Six systems, 30 worlds each (180 worlds); systems are the unit. Files:
+[results/isolation-repair/judgement.csv](../results/isolation-repair/judgement.csv) and its JSON
+record. Losses against `reference` (mean ± 95% half-width over systems); isolations per mission of
+`reference` / `search`.
+
+| Variant | naive − ref | never − ref | search − ref | search − never | Isolations | Mark |
+| --- | --- | --- | --- | --- | --- | --- |
+| overload on every neighbour | +0.1721 ± 0.0710 | −0.0007 ± 0.0103 | +0.0000 ± 0.0001 | +0.0007 ± 0.0103 | 0.01 / 0.01 | – |
+| overload on generators only | +0.0589 ± 0.0382 | +0.0261 ± 0.0176 | +0.0085 ± 0.0178 | −0.0176 ± 0.0136 | 3.07 / 3.44 | **met** (Holm p = 0.021) |
+| overload after a generator is isolated | +0.0585 ± 0.0380 | +0.0415 ± 0.0234 | +0.0390 ± 0.0298 | −0.0024 ± 0.0294 | 5.21 / 4.36 | not met (p = 0.42) |
+| overload on generators, reactive operators | +0.0589 ± 0.0382 | +0.0261 ± 0.0176 | +0.0045 ± 0.0118 | −0.0216 ± 0.0141 | 3.07 / 3.36 | **met** (Holm p = 0.016) |
+| overload on every neighbour, reactive operators | +0.1721 ± 0.0710 | −0.0007 ± 0.0103 | +0.0000 ± 0.0000 | +0.0007 ± 0.0103 | 0.01 / 0.01 | – |
+| no hidden cause, reactive operators | 0 | +0.0523 ± 0.0263 | +0.0018 ± 0.0083 | −0.0504 ± 0.0185 | 5.76 / 6.50 | – |
+
+**Two of three marks met.** All three marked variants were testable (never isolating loses to the
+reference). Shares, Σ over systems: with the overload on generators only, the search recovers 0.86 of
+what trusting the map loses and keeps 0.67 of the value of isolating (0.92 and 0.83 with reactive
+operators). With the trigger outside the language it recovers 0.33 and keeps 0.06. With reactive
+operators and no hidden cause, the search chooses a cause in 91% of worlds (mostly
+`failed -> what feeds it -> any node` 79 and `failed -> any neighbour -> any node` 45 of 180), at a cost
+of +0.0018 ± 0.0083.
+
+The timing run on 79950 was repeated on the committed code and is kept in
+[results/isolation-repair/timing.csv](../results/isolation-repair/timing.csv).

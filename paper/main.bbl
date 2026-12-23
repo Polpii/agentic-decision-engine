@@ -1,4 +1,4 @@
-\begin{thebibliography}{45}
+\begin{thebibliography}{54}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -23,6 +23,12 @@ Sergey~V. Buldyrev, Roni Parshani, Gerald Paul, H.~Eugene Stanley, and Shlomo
   Havlin.
 \newblock Catastrophic cascade of failures in interdependent networks.
 \newblock \emph{Nature}, 464:\penalty0 1025--1028, 2010.
+
+\bibitem[Carreras et~al.(2004)Carreras, Lynch, Dobson, and
+  Newman]{carreras2004complex}
+Benjamin~A. Carreras, Vickie~E. Lynch, Ian Dobson, and David~E. Newman.
+\newblock Complex dynamics of blackouts in power transmission systems.
+\newblock \emph{Chaos}, 14\penalty0 (3):\penalty0 643--652, 2004.
 
 \bibitem[Daneshmand et~al.(2014)Daneshmand, Gomez-Rodriguez, Song, and
   Sch{\"o}lkopf]{daneshmand2014estimating}
@@ -162,6 +168,13 @@ Michael Kearns and Satinder Singh.
 \newblock Near-optimal reinforcement learning in polynomial time.
 \newblock \emph{Machine Learning}, 49:\penalty0 209--232, 2002.
 
+\bibitem[Kidambi et~al.(2020)Kidambi, Rajeswaran, Netrapalli, and
+  Joachims]{kidambi2020morel}
+Rahul Kidambi, Aravind Rajeswaran, Praneeth Netrapalli, and Thorsten Joachims.
+\newblock {MOReL}: Model-based offline reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, 2020.
+
 \bibitem[Lambert et~al.(2020)Lambert, Amos, Yadan, and
   Calandra]{lambert2020objective}
 Nathan Lambert, Brandon Amos, Omry Yadan, and Roberto Calandra.
@@ -181,10 +194,26 @@ Yuchen Mao, Zhihao Wen, Yiwen Zhao, et~al.
 \newblock Which world-model errors matter for training language agents?
 \newblock \emph{arXiv preprint arXiv:2611.36982}, 2026.
 
+\bibitem[Marot et~al.(2020)Marot, Donnot, Romero, Donon, Lerousseau,
+  Veyrin-Forrer, and Guyon]{marot2020learning}
+Antoine Marot, Benjamin Donnot, Camilo Romero, Balthazar Donon, Marvin
+  Lerousseau, Luca Veyrin-Forrer, and Isabelle Guyon.
+\newblock Learning to run a power network challenge for training topology
+  controllers.
+\newblock \emph{Electric Power Systems Research}, 189:\penalty0 106635, 2020.
+
 \bibitem[Motter(2004)]{motter2004cascade}
 Adilson~E. Motter.
 \newblock Cascade control and defense in complex networks.
 \newblock \emph{Physical Review Letters}, 93:\penalty0 098701, 2004.
+
+\bibitem[Nedic et~al.(2006)Nedic, Dobson, Kirschen, Carreras, and
+  Lynch]{nedic2006criticality}
+Dusko~P. Nedic, Ian Dobson, Daniel~S. Kirschen, Benjamin~A. Carreras, and
+  Vickie~E. Lynch.
+\newblock Criticality in a cascading failure blackout model.
+\newblock \emph{International Journal of Electrical Power \& Energy Systems},
+  28\penalty0 (9):\penalty0 627--633, 2006.
 
 \bibitem[Nilim and El~Ghaoui(2005)]{nilim2005robust}
 Arnab Nilim and Laurent El~Ghaoui.
@@ -218,11 +247,24 @@ Reuven Rubinstein.
 \newblock \emph{Methodology and Computing in Applied Probability}, 1\penalty0
   (2):\penalty0 127--190, 1999.
 
+\bibitem[Senroy et~al.(2006)Senroy, Heydt, and Vittal]{senroy2006decision}
+Nilanjan Senroy, Gerald~T. Heydt, and Vijay Vittal.
+\newblock Decision tree assisted controlled islanding.
+\newblock \emph{IEEE Transactions on Power Systems}, 21\penalty0 (4):\penalty0
+  1790--1797, 2006.
+
 \bibitem[Smith and Winkler(2006)]{smith2006optimizer}
 James~E. Smith and Robert~L. Winkler.
 \newblock The optimizer's curse: Skepticism and postdecision surprise in
   decision analysis.
 \newblock \emph{Management Science}, 52\penalty0 (3):\penalty0 311--322, 2006.
+
+\bibitem[Thomas and Brunskill(2016)]{thomas2016data}
+Philip~S. Thomas and Emma Brunskill.
+\newblock Data-efficient off-policy policy evaluation for reinforcement
+  learning.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine
+  Learning}, pages 2139--2148, 2016.
 
 \bibitem[Thomas et~al.(2015)Thomas, Theocharous, and
   Ghavamzadeh]{thomas2015high}
@@ -230,6 +272,15 @@ Philip~S. Thomas, Georgios Theocharous, and Mohammad Ghavamzadeh.
 \newblock High confidence policy improvement.
 \newblock In \emph{Proceedings of the 32nd International Conference on Machine
   Learning}, 2015.
+
+\bibitem[Tobin et~al.(2017)Tobin, Fong, Ray, Schneider, Zaremba, and
+  Abbeel]{tobin2017domain}
+Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, and
+  Pieter Abbeel.
+\newblock Domain randomization for transferring deep neural networks from
+  simulation to the real world.
+\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
+  Systems (IROS)}, pages 23--30, 2017.
 
 \bibitem[Wang et~al.(2026)Wang, Fan, and Huang]{wang2026drpe}
 Linhao Wang, Yiyan Fan, and Dongjin Huang.
@@ -267,6 +318,22 @@ Hongteng Xu, Mehrdad Farajtabar, and Hongyuan Zha.
 Hoyeol Yang, Woojung Song, Taewon Kim, et~al.
 \newblock Agents' overreliance on unreliable tools.
 \newblock \emph{arXiv preprint arXiv:2609.05587}, 2026.
+
+\bibitem[Yu et~al.(2020)Yu, Thomas, Yu, Ermon, Zou, Levine, Finn, and
+  Ma]{yu2020mopo}
+Tianhe Yu, Garrett Thomas, Lantao Yu, Stefano Ermon, James Zou, Sergey Levine,
+  Chelsea Finn, and Tengyu Ma.
+\newblock {MOPO}: Model-based offline policy optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, 2020.
+
+\bibitem[Yu et~al.(2021)Yu, Kumar, Rafailov, Rajeswaran, Levine, and
+  Finn]{yu2021combo}
+Tianhe Yu, Aviral Kumar, Rafael Rafailov, Aravind Rajeswaran, Sergey Levine,
+  and Chelsea Finn.
+\newblock {COMBO}: Conservative offline model-based policy optimization.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 2021.
 
 \bibitem[Zhou et~al.(2020)Zhou, Dobson, Wang, Roitershtein, and
   Ghosh]{zhou2019influence}
