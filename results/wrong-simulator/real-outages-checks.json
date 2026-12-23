@@ -1,0 +1,98 @@
+{
+ "distance_classes": [
+  "shared substation",
+  "1 line",
+  "2 lines",
+  "3 or more, or none"
+ ],
+ "together": {
+  "pairs": 9997,
+  "chance_by_year": {
+   "pairs_by_chance": 68.7,
+   "share_by_distance": [
+    0.76,
+    0.114,
+    0.041,
+    0.085
+   ],
+   "low": [
+    0.731,
+    0.094,
+    0.028,
+    0.07
+   ],
+   "high": [
+    0.788,
+    0.133,
+    0.055,
+    0.099
+   ]
+  },
+  "chance_by_week": {
+   "pairs_by_chance": 84.9,
+   "share_by_distance": [
+    0.762,
+    0.114,
+    0.041,
+    0.084
+   ],
+   "low": [
+    0.733,
+    0.095,
+    0.029,
+    0.07
+   ],
+   "high": [
+    0.789,
+    0.132,
+    0.054,
+    0.098
+   ]
+  }
+ },
+ "following": {
+  "pairs": 12843,
+  "chance_by_year": {
+   "pairs_by_chance": 1951.4,
+   "share_by_distance": [
+    0.24,
+    0.164,
+    0.176,
+    0.42
+   ],
+   "low": [
+    0.191,
+    0.141,
+    0.154,
+    0.337
+   ],
+   "high": [
+    0.306,
+    0.191,
+    0.197,
+    0.488
+   ]
+  },
+  "chance_by_week": {
+   "pairs_by_chance": 2081.6,
+   "share_by_distance": [
+    0.243,
+    0.166,
+    0.179,
+    0.412
+   ],
+   "low": [
+    0.192,
+    0.141,
+    0.157,
+    0.331
+   ],
+   "high": [
+    0.305,
+    0.192,
+    0.201,
+    0.489
+   ]
+  }
+ }
+}

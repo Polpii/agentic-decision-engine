@@ -90,7 +90,7 @@ the language and not from the model.
 
 # Results
 
-## Real grids do leave the map
+## Real outages pair beyond the nearest substation
 
 Before trusting invented errors, we looked for them in public records: 20,566 automatic outages of
 transmission lines of the Bonneville Power Administration from 1999 to 2025
@@ -103,10 +103,19 @@ chance was removed by moving the records to other years at the same season.
 | One minute to one hour apart | 76% |
 | The same, without the 1% of days with most outages | 66% |
 
-A simulator that only spreads failures along the map cannot produce these. Two limits: substations
-are read from the names of lines, so a shared one can be missed, and pairs give much weight to large
-events. The records do not say which protective actions were taken, so they say nothing about
-`rebound`.
+A simulator that spreads failures only to lines that share a substation cannot produce these pairs.
+Power-flow redistribution and common causes such as weather can, and the records do not separate
+them. Substations are read from the names of lines, so a shared one can be missed, and pairs give much
+weight to large events. The records do not say which protective actions were taken, so they say
+nothing about `rebound`.
+
+A later check (`python research/real_outages_checks.py`, exploratory, written after reviews) measured
+the distance on the substation graph built from all line names, and also estimated chance by moving
+records by whole weeks, which keeps the time of day. Of the pairs one minute to one hour apart, 24%
+[19, 31] share a substation, 16% are one line apart, 18% two, and 42% [34, 49] three or more or
+unconnected (95% intervals over years); within the same minute, 76% share a substation. The week
+shifts give the same shares within a point.
+
 
 ## Part 1: the error matters, and a method that foresaw it copes
 

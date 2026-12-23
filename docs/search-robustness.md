@@ -54,3 +54,27 @@ the `rebound` family and so found it when its sentence was removed (fixed: the f
 excluded, as in the earlier studies), and one world per system on 77900 (part `check`). Their
 numbers were seen. The mark and the variants were written before the second check and did not
 change after it.
+
+## Results (judgement run once, 2026-12-23, commit 42ce3ed)
+
+29 systems, 20 worlds each, `rebound` at level 3; systems are the unit. Files:
+[results/search-robustness/judgement.csv](../results/search-robustness/judgement.csv) and its JSON
+record. Trusting the map loses +0.0431 ± 0.0204 to `reference` (+0.0535 ± 0.0235 with the cause
+outside the language).
+
+| Variant | Search − reference | Search − waiting | Recovered | Exact cause found | Nothing found |
+| --- | --- | --- | --- | --- | --- |
+| best case | +0.0002 ± 0.0002 | −0.0297 ± 0.0072 | 1.00 | 0.99 | 0.00 |
+| exact cause removed | +0.0053 ± 0.0065 | −0.0246 ± 0.0088 | 0.88 | 0.00 | 0.00 |
+| cause outside the language | +0.0104 ± 0.0045 | −0.0194 ± 0.0084 | 0.80 | 0.00 | 0.00 |
+| targeted isolations | +0.0012 ± 0.0012 | −0.0287 ± 0.0072 | 0.97 | 0.94 | 0.00 |
+| no actions in incidents | +0.0444 ± 0.0215 | +0.0145 ± 0.0208 | −0.03 | 0.00 | 0.61 |
+| ten incidents | +0.0000 ± 0.0000 | −0.0299 ± 0.0072 | 1.00 | 1.00 | 0.00 |
+| five incidents | +0.0000 ± 0.0000 | −0.0299 ± 0.0072 | 1.00 | 0.99 | 0.00 |
+| no hidden cause | +0.0007 ± 0.0008 | −0.0338 ± 0.0087 | – | 0.00 | 0.85 |
+
+**Mark met:** with the cause outside the language, the search recovers 0.80 of the loss (at least
+0.50 required). The search fails when the incidents contain no action. With no hidden cause it
+chooses a cause in 15% of worlds (`failed -> what feeds it -> any node` 29, `remote` 29,
+`failed -> any neighbour -> any node` 8, `failed -> what it feeds -> any node` 2, out of 580), at a
+cost of +0.0007 ± 0.0008.

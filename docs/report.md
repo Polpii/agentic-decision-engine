@@ -108,7 +108,7 @@ We gave the world causes of failure that the planner's simulator lacks: groups s
 
 ![Extra loss as the hidden overload gets stronger](images/wrong-simulator-light.svg)
 
-### 4.4 Real failures leave the map
+### 4.4 Real outages pair beyond the nearest substation
 
 20,566 automatic outages of transmission lines operated by the Bonneville Power Administration,
 1999 to 2025. Chance was removed by shifting records to other years at the same season.
@@ -119,8 +119,11 @@ We gave the world causes of failure that the planner's simulator lacks: groups s
 | One minute to one hour apart | 76% |
 | The same, without the 1% of days with most outages | 66% |
 
-A simulator that spreads failures only along physical links cannot produce these pairs. Substations
-are read from line names, so a shared one can be missed.
+A simulator that spreads failures only to lines sharing a substation cannot produce these pairs;
+power-flow redistribution and common causes such as weather can, and the records do not separate them.
+Measured on the substation graph, 42% of the pairs one minute to one hour apart are three or more lines
+apart or unconnected (see [wrong-simulator.md](wrong-simulator.md)). Substations are read from line
+names, so a shared one can be missed.
 
 ### 4.5 Finding the worst attack with few simulations
 
@@ -185,10 +188,11 @@ in the world works that way.
 
 We then built that test (4.6): systems and hidden causes written in words by agents that had not
 seen the method. It answered a prior question first. Knowing those causes barely changed a decision,
-because a planner that acts on what it observes absorbs causes that strike groups of parts. The causes
-that mattered were errors about what the planner's own actions do. A fair test of a reader therefore
-needs hidden causes of that kind, and a measure of what they do to decisions, not only to the
-prediction of failures.
+and the planner on those systems isolates about once per mission, so causes tied to isolation rarely
+fire. The [direction study](direction.md) then showed that what makes planning worse than doing nothing
+is not whether an error concerns the world or the actions, but whether it flatters the plans the
+planner picks. A fair test of a reader therefore needs hidden causes of that kind, and a measure of
+what they do to decisions, not only to the prediction of failures.
 
 ## 7. Limits
 

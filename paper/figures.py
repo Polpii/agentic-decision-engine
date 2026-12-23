@@ -21,6 +21,8 @@ ROOT = Path(__file__).parents[1]
 RESULTS = ROOT / "results"
 OUT = Path(__file__).parent / "figures"
 BLUE, ORANGE, GREY, INK, MUTED = "#257de0", "#f47230", "#8a8a8a", "#191919", "#666666"
+AQUA = "#00b894"
+DIRECTION = RESULTS / "direction" / "judgement.csv"
 
 plt.rcParams.update(
     {
@@ -137,6 +139,8 @@ def generality() -> None:
                         linewidth=0, elinewidth=1.5, capsize=0,
                         label=label if y == 0 else None)  # fmt: skip
     ax.axvline(0, color="#b8b8b8", linewidth=0.8)
+    # The search's margin, fixed in advance.
+    ax.axvline(0.010, color=BLUE, linewidth=0.8, linestyle=":")
     ax.set_yticks(range(len(cells)), [f"{names[p]}, noise {u}" for p, u in cells])
     ax.invert_yaxis()
     ax.set_xlabel("Difference in mission loss")
@@ -145,6 +149,67 @@ def generality() -> None:
     ax.legend(frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=1)
     fig.tight_layout()
     fig.savefig(OUT / "generality.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+def by_system(data: list[dict[str, str]], value) -> dict[str, float]:  # type: ignore[no-untyped-def]
+    groups: dict[str, list[float]] = defaultdict(list)
+    for r in data:
+        groups[r["system"]].append(value(r))
+    return {k: float(np.mean(v)) for k, v in groups.items()}
+
+
+def direction() -> None:
+    """Harm against doing nothing: per cell at full strength, and against measured optimism."""
+    data = rows(DIRECTION)
+
+    def harm(r: dict[str, str]) -> float:
+        return float(r["naive"]) - float(r["waiting"])
+
+    cells = [
+        ("Missing rebound", "rebound", "missing", ORANGE),
+        ("Phantom remote", "remote", "phantom", ORANGE),
+        ("Phantom rebound", "rebound", "phantom", BLUE),
+        ("Missing remote", "remote", "missing", BLUE),
+        ("Missing storm", "storm", "missing", GREY),
+        ("Phantom storm", "storm", "phantom", GREY),
+    ]
+    fig, (left, right) = plt.subplots(
+        1, 2, figsize=(6.9, 2.9), gridspec_kw={"width_ratios": [1, 1.25]}
+    )
+    for y, (_label, error, way, color) in enumerate(cells):
+        part = [
+            r for r in data if r["error"] == error and r["direction"] == way and r["level"] == "3"
+        ]
+        m, h = interval(np.array(list(by_system(part, harm).values())))
+        left.errorbar([m], [y], xerr=[h], color=color, marker="o", markersize=4, linewidth=0,
+                      elinewidth=1.5, capsize=0)  # fmt: skip
+    left.axvline(0, color="#b8b8b8", linewidth=0.8)
+    left.set_yticks(range(len(cells)), [c[0] for c in cells])
+    left.invert_yaxis()
+    left.set_xlabel("Loss minus doing nothing (systems as unit)")
+    left.spines["left"].set_visible(False)
+    left.tick_params(axis="y", length=0)
+    left.set_title("Full strength. Orange: flatters acting", fontsize=8, color=INK, loc="left")
+    colors = {"rebound": ORANGE, "remote": BLUE, "storm": AQUA}
+    for error, color in colors.items():
+        for way, face in (("missing", color), ("phantom", "white")):
+            part = [r for r in data if r["error"] == error and r["direction"] == way]
+            for level in ("1", "2", "3"):
+                sub = [r for r in part if r["level"] == level]
+                o = by_system(sub, lambda r: float(r["optimism"]))
+                h = by_system(sub, harm)
+                right.scatter([o[k] for k in h], [h[k] for k in h], s=9, facecolors=face,
+                              edgecolors=color, linewidths=0.8,
+                              label=f"{way} {error}" if level == "1" else None)  # fmt: skip
+    right.axhline(0, color="#b8b8b8", linewidth=0.8)
+    right.axvline(0, color="#b8b8b8", linewidth=0.8)
+    right.set_xlabel(r"Measured optimism about acting, $b(\varnothing) - b(\hat a)$")
+    right.set_ylabel("Loss minus doing nothing")
+    right.legend(frameon=False, fontsize=6.5, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3,
+                 handletextpad=0.2, columnspacing=0.8)  # fmt: skip
+    fig.tight_layout()
+    fig.savefig(OUT / "direction.pdf", bbox_inches="tight")
     plt.close(fig)
 
 
@@ -178,6 +243,6 @@ def main_study() -> None:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for draw in (wrong_simulator, generality, meaningful, main_study):
+    for draw in (wrong_simulator, generality, direction, meaningful):
         draw()
         print(f"wrote paper/figures/{draw.__name__.replace('_', '-')}.pdf")

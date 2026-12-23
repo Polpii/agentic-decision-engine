@@ -98,3 +98,45 @@ numbers were seen. Nothing above changed after them, except:
   a missing `remote` has a large regret without harm, which mark 2 does not separate.
 
 Both are labelled here so that they can be weighed accordingly.
+
+## Results (judgement run once, 2026-12-23, commit 42ce3ed)
+
+29 systems, 20 worlds each, 580 worlds; systems are the unit (mean ± 95% half-width over systems).
+Files: [results/direction/judgement.csv](../results/direction/judgement.csv) and its JSON record.
+
+| Cell, level 3 | Harm (naive − waiting) | Regret (naive − reference) | Measured optimism | Isolations per mission |
+| --- | --- | --- | --- | --- |
+| missing `rebound` (flatters) | +0.0128 ± 0.0184 | +0.0369 ± 0.0199 | +0.044 | 0.81 |
+| phantom `remote` (flatters) | **+0.0390 ± 0.0148** | +0.0692 ± 0.0069 | +0.195 | 5.81 |
+| phantom `rebound` (discourages) | −0.0241 ± 0.0064 | +0.0061 ± 0.0081 | 0.000 | 0.00 |
+| missing `remote` (discourages) | −0.0377 ± 0.0087 | +0.1455 ± 0.0222 | +0.004 | 1.08 |
+| missing `storm` | −0.0116 ± 0.0053 | +0.0153 ± 0.0052 | +0.034 | 1.13 |
+| phantom `storm` | −0.0028 ± 0.0106 | +0.0274 ± 0.0055 | +0.018 | 0.52 |
+
+With no error, planning minus waiting: −0.0301 ± 0.0110.
+
+- **Mark 1 met.** Both errors that discourage acting leave planning better than doing nothing.
+- **Mark 2 not met (1 of 2).** Regret is larger in the flattering direction for `rebound`
+  (+0.031 ± 0.014, Holm p = 0.0001) but not for `remote` (−0.076 ± 0.019): missing links cost more
+  regret than phantom ones. Descriptive line (added after the check): harm(flattering) −
+  harm(discouraging) is +0.077 ± 0.015 for `remote` and +0.037 ± 0.020 for `rebound`.
+- **Mark 3 met.** rho(harm, optimism) = +0.51, rho(harm, size) = +0.10, difference 95% [+0.35, +0.48].
+- **Mark 4 not met.** Missing `rebound` 3 over 29 systems: +0.013 ± 0.018.
+
+Not planned, labelled as such:
+
+- A phantom `remote` hurts on 26 of 29 systems (all 24 bank systems, supply chain, cloud) and helps
+  on the enterprise network and both grids. A missing `rebound` hurts on the enterprise network and
+  both grids (+0.11 to +0.19) and not on the bank (−0.002 on average), where the planner isolates
+  about once per mission. rho(harm, isolations per mission) over systems = +0.65.
+- In each of the 62 system cells with harm above 0.01 the measured optimism is positive; in the 203
+  cells where it is not positive, harm never exceeds 0.007. Single worlds are noisier: a third of
+  the worlds with harm above 0.02 have non-positive measured optimism.
+- A planner forbidden to isolate matches `reference` under missing `rebound` 3 (+0.0003 ± 0.0008)
+  and loses only +0.0064 ± 0.0085 to planning with no error.
+
+### Re-observation (seeds 88000 to 88019, five systems, no mark)
+
+Regret against `reference`, once minus every 6 steps: `storm` −0.0054 ± 0.0079, `remote`
+−0.0194 ± 0.0194, `rebound` −0.0007 ± 0.0375. Not positive for `storm` or `remote`, so the claim
+that re-observation absorbs errors about the world is not supported; the paper withdraws it.

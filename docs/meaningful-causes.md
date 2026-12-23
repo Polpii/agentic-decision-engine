@@ -123,10 +123,11 @@ These two runs were decided after seeing the result. They use no new seeds and c
 ## What we take from this
 
 - **Before asking whether a model can find a hidden cause, check that knowing it changes a
-  decision.** Here it hardly did. A planner that acts on what it observes, every six steps, absorbs
-  causes that strike groups of parts or link two of them. The causes that mattered in the
-  [wrong-simulator study](wrong-simulator.md) were about the side effects of the planner's own
-  actions on every neighbour, which it keeps triggering.
+  decision.** Here it hardly did. The planner isolates about once per mission on these systems, so
+  the response causes, which fire only when one named part is isolated, are rarely triggered. An
+  earlier version of this page said that re-observing every six steps absorbs causes about the
+  world; the [direction study](direction.md) tested that and did not support it. What predicted harm
+  there was whether an error flatters the plans the planner picks.
 - **Learning from few incidents can do harm.** With twenty incidents, the search's held-out test
   admitted causes that made decisions worse. A cause should be judged on what it does to decisions,
   not only on how well it predicts failures.
