@@ -1,0 +1,805 @@
+{
+ "name": "RTS-GMLC 73-bus system",
+ "source": "MATPOWER data/case_RTS_GMLC.m (github.com/MATPOWER/matpower); topology, bus types and real demand only",
+ "buses": [
+  {
+   "bus": 101,
+   "type": "generator",
+   "demand_mw": 108.0
+  },
+  {
+   "bus": 102,
+   "type": "generator",
+   "demand_mw": 97.0
+  },
+  {
+   "bus": 103,
+   "type": "load",
+   "demand_mw": 180.0
+  },
+  {
+   "bus": 104,
+   "type": "load",
+   "demand_mw": 74.0
+  },
+  {
+   "bus": 105,
+   "type": "load",
+   "demand_mw": 71.0
+  },
+  {
+   "bus": 106,
+   "type": "load",
+   "demand_mw": 136.0
+  },
+  {
+   "bus": 107,
+   "type": "generator",
+   "demand_mw": 125.0
+  },
+  {
+   "bus": 108,
+   "type": "load",
+   "demand_mw": 171.0
+  },
+  {
+   "bus": 109,
+   "type": "load",
+   "demand_mw": 175.0
+  },
+  {
+   "bus": 110,
+   "type": "load",
+   "demand_mw": 195.0
+  },
+  {
+   "bus": 111,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 112,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 113,
+   "type": "slack",
+   "demand_mw": 265.0
+  },
+  {
+   "bus": 114,
+   "type": "generator",
+   "demand_mw": 194.0
+  },
+  {
+   "bus": 115,
+   "type": "generator",
+   "demand_mw": 317.0
+  },
+  {
+   "bus": 116,
+   "type": "generator",
+   "demand_mw": 100.0
+  },
+  {
+   "bus": 117,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 118,
+   "type": "generator",
+   "demand_mw": 333.0
+  },
+  {
+   "bus": 119,
+   "type": "load",
+   "demand_mw": 181.0
+  },
+  {
+   "bus": 120,
+   "type": "load",
+   "demand_mw": 128.0
+  },
+  {
+   "bus": 121,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 122,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 123,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 124,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 201,
+   "type": "generator",
+   "demand_mw": 108.0
+  },
+  {
+   "bus": 202,
+   "type": "generator",
+   "demand_mw": 97.0
+  },
+  {
+   "bus": 203,
+   "type": "load",
+   "demand_mw": 180.0
+  },
+  {
+   "bus": 204,
+   "type": "load",
+   "demand_mw": 74.0
+  },
+  {
+   "bus": 205,
+   "type": "load",
+   "demand_mw": 71.0
+  },
+  {
+   "bus": 206,
+   "type": "load",
+   "demand_mw": 136.0
+  },
+  {
+   "bus": 207,
+   "type": "generator",
+   "demand_mw": 125.0
+  },
+  {
+   "bus": 208,
+   "type": "load",
+   "demand_mw": 171.0
+  },
+  {
+   "bus": 209,
+   "type": "load",
+   "demand_mw": 175.0
+  },
+  {
+   "bus": 210,
+   "type": "load",
+   "demand_mw": 195.0
+  },
+  {
+   "bus": 211,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 212,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 213,
+   "type": "generator",
+   "demand_mw": 265.0
+  },
+  {
+   "bus": 214,
+   "type": "generator",
+   "demand_mw": 194.0
+  },
+  {
+   "bus": 215,
+   "type": "generator",
+   "demand_mw": 317.0
+  },
+  {
+   "bus": 216,
+   "type": "generator",
+   "demand_mw": 100.0
+  },
+  {
+   "bus": 217,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 218,
+   "type": "generator",
+   "demand_mw": 333.0
+  },
+  {
+   "bus": 219,
+   "type": "load",
+   "demand_mw": 181.0
+  },
+  {
+   "bus": 220,
+   "type": "load",
+   "demand_mw": 128.0
+  },
+  {
+   "bus": 221,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 222,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 223,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 224,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 301,
+   "type": "generator",
+   "demand_mw": 108.0
+  },
+  {
+   "bus": 302,
+   "type": "generator",
+   "demand_mw": 97.0
+  },
+  {
+   "bus": 303,
+   "type": "load",
+   "demand_mw": 180.0
+  },
+  {
+   "bus": 304,
+   "type": "load",
+   "demand_mw": 74.0
+  },
+  {
+   "bus": 305,
+   "type": "load",
+   "demand_mw": 71.0
+  },
+  {
+   "bus": 306,
+   "type": "load",
+   "demand_mw": 136.0
+  },
+  {
+   "bus": 307,
+   "type": "generator",
+   "demand_mw": 125.0
+  },
+  {
+   "bus": 308,
+   "type": "load",
+   "demand_mw": 171.0
+  },
+  {
+   "bus": 309,
+   "type": "load",
+   "demand_mw": 175.0
+  },
+  {
+   "bus": 310,
+   "type": "load",
+   "demand_mw": 195.0
+  },
+  {
+   "bus": 311,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 312,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 313,
+   "type": "generator",
+   "demand_mw": 265.0
+  },
+  {
+   "bus": 314,
+   "type": "generator",
+   "demand_mw": 194.0
+  },
+  {
+   "bus": 315,
+   "type": "generator",
+   "demand_mw": 317.0
+  },
+  {
+   "bus": 316,
+   "type": "generator",
+   "demand_mw": 100.0
+  },
+  {
+   "bus": 317,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 318,
+   "type": "generator",
+   "demand_mw": 333.0
+  },
+  {
+   "bus": 319,
+   "type": "load",
+   "demand_mw": 181.0
+  },
+  {
+   "bus": 320,
+   "type": "load",
+   "demand_mw": 128.0
+  },
+  {
+   "bus": 321,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 322,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 323,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 324,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 325,
+   "type": "load",
+   "demand_mw": 0.0
+  }
+ ],
+ "lines": [
+  [
+   101,
+   102
+  ],
+  [
+   101,
+   103
+  ],
+  [
+   101,
+   105
+  ],
+  [
+   102,
+   104
+  ],
+  [
+   102,
+   106
+  ],
+  [
+   103,
+   109
+  ],
+  [
+   103,
+   124
+  ],
+  [
+   104,
+   109
+  ],
+  [
+   105,
+   110
+  ],
+  [
+   106,
+   110
+  ],
+  [
+   107,
+   108
+  ],
+  [
+   107,
+   203
+  ],
+  [
+   108,
+   109
+  ],
+  [
+   108,
+   110
+  ],
+  [
+   109,
+   111
+  ],
+  [
+   109,
+   112
+  ],
+  [
+   110,
+   111
+  ],
+  [
+   110,
+   112
+  ],
+  [
+   111,
+   113
+  ],
+  [
+   111,
+   114
+  ],
+  [
+   112,
+   113
+  ],
+  [
+   112,
+   123
+  ],
+  [
+   113,
+   123
+  ],
+  [
+   113,
+   215
+  ],
+  [
+   114,
+   116
+  ],
+  [
+   115,
+   116
+  ],
+  [
+   115,
+   121
+  ],
+  [
+   115,
+   124
+  ],
+  [
+   116,
+   117
+  ],
+  [
+   116,
+   119
+  ],
+  [
+   117,
+   118
+  ],
+  [
+   117,
+   122
+  ],
+  [
+   118,
+   121
+  ],
+  [
+   119,
+   120
+  ],
+  [
+   120,
+   123
+  ],
+  [
+   121,
+   122
+  ],
+  [
+   123,
+   217
+  ],
+  [
+   201,
+   202
+  ],
+  [
+   201,
+   203
+  ],
+  [
+   201,
+   205
+  ],
+  [
+   202,
+   204
+  ],
+  [
+   202,
+   206
+  ],
+  [
+   203,
+   209
+  ],
+  [
+   203,
+   224
+  ],
+  [
+   204,
+   209
+  ],
+  [
+   205,
+   210
+  ],
+  [
+   206,
+   210
+  ],
+  [
+   207,
+   208
+  ],
+  [
+   208,
+   209
+  ],
+  [
+   208,
+   210
+  ],
+  [
+   209,
+   211
+  ],
+  [
+   209,
+   212
+  ],
+  [
+   210,
+   211
+  ],
+  [
+   210,
+   212
+  ],
+  [
+   211,
+   213
+  ],
+  [
+   211,
+   214
+  ],
+  [
+   212,
+   213
+  ],
+  [
+   212,
+   223
+  ],
+  [
+   213,
+   223
+  ],
+  [
+   214,
+   216
+  ],
+  [
+   215,
+   216
+  ],
+  [
+   215,
+   221
+  ],
+  [
+   215,
+   224
+  ],
+  [
+   216,
+   217
+  ],
+  [
+   216,
+   219
+  ],
+  [
+   217,
+   218
+  ],
+  [
+   217,
+   222
+  ],
+  [
+   218,
+   221
+  ],
+  [
+   219,
+   220
+  ],
+  [
+   220,
+   223
+  ],
+  [
+   221,
+   222
+  ],
+  [
+   301,
+   302
+  ],
+  [
+   301,
+   303
+  ],
+  [
+   301,
+   305
+  ],
+  [
+   302,
+   304
+  ],
+  [
+   302,
+   306
+  ],
+  [
+   303,
+   309
+  ],
+  [
+   303,
+   324
+  ],
+  [
+   304,
+   309
+  ],
+  [
+   305,
+   310
+  ],
+  [
+   306,
+   310
+  ],
+  [
+   307,
+   308
+  ],
+  [
+   308,
+   309
+  ],
+  [
+   308,
+   310
+  ],
+  [
+   309,
+   311
+  ],
+  [
+   309,
+   312
+  ],
+  [
+   310,
+   311
+  ],
+  [
+   310,
+   312
+  ],
+  [
+   311,
+   313
+  ],
+  [
+   311,
+   314
+  ],
+  [
+   312,
+   313
+  ],
+  [
+   312,
+   323
+  ],
+  [
+   313,
+   323
+  ],
+  [
+   314,
+   316
+  ],
+  [
+   315,
+   316
+  ],
+  [
+   315,
+   321
+  ],
+  [
+   315,
+   324
+  ],
+  [
+   316,
+   317
+  ],
+  [
+   316,
+   319
+  ],
+  [
+   317,
+   318
+  ],
+  [
+   317,
+   322
+  ],
+  [
+   318,
+   321
+  ],
+  [
+   319,
+   320
+  ],
+  [
+   320,
+   323
+  ],
+  [
+   321,
+   322
+  ],
+  [
+   121,
+   325
+  ],
+  [
+   223,
+   318
+  ],
+  [
+   323,
+   325
+  ]
+ ]
+}

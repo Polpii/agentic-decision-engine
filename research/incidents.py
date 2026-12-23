@@ -60,6 +60,8 @@ def past_incidents(
     Each epoch the operators isolate two failed nodes and restore two others. With ``policy``
     "random" both are drawn at random; with "targeted" they isolate the failed nodes with the most
     working neighbours, as one would to contain a spread, and restore two of the rest at random.
+    With "reactive" they isolate the two working nodes with the most failed neighbours, as one
+    would before an expected failure, and restore two failed nodes at random.
     """
     env, scenario = ENVIRONMENTS[config.environment], config.scenario()
     custom = config.graph is not None  # a system described by someone else: any part may fail first
@@ -91,9 +93,17 @@ def past_incidents(
                     first = down[np.argsort(-working[down], kind="stable")][:2]
                     down = np.concatenate([first, [i for i in down if i not in first]]).astype(int)
                 kinds = [ActionType.ISOLATE] * 2 + [ActionType.RESTORE] * 2
-                world.intervene(
-                    [Action(type=a, target=ids[i]) for a, i in zip(kinds, down, strict=False)]
-                )
+                if policy == "reactive":
+                    up = np.flatnonzero(world.state.failed == 0)
+                    pressure = neighbours(world.system) @ world.state.failed.astype(F32)
+                    threatened = [
+                        i for i in up[np.argsort(-pressure[up], kind="stable")] if pressure[i] > 0
+                    ]
+                    chosen = [(ActionType.ISOLATE, i) for i in threatened[:2]]
+                    chosen += [(ActionType.RESTORE, i) for i in down[:2]]
+                else:
+                    chosen = list(zip(kinds, down, strict=False))
+                world.intervene([Action(type=a, target=ids[i]) for a, i in chosen])
             out.before[k, t] = world.state.failed
             effects = world.current_effects()
             out.isolated[k, t] = effects.flow < 1

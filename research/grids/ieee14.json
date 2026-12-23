@@ -1,0 +1,158 @@
+{
+ "name": "IEEE 14-bus system",
+ "source": "MATPOWER data/case14.m (github.com/MATPOWER/matpower); topology, bus types and real demand only",
+ "buses": [
+  {
+   "bus": 1,
+   "type": "slack",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 2,
+   "type": "generator",
+   "demand_mw": 21.7
+  },
+  {
+   "bus": 3,
+   "type": "generator",
+   "demand_mw": 94.2
+  },
+  {
+   "bus": 4,
+   "type": "load",
+   "demand_mw": 47.8
+  },
+  {
+   "bus": 5,
+   "type": "load",
+   "demand_mw": 7.6
+  },
+  {
+   "bus": 6,
+   "type": "generator",
+   "demand_mw": 11.2
+  },
+  {
+   "bus": 7,
+   "type": "load",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 8,
+   "type": "generator",
+   "demand_mw": 0.0
+  },
+  {
+   "bus": 9,
+   "type": "load",
+   "demand_mw": 29.5
+  },
+  {
+   "bus": 10,
+   "type": "load",
+   "demand_mw": 9.0
+  },
+  {
+   "bus": 11,
+   "type": "load",
+   "demand_mw": 3.5
+  },
+  {
+   "bus": 12,
+   "type": "load",
+   "demand_mw": 6.1
+  },
+  {
+   "bus": 13,
+   "type": "load",
+   "demand_mw": 13.5
+  },
+  {
+   "bus": 14,
+   "type": "load",
+   "demand_mw": 14.9
+  }
+ ],
+ "lines": [
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   5
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   11
+  ],
+  [
+   6,
+   12
+  ],
+  [
+   6,
+   13
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   9,
+   14
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   13,
+   14
+  ]
+ ]
+}
