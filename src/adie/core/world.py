@@ -144,6 +144,10 @@ class World:
                 i = self.system.index[target]
                 self.state.failed[i] = 1
                 self.state.service[i] = min(self.state.service[i], self.system.failed_service[i])
+        if self.mechanism:
+            share = self.mechanism.served(self.state.failed, effects)
+            if share is not None:
+                self.state.service = (self.state.service * share).astype(F32)
         self.t += 1
         return struck
 

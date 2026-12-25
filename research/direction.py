@@ -444,7 +444,7 @@ def provenance(part: str, first: int, count: int, out: Path = OUT) -> None:
     # Fixed arguments, no outside input.
     commit = subprocess.run([git, "rev-parse", "HEAD"], capture_output=True, text=True, cwd=here)  # noqa: S603
     changed = subprocess.run(  # noqa: S603
-        [git, "status", "--porcelain", "--", "research", "src"],
+        [git, "status", "--porcelain", "--", ":/research", ":/src"],
         capture_output=True,
         text=True,
         cwd=here,

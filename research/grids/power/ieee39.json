@@ -1,0 +1,518 @@
+{
+ "name": "IEEE 39-bus New England system",
+ "source": "MATPOWER data/case39.m (github.com/MATPOWER/matpower); susceptances with taps, rateA, output and maximum output of producing units, real demand",
+ "buses": [
+  {
+   "bus": 1,
+   "demand_mw": 97.6,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 2,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 3,
+   "demand_mw": 322.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 4,
+   "demand_mw": 500.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 5,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 6,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 7,
+   "demand_mw": 233.8,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 8,
+   "demand_mw": 522.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 9,
+   "demand_mw": 6.5,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 10,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 11,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 12,
+   "demand_mw": 8.53,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 13,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 14,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 15,
+   "demand_mw": 320.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 16,
+   "demand_mw": 329.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 17,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 18,
+   "demand_mw": 158.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 19,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 20,
+   "demand_mw": 680.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 21,
+   "demand_mw": 274.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 22,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 23,
+   "demand_mw": 247.5,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 24,
+   "demand_mw": 308.6,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 25,
+   "demand_mw": 224.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 26,
+   "demand_mw": 139.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 27,
+   "demand_mw": 281.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 28,
+   "demand_mw": 206.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 29,
+   "demand_mw": 283.5,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 30,
+   "demand_mw": 0.0,
+   "output_mw": 250.0,
+   "capacity_mw": 1040.0
+  },
+  {
+   "bus": 31,
+   "demand_mw": 9.2,
+   "output_mw": 677.871,
+   "capacity_mw": 677.871
+  },
+  {
+   "bus": 32,
+   "demand_mw": 0.0,
+   "output_mw": 650.0,
+   "capacity_mw": 725.0
+  },
+  {
+   "bus": 33,
+   "demand_mw": 0.0,
+   "output_mw": 632.0,
+   "capacity_mw": 652.0
+  },
+  {
+   "bus": 34,
+   "demand_mw": 0.0,
+   "output_mw": 508.0,
+   "capacity_mw": 508.0
+  },
+  {
+   "bus": 35,
+   "demand_mw": 0.0,
+   "output_mw": 650.0,
+   "capacity_mw": 687.0
+  },
+  {
+   "bus": 36,
+   "demand_mw": 0.0,
+   "output_mw": 560.0,
+   "capacity_mw": 580.0
+  },
+  {
+   "bus": 37,
+   "demand_mw": 0.0,
+   "output_mw": 540.0,
+   "capacity_mw": 564.0
+  },
+  {
+   "bus": 38,
+   "demand_mw": 0.0,
+   "output_mw": 830.0,
+   "capacity_mw": 865.0
+  },
+  {
+   "bus": 39,
+   "demand_mw": 1104.0,
+   "output_mw": 1000.0,
+   "capacity_mw": 1100.0
+  }
+ ],
+ "lines": [
+  {
+   "from": 1,
+   "to": 2,
+   "susceptance": 24.3309,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 1,
+   "to": 39,
+   "susceptance": 40.0,
+   "rating_mw": 1000.0
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "susceptance": 66.225166,
+   "rating_mw": 500.0
+  },
+  {
+   "from": 2,
+   "to": 25,
+   "susceptance": 116.27907,
+   "rating_mw": 500.0
+  },
+  {
+   "from": 2,
+   "to": 30,
+   "susceptance": 53.901091,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "susceptance": 46.948357,
+   "rating_mw": 500.0
+  },
+  {
+   "from": 3,
+   "to": 18,
+   "susceptance": 75.18797,
+   "rating_mw": 500.0
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "susceptance": 78.125,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 4,
+   "to": 14,
+   "susceptance": 77.51938,
+   "rating_mw": 500.0
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "susceptance": 384.615385,
+   "rating_mw": 1200.0
+  },
+  {
+   "from": 5,
+   "to": 8,
+   "susceptance": 89.285714,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "susceptance": 108.695652,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "susceptance": 121.95122,
+   "rating_mw": 480.0
+  },
+  {
+   "from": 6,
+   "to": 31,
+   "susceptance": 37.383178,
+   "rating_mw": 1800.0
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "susceptance": 217.391304,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "susceptance": 27.548209,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 9,
+   "to": 39,
+   "susceptance": 40.0,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "susceptance": 232.55814,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "susceptance": 232.55814,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 10,
+   "to": 32,
+   "susceptance": 46.728972,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 11,
+   "to": 12,
+   "susceptance": 22.851397,
+   "rating_mw": 500.0
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "susceptance": 22.851397,
+   "rating_mw": 500.0
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "susceptance": 99.009901,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 14,
+   "to": 15,
+   "susceptance": 46.082949,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 15,
+   "to": 16,
+   "susceptance": 106.382979,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 16,
+   "to": 17,
+   "susceptance": 112.359551,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 16,
+   "to": 19,
+   "susceptance": 51.282051,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 16,
+   "to": 21,
+   "susceptance": 74.074074,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 16,
+   "to": 24,
+   "susceptance": 169.491525,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 17,
+   "to": 18,
+   "susceptance": 121.95122,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 17,
+   "to": 27,
+   "susceptance": 57.803468,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 19,
+   "to": 20,
+   "susceptance": 68.362045,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 19,
+   "to": 33,
+   "susceptance": 65.815453,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 20,
+   "to": 34,
+   "susceptance": 55.060015,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 21,
+   "to": 22,
+   "susceptance": 71.428571,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 22,
+   "to": 23,
+   "susceptance": 104.166667,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 22,
+   "to": 35,
+   "susceptance": 68.224458,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 23,
+   "to": 24,
+   "susceptance": 28.571429,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 23,
+   "to": 36,
+   "susceptance": 36.764706,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 25,
+   "to": 26,
+   "susceptance": 30.959752,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 25,
+   "to": 37,
+   "susceptance": 42.052145,
+   "rating_mw": 900.0
+  },
+  {
+   "from": 26,
+   "to": 27,
+   "susceptance": 68.027211,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 26,
+   "to": 28,
+   "susceptance": 21.097046,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 26,
+   "to": 29,
+   "susceptance": 16.0,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 28,
+   "to": 29,
+   "susceptance": 66.225166,
+   "rating_mw": 600.0
+  },
+  {
+   "from": 29,
+   "to": 38,
+   "susceptance": 62.539087,
+   "rating_mw": 1200.0
+  }
+ ]
+}

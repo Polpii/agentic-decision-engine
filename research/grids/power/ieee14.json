@@ -1,0 +1,212 @@
+{
+ "name": "IEEE 14-bus system",
+ "source": "MATPOWER data/case14.m (github.com/MATPOWER/matpower); susceptances with taps, rateA, output and maximum output of producing units, real demand",
+ "buses": [
+  {
+   "bus": 1,
+   "demand_mw": 0.0,
+   "output_mw": 232.4,
+   "capacity_mw": 332.4
+  },
+  {
+   "bus": 2,
+   "demand_mw": 21.7,
+   "output_mw": 40.0,
+   "capacity_mw": 140.0
+  },
+  {
+   "bus": 3,
+   "demand_mw": 94.2,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 4,
+   "demand_mw": 47.8,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 5,
+   "demand_mw": 7.6,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 6,
+   "demand_mw": 11.2,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 7,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 8,
+   "demand_mw": 0.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 9,
+   "demand_mw": 29.5,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 10,
+   "demand_mw": 9.0,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 11,
+   "demand_mw": 3.5,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 12,
+   "demand_mw": 6.1,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 13,
+   "demand_mw": 13.5,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  },
+  {
+   "bus": 14,
+   "demand_mw": 14.9,
+   "output_mw": 0.0,
+   "capacity_mw": 0.0
+  }
+ ],
+ "lines": [
+  {
+   "from": 1,
+   "to": 2,
+   "susceptance": 16.900456,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 1,
+   "to": 5,
+   "susceptance": 4.483501,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "susceptance": 5.05127,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 2,
+   "to": 4,
+   "susceptance": 5.671506,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 2,
+   "to": 5,
+   "susceptance": 5.751093,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "susceptance": 5.846927,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "susceptance": 23.747328,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 4,
+   "to": 7,
+   "susceptance": 4.889513,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 4,
+   "to": 9,
+   "susceptance": 1.8555,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "susceptance": 4.257445,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 6,
+   "to": 11,
+   "susceptance": 5.027652,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 6,
+   "to": 12,
+   "susceptance": 3.909151,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 6,
+   "to": 13,
+   "susceptance": 7.676364,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "susceptance": 5.67698,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 7,
+   "to": 9,
+   "susceptance": 9.090083,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "susceptance": 11.83432,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 9,
+   "to": 14,
+   "susceptance": 3.698498,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 10,
+   "to": 11,
+   "susceptance": 5.206435,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 12,
+   "to": 13,
+   "susceptance": 5.003002,
+   "rating_mw": 0.0
+  },
+  {
+   "from": 13,
+   "to": 14,
+   "susceptance": 2.873398,
+   "rating_mw": 0.0
+  }
+ ]
+}

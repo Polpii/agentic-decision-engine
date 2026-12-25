@@ -336,17 +336,15 @@ def learn_sentence(fit: Fit, trigger: str, matrix: np.ndarray, rounds: int = 25)
     return replace(none, **{TRIGGERS[trigger]: (c * matrix).astype(F32)})
 
 
-def search(
+def scores(
     system: CompiledSystem,
     graph: SystemGraph,
     data: Incidents,
     families: list[str],
     exclude: Callable[[str], bool] | None = None,
-) -> tuple[str, Mechanism]:
-    """The best of the language and of ``families``, or none. Same test as :func:`learn`.
-
-    ``exclude`` removes the sentences whose name it accepts, to test a smaller language.
-    """
+) -> tuple[dict[str, float], dict[str, Callable[[Fit], Mechanism]]]:
+    """Held-out log-likelihood gain over no cause of every cause of the language and of
+    ``families``, and how to fit each one."""
     half = np.arange(len(data.before)) % 2 == 0
     folds = [(data.part(half), data.part(~half)), (data.part(~half), data.part(half))]
     fits = [(Fit(system, train), Fit(system, test)) for train, test in folds]
@@ -366,8 +364,22 @@ def search(
         return total
 
     reference = held_out(None)
-    gains = {name: held_out(make) - reference for name, make in makers.items()}
+    return {name: held_out(make) - reference for name, make in makers.items()}, makers
+
+
+def search(
+    system: CompiledSystem,
+    graph: SystemGraph,
+    data: Incidents,
+    families: list[str],
+    exclude: Callable[[str], bool] | None = None,
+) -> tuple[str, Mechanism]:
+    """The best of the language and of ``families``, or none. Same test as :func:`learn`.
+
+    ``exclude`` removes the sentences whose name it accepts, to test a smaller language.
+    """
+    gains, makers = scores(system, graph, data, families, exclude)
     best = max(gains, key=lambda name: gains[name])
     if gains[best] < MIN_GAIN + np.log(len(makers)):  # many tries find something by luck
-        return "none", none
+        return "none", Mechanism.none(system.n)
     return best, makers[best](Fit(system, data))

@@ -173,6 +173,10 @@ class PlanSimulator:
                 edge_scale=self.edge_scale,
                 extra=extra,
             )
+            if self.mechanism:
+                share = self.mechanism.served(state.failed, now)
+                if share is not None:
+                    state.service = (state.service * share).astype(F32)
             risk[t], service[t] = per_sim(state.failed), per_sim(state.service)
             node += state.failed.mean(axis=(0, 2))
         self.rollouts += c * n_sims

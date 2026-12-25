@@ -50,6 +50,11 @@ class Mechanism:
             total = total + np.matmul(strikes * self.impact.astype(F32), self.members)
         return total.astype(F32)
 
+    def served(self, failed: np.ndarray, effects: Effects) -> np.ndarray | None:
+        """Share of its service that each node keeps for a cause outside the cascade, such as
+        what a power grid can still deliver. None: the cause does not limit service."""
+        return None
+
     def expected(self, belief: np.ndarray, effects: Effects) -> np.ndarray:
         """The hazard to use where only probabilities are known."""
         average = -np.log1p(-self.rate * -np.expm1(-self.impact)) / np.maximum(self.impact, 1e-9)
