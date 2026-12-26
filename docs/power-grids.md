@@ -18,7 +18,7 @@ on seeds 95200 to 95229, on committed code (be4a1ce, no uncommitted changes).
 | Overloads destroyed buses. | Overloaded lines trip, all at once. The flow is solved again until no line is overloaded, at most 30 rounds. Tripped lines close again at the next step. |
 | Ratings were set by a rule. | Ratings are rateA from the case: IEEE 24, 30 and 39, and RTS-GMLC; none had to be raised. IEEE 14 and 57 have no rateA, so each line is rated at the largest flow it carries in the intact grid or after any single line outage (N-1 secure). |
 | The IEEE 57 dispatch exceeded the units' limits. | In each island a deficit is shared by headroom up to each unit's maximum output, and a surplus is cut in proportion to output. Demand the island cannot produce is shed in proportion. |
-| Synchronous condensers were counted as generation. | They are excluded. Transformer taps are used. |
+| Synchronous condensers were counted as generation. | Units with no output in the case are excluded: the condensers, but also units that are off. Transformer taps are used. |
 | The grids were in collapse. | Two initial failures, spread × 0.25, and no topological coupling of service along lines, since the physics supplies the coupling. Doing nothing now leaves 14 to 32% of demand unserved. |
 | There was no physics-aware planner. | `informed` (called physics-aware in the paper) is the same planner, with the power flow in its simulator. |
 
@@ -85,10 +85,39 @@ simulator of a planner that knows the physics.
   - The reason: an isolated bus loses its lines, which the physics punishes and the topological
     simulator does not.
 
+## Limits found by the fifth round of reviews
+
+- **No feedback from the physics to failures.** The physics changes what buses serve, not which buses
+  fail: tripped lines close again at the next step and the spread stays topological.
+  - The topological planner does not observe the physics. It therefore takes the same actions in all
+    four conditions; its believed gain and its isolations are identical in all 180 worlds.
+  - The conditions score the same trajectories differently.
+  - The study cannot test whether errors about flows lead a planner into actions it would not
+    otherwise take.
+- **The reversal of the first study is confounded.** The regime and the physics changed together. It
+  is not known which change removed the harm.
+- **Ratings on IEEE 14 and 57 are derived, with no margin and no generator outages.** The rule is
+  fragile: losing bus 2 of IEEE 14 blacks out the grid, and losing bus 6 or 7 of IEEE 57 trips about
+  50 of its 78 lines. These two grids carry much of the result.
+- **No operator response.** Trips are instantaneous at rateA, a long-term MVA rating compared with MW
+  flows. There is no redispatch or shedding to relieve a line first.
+- **The IEEE 57 dispatch is not the case's.** Its outputs fall 322 MW short of demand, so even the
+  intact grid takes up the deficit by headroom.
+- **Units with zero output are excluded.** The rule `Pg > 0` drops the synchronous condensers, but
+  also units that are off. On RTS-GMLC, capacity is 9,076 MW against 8,550 MW of demand. Under stress
+  the intact RTS-GMLC sheds 3.5% with no failure, so the stressed condition partly measures
+  generation adequacy.
+- **Isolation de-energises a bus.** That is not controlled islanding.
+
+The natural next study would make trips persist and let overloads raise bus hazard, so that the
+physics changes what the planner observes and does.
+
 ## Reading
 
-The first study's conclusion is reversed. Errors of a topological simulator about power flows made
-planning worse than doing nothing only in the collapse regime of the withdrawn study. Out of collapse,
-the errors are pessimistic and planning keeps its value. A planner that knows the physics serves up
-to a fifth more of the demand that the topological planner leaves unserved. With six grids, that gain
-is an estimate, not a finding.
+- **No harm out of collapse.** Out of collapse, a topological planner's choices kept their value when
+  service follows a power flow, and its measured optimism about the physics was negative. With six
+  grids, none of these estimates is significant.
+- **The physics-aware planner.** A planner that knows the physics served up to a fifth more of the
+  demand left unserved. With six grids, that gain is an estimate, not a finding.
+- **What this does not show.** Because the physics does not feed back into failures, it does not show
+  that errors about flows are harmless. It also does not explain why the withdrawn study found harm.

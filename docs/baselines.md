@@ -43,7 +43,7 @@ six systems.
 | none, reactive | 0 | +0.053 | +0.001 | +0.002 | +0.018 | +0.003 | +0.051 |
 
 - **Averaged and gate.** Both stay within 0.002 of the search in every variant, and every difference
-  from it has p ≥ 0.10. The search's choice usually dominates the plausible causes, so mixing in the
+  from it has p ≥ 0.08 (the smallest, gate with the overload on every neighbour and reactive operators, p = 0.080). The search's choice usually dominates the plausible causes, so mixing in the
   others changes little.
 - **Union.** It matches the search when a cause is hidden. It pays for its pessimism when none is:
   +0.017 ± 0.011 against the search (p = 0.013), with 7.0 isolations per mission against 6.4.

@@ -29,9 +29,11 @@ doing nothing, and whether past incidents can repair them. The performance-diffe
 exact account: a closed-loop planner loses to doing nothing exactly when the simulator's optimism about
 the plans it executes exceeds the gain it believes in. In an open testbed we measure every term of
 this account with a twin of the true world, and split the optimism into the parts due to a hidden
-mechanism, the map and the belief about the state. On eight systems the account closes to within
-$0.007$ of mission loss, and the one error that made planning worse than doing nothing, an overload
-that the planner's own isolations cause, is the one whose optimism exceeded the believed gain. A
+mechanism, the map and the belief about the state. Since the identity holds by construction, its
+measurement checks the twin; on eight systems the twin matched the observed harm (pooled residual
+$0.007 \pm 0.009$, noisy on single worlds), and attributed the one error that made planning worse
+than doing nothing, an overload that the planner's own isolations cause, to the hidden mechanism
+rather than to the map or the belief. A
 pre-registered study on 29 systems met two of four marks: errors classed in advance as discouraging
 action never made planning worse than doing nothing on average, but isolation, the action these
 errors concern, mattered on only three systems. On six public grids where it matters, a held-out
@@ -40,8 +42,9 @@ language contained the trigger, and not otherwise; on new worlds its advantage o
 isolation held with one of two operator policies, and simple remedies (averaging plausible causes,
 pessimistic gating) did as well and no better. Three studies added after reviews, including a
 quasi-static power flow with line trips, were not registered in advance; in the power-flow world the
-topological planner did not do worse than nothing, because its simulator was pessimistic about the
-physics, as the account requires. Code, dated plans and every result, failed marks included, are
+topological planner did not do worse than nothing on average, and its measured optimism about the
+physics was negative, though with six grids neither estimate is significant, and that world's physics
+changes what is served but not what fails. Code, dated plans and every result, failed marks included, are
 public.
 \end{abstract}
 
@@ -295,7 +298,7 @@ Table~\ref{tab:arms} lists the arms and measures of all studies.
   \centering
   \caption{Every claim of the abstract, the study behind it and its status. Registered: arms, measures
   and marks in a dated public plan before the deciding run. Intervals are 95\%, over systems unless
-  stated; $p$ two-sided.}
+  stated; $p$ two-sided unless marked one-sided.}
   \label{tab:claims}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
@@ -303,15 +306,15 @@ Table~\ref{tab:arms} lists the arms and measures of all studies.
     \toprule
     Claim & Where & Registered & Result \\
     \midrule
-    A missing \emph{rebound} makes planning worse than doing nothing & \S\ref{sec:cost}, \S\ref{sec:general} & yes & $+0.063 \pm 0.022$ over worlds; $\pm 0.250$ over the three systems; one system carries it \\
+    A missing \emph{rebound} makes planning worse than doing nothing & \S\ref{sec:cost}, \S\ref{sec:general} & yes & $+0.063 \pm 0.022$ over worlds; not at the system unit ($\pm 0.250$ over three systems, $-0.008$ to $0.197$ over five); one system carries it \\
     Errors that discourage acting never make planning worse than nothing on average (mark 1) & \S\ref{sec:direction} & yes & met, 29 systems; for a phantom \emph{rebound} close to true by construction \\
     Regret larger when the error flatters acting (mark 2) & \S\ref{sec:direction} & yes & not met \\
     Harm follows optimism more than error size (mark 3) & \S\ref{sec:direction} & yes & met; nothing beyond the true gain (partial $\rho = -0.13$) \\
     A missing \emph{rebound} hurts across 29 systems (mark 4) & \S\ref{sec:direction} & yes & not met, $+0.013 \pm 0.018$ \\
-    The exact account closes & \S\ref{sec:account} & no & residual $+0.007 \pm 0.009$, eight systems \\
+    The exact account closes & \S\ref{sec:account} & no & identity check: pooled residual $+0.007 \pm 0.009$, eight systems; per condition up to $+0.014 \pm 0.016$; no margin fixed \\
     Harm where the optimism exceeds the believed gain & \S\ref{sec:account} & no & only for a missing \emph{rebound}: $0.164$ against $0.066$, harm $+0.095 \pm 0.051$ \\
     The search recovers half the loss with the cause outside its language & \S\ref{sec:search} & yes & met, 80\% [70, 88] \\
-    The search beats never isolating when only generators are overloaded & \S\ref{sec:search} & yes & met for both operator policies (Holm $p = 0.047$); on new worlds $p = 0.10$ (random) and $0.010$ (reactive), not registered \\
+    The search beats never isolating when only generators are overloaded & \S\ref{sec:search} & yes & met for both operator policies: registered one-sided $t$, Holm $p = 0.021$ and $0.016$; exact one-sided sign-flip $p = 1/64$, Holm $0.047$; on new worlds two-sided $p = 0.10$ (random) and $0.010$ (reactive), not registered \\
     \ldots{} and when the trigger is outside its language & \S\ref{sec:search} & yes & not met \\
     Simple remedies match the search & \S\ref{sec:remedies} & no & averaged and gate within $0.002$ of the search everywhere; union and rule worse in some variants \\
     A topological planner does not do worse than nothing under a power flow & \S\ref{sec:physics} & no & $-0.017$ to $-0.034$, no test significant after Holm; optimism negative \\
@@ -672,8 +675,10 @@ search beat never isolating by $0.018 \pm 0.014$ with random operators and $0.02
 ones, keeping 67\% and 83\% of the value of isolating and isolating as often as the reference planner.
 The two variants share their worlds and their hidden overload and differ only in the incidents, so
 they are one finding under two policies of the past operators, not two, and a thin one: the search beat
-never isolating on all six systems in both, which an exact sign-flip test puts at $p = 1/64$, the
-smallest six systems allow, or $0.047$ after Holm correction. The exact sentence was chosen in only 47\%
+never isolating on all six systems in both. The registered test, a one-sided $t$ test over systems,
+gives Holm-corrected $p = 0.021$ and $0.016$; an exact one-sided sign-flip test, added after the
+reviews because six systems strain the $t$ test, gives $p = 1/64$, the smallest six systems allow, or
+$0.047$ after Holm correction, and two-sided it would not pass. The exact sentence was chosen in only 47\%
 and 38\% of the worlds; in most of the others the search chose another sentence ending at a generator
 (84\% and 92\% in all). It learned to restrict isolation near generators rather than the precise
 trigger.
@@ -721,7 +726,7 @@ the plausible causes with a positive gain, a robust check in the spirit of safe 
 answer to three of the variants.
 
 No remedy did better than the search (Table~\ref{tab:remedies}). Averaging and gating stayed within
-$0.002$ of the search in every variant, and none of their differences from it had $p < 0.1$: on these
+$0.002$ of the search in every variant, and every difference from it had $p \ge 0.08$: on these
 worlds the search's choice is usually the dominant plausible cause, so mixing in the others changes
 little. Union planning was as good where a cause was hidden and paid for its pessimism where none was
 ($+0.017 \pm 0.011$ against the search, $p = 0.013$), isolating more. The hand-written rule was the
@@ -769,7 +774,9 @@ that knows the physics would gain. It replaces a first power-flow study that the
 
 \paragraph{Design.} The six grids of Section~\ref{sec:search} receive their MATPOWER
 data~\cite{zimmerman2011matpower}: reactances and transformer taps, demand, generator outputs and
-limits (synchronous condensers are not counted as generation). A bus that has failed or is isolated
+limits. Units with no output in the case, which include the synchronous condensers but also units
+that are off, are not counted as generation; in IEEE 57 the case's outputs fall 322~MW short of demand,
+so even the intact grid takes up the deficit by headroom, and its dispatch is not the case's. A bus that has failed or is isolated
 leaves the network with its lines, demand and generation. In each island, units keep their output;
 a deficit is shared in proportion to each unit's headroom up to its limit, a surplus cut in proportion
 to output, and demand the island cannot produce is shed in proportion. A DC power flow gives the line
@@ -777,9 +784,17 @@ flows; lines above their rating trip together and the flow is solved again until
 a quasi-static cascade, and tripped lines close again at the next step. Ratings are the case's rateA
 (IEEE 24, 30, 39 and the RTS-GMLC; no line exceeds it in the intact grid); IEEE 14 and 57 have none, and
 each of their lines is rated at the largest flow it carries in the intact grid or after any single
-line outage, so that the intact grid is secure against one line outage. Each bus serves the share of
+line outage, with no margin and no generator outages, a fragile rule: losing bus 2 of IEEE 14
+blacks out that grid. Trips are instantaneous at the rating, with no redispatch or shedding to relieve
+a line first. Each bus serves the share of
 its demand that its island delivers, and that share multiplies its service in the world, so demand not
-served enters the mission loss through service. Losing one bus sheds from 2\% (RTS-GMLC) to 28\%
+served enters the mission loss through service. The physics changes what buses serve, not which
+buses fail: tripped lines close again at the next step and the spread stays topological. The
+topological planner, which does not observe the physics, therefore sees the same things and takes the
+same actions in all four conditions, and the conditions score the same trajectories differently. The
+study asks what a topological planner's choices are worth when service follows a power flow, and what
+a planner that knows the flow would choose instead; it cannot test whether errors about flows lead a
+planner into actions it would not otherwise take. Losing one bus sheds from 2\% (RTS-GMLC) to 28\%
 (IEEE 14) of demand on average.
 
 Four conditions share the same worlds: \emph{topological}, the earlier dynamics, as a control;
@@ -798,8 +813,10 @@ same planner whose simulator runs the power flow of the true world. With six gri
 estimates, not findings. The topological planner beat doing nothing on average in every condition, by
 $0.017$ to $0.034$ of mission loss and 5 to 9 points of demand served, with wide intervals: the gain is
 large on IEEE 14 ($0.08$ to $0.15$ of loss, 17 to 32 points), small elsewhere, and slightly negative
-on the RTS-GMLC ($+0.002$ to $+0.003$, already in the topological control). The account says why
-planning did not lose. With the physics the planner's optimism is \emph{negative}, $-0.017$ to
+on the RTS-GMLC ($+0.002$ to $+0.003$, already in the topological control). Without IEEE 14 every
+estimate keeps its sign and shrinks: $-0.007$ to $-0.013$ of loss, 3.6 to 4.6 points of demand. The
+account is consistent with planning not losing. With the physics the planner's optimism is
+\emph{negative} on average, though every interval includes zero, $-0.017$ to
 $-0.026$, and its part due to the physics is $-0.009$ to $-0.017$: the topological simulator
 undervalues the plans it picks, because protecting a bus also protects the demand its loss would
 island. Pessimistic errors cannot make planning worse than doing nothing while the planner believes
@@ -896,11 +913,16 @@ search plays the structural role without a model, as a baseline that such work c
 
 All decision worlds are simulated; only the outage records are real. The exact account needs the true
 world, which a real operator does not have; its twin resets service and buffers and so is close to
-exact, not exact, and it values the plans executed, not every candidate. One planner, greedy Monte
+exact, not exact, and it values the plans executed, not every candidate. Its split of the optimism
+swaps the parts in one order (mechanism, then map, then state); another order, or a Shapley split,
+could share the small map and state parts differently. We give no estimator of the optimism that does
+without the twin, so the account explains harm in the testbed but is not yet a tool. One planner, greedy Monte
 Carlo, is accounted for. On the grids, the parameters other than the electrical ones are drawn once
 per grid and the spread besides the power flow is topological; the power flow is DC and quasi-static,
-an isolated bus loses all its lines, and operators switch lines and redispatch rather than isolate
-buses. With six grids, no comparison of Section~\ref{sec:physics} survives correction. The strengths of
+an isolated bus is de-energised with all its lines, which is not controlled islanding, and
+operators switch lines, redispatch and shed load to protect lines rather than isolate buses. The
+physics does not feed back into failures, so it cannot change the topological planner's actions, and
+the ratings of IEEE 14 and 57 are derived ones with no margin. With six grids, no comparison of Section~\ref{sec:physics} survives correction. The strengths of
 \emph{rebound} are large and set by hand. Incident timelines are complete and exact. The search's
 language contains \emph{rebound} exactly; the causes outside it were not repaired well, and the
 remedies of Section~\ref{sec:remedies} are simple versions of their families. The direction of each
@@ -917,11 +939,13 @@ broken for every study before them.
 
 Planning against a wrong simulator does worse than doing nothing exactly when the simulator's optimism
 about the executed plans exceeds the gain the planner believes in. Measured with a twin of the true
-world, this account closes in our testbed, and it explains each of our main results: the overload that
-a planner's own isolations cause is the one error whose optimism outweighed the believed gain; errors
-that discourage acting cost value but did not make planning worse than doing nothing; and a
-topological planner facing a power flow was pessimistic rather than optimistic, and did not lose to
-doing nothing, while a planner that knows the physics served more demand. Where isolating matters, a
+world, the identity is an accounting check rather than a test, but its parts are informative: the
+overload that a planner's own isolations cause is the one error whose optimism, due to the hidden
+mechanism and not to the noisy map or belief, outweighed the believed gain; errors that discourage
+acting cost value but did not make planning worse than doing nothing; and a topological planner facing
+a power flow was, in our estimates, pessimistic rather than optimistic and did not lose to doing
+nothing, while a planner that knows the physics served more demand, by amounts that six grids cannot
+confirm. Where isolating matters, a
 likelihood search over readable causes learned which isolations are dangerous when its language could
 say what triggers them, and simple averaging or gating over plausible causes did no better. The
 practical reading is modest: ask of a simulator not how wrong it is but whether its errors favour the
@@ -1031,7 +1055,9 @@ dispatch of IEEE 57 exceeded the units' limits. Its support for the bound, posit
 And in demand not served, the outcome a grid operator would read, the topological planner beat doing
 nothing in all 18 cells of grid and setting, including those where it lost in mission loss.
 Section~\ref{sec:physics} repeats the question with line trips, the cases' ratings and limits, a regime
-out of collapse and a planner that knows the physics; its conclusion is the opposite. The withdrawn
+out of collapse and a planner that knows the physics, and finds no harm. Since the regime and the
+physics changed together, and the new physics feeds back into service but not into failures, it does
+not show which change removed the harm. The withdrawn
 study's code and results remain in the repository (\texttt{research/physical\_grids.py},
 \texttt{docs/physical-grids.md}).
 

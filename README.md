@@ -142,8 +142,9 @@ simulated world causes of failure that the planner does not know.
 - Averaging over plausible causes or gating plans against them did as well as the search, and no
   better ([docs/baselines.md](docs/baselines.md), not registered in advance).
 - In a world with a quasi-static DC power flow, islanding and line trips, the topological planner did
-  not do worse than nothing: its simulator was pessimistic about the physics. A planner that knows the
-  physics served up to a fifth more of the unserved demand, not significant over six grids
+  not do worse than nothing, and its simulator was, in estimate, pessimistic about the physics. A
+  planner that knows the physics served up to a fifth more of the unserved demand. Neither result is
+  significant over six grids, and that world's physics changes what is served, not what fails
   ([docs/power-grids.md](docs/power-grids.md), not registered in advance). A first, flawed power-flow
   study is withdrawn ([docs/physical-grids.md](docs/physical-grids.md)).
 
