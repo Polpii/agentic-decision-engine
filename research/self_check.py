@@ -341,7 +341,8 @@ def read(part: str) -> list[dict[str, object]]:
 def main(part: str) -> None:
     first, count = SEEDS[part]
     jobs = [(s, first + i) for i in range(count) for s in SYSTEMS]
-    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) * 5 // 8)) as pool:
+    workers = int(os.environ.get("ADIE_WORKERS", max(1, (os.cpu_count() or 2) * 5 // 8)))
+    with ProcessPoolExecutor(workers) as pool:  # fewer workers where memory is short
         rows = [r for batch in pool.map(run, jobs, chunksize=1) for r in batch]
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / f"{part}.csv").open("w", newline="", encoding="utf-8") as f:
