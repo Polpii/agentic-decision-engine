@@ -1,4 +1,4 @@
-\begin{thebibliography}{57}
+\begin{thebibliography}{61}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -117,6 +117,13 @@ Shibo Hao, Yi~Gu, Haodi Ma, et~al.
 \newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
   Natural Language Processing}, 2023.
 
+\bibitem[Harrison and March(1984)]{harrison1984decision}
+J.~Richard Harrison and James~G. March.
+\newblock Decision making and postdecision surprises.
+\newblock \emph{Administrative Science Quarterly}, 29\penalty0 (1):\penalty0
+  26--42, 1984.
+\newblock \doi{10.2307/2393078}.
+
 \bibitem[Hines et~al.(2010)Hines, Cotilla-Sanchez, and
   Blumsack]{hines2010topological}
 Paul Hines, Eduardo Cotilla-Sanchez, and Seth Blumsack.
@@ -160,6 +167,12 @@ Nan Jiang, Alex Kulesza, Satinder Singh, and Richard Lewis.
 \newblock The dependence of effective planning horizon on model accuracy.
 \newblock In \emph{Proceedings of the International Conference on Autonomous
   Agents and Multiagent Systems}, 2015.
+
+\bibitem[Kakade and Langford(2002)]{kakade2002approximately}
+Sham Kakade and John Langford.
+\newblock Approximately optimal approximate reinforcement learning.
+\newblock In \emph{Proceedings of the 19th International Conference on Machine
+  Learning}, pages 267--274. Morgan Kaufmann, 2002.
 
 \bibitem[Kambhampati et~al.(2024)Kambhampati, Valmeekam, Guan,
   et~al.]{kambhampati2024llms}
@@ -233,6 +246,12 @@ Arnab Nilim and Laurent El~Ghaoui.
   transition matrices.
 \newblock \emph{Operations Research}, 53\penalty0 (5):\penalty0 780--798, 2005.
 
+\bibitem[Pastor-Satorras and Vespignani(2002)]{pastorsatorras2002immunization}
+Romualdo Pastor-Satorras and Alessandro Vespignani.
+\newblock Immunization of complex networks.
+\newblock \emph{Physical Review E}, 65:\penalty0 036104, 2002.
+\newblock \doi{10.1103/PhysRevE.65.036104}.
+
 \bibitem[Perdomo et~al.(2020)Perdomo, Zrnic, Mendler-D{\"u}nner, and
   Hardt]{perdomo2020performative}
 Juan Perdomo, Tijana Zrnic, Celestine Mendler-D{\"u}nner, and Moritz Hardt.
@@ -300,6 +319,15 @@ Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, and
   simulation to the real world.
 \newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
   Systems (IROS)}, pages 23--30, 2017.
+
+\bibitem[Tong et~al.(2012)Tong, Prakash, Eliassi-Rad, Faloutsos, and
+  Faloutsos]{tong2012gelling}
+Hanghang Tong, B.~Aditya Prakash, Tina Eliassi-Rad, Michalis Faloutsos, and
+  Christos Faloutsos.
+\newblock Gelling, and melting, large graphs by edge manipulation.
+\newblock In \emph{Proceedings of the 21st ACM International Conference on
+  Information and Knowledge Management}, pages 245--254, 2012.
+\newblock \doi{10.1145/2396761.2396795}.
 
 \bibitem[Wang et~al.(2026)Wang, Fan, and Huang]{wang2026drpe}
 Linhao Wang, Yiyan Fan, and Dongjin Huang.

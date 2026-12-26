@@ -1,4 +1,20 @@
-# A world with power flows (not registered in advance)
+# A world with power flows (not registered in advance) — WITHDRAWN
+
+> **Withdrawn on 2026-12-26 and superseded by [`power-grids.md`](power-grids.md).** The fourth round of
+> reviews found this study flawed, and its main conclusion did not survive a corrected world:
+>
+> - the grids were in near-total collapse even without physics (doing nothing left 61 to 74% of
+>   demand unserved);
+> - overloads destroyed buses instead of tripping lines;
+> - ratings were set by a rule although the cases carry rateA;
+> - synchronous condensers were counted as generation, and the dispatch of IEEE 57 exceeded the
+>   units' limits;
+> - "positive audited optimism in 101 of 104 losing worlds" matched the base rate (positive in 97% of
+>   all worlds);
+> - in demand not served, the topological planner beat doing nothing in all 18 cells.
+>
+> The text below is kept unchanged as the record of what was run.
+
 
 Date: 2026-12-24. Asked for by the third round of reviews: do the findings survive a true world in
 which the overload that follows the loss or isolation of a bus is set by how power flows

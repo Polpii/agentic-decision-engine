@@ -85,3 +85,17 @@ These were made on development seeds and are recorded because they shape the res
   strategies, all conditions, seeds ending in 3) gave identical losses.
 - 2026-12-19: a follow-up measured what a better reasoner or more information could add. See
   [value-study.md](value-study.md).
+- 2026-12-25: the provenance record that every research script writes next to its results
+  (`provenance` in `research/direction.py`) has an `uncommitted_changes` flag. The flag ran
+  `git status` on the paths `research` and `src` from inside `research/`, so git looked at
+  `research/research` and `research/src`, which do not exist. The flag was therefore always false. It
+  is false, for example, in `results/physical-grids/pilot.json`, although that pilot ran on uncommitted
+  code. The paths are now given from the top of the repository (`:/research`, `:/src`). Result files
+  written before this fix record the right commit, but their flag carries no information.
+- 2026-12-26: the first power-flow study ([physical-grids.md](physical-grids.md)) is withdrawn after
+  the fourth round of reviews, and superseded by [power-grids.md](power-grids.md), whose conclusion
+  is the opposite. Three studies added after the third round, [decomposition.md](decomposition.md),
+  [baselines.md](baselines.md) and [power-grids.md](power-grids.md), were not registered in advance.
+  Their evaluations ran on commit be4a1ce with the fixed provenance check. The rerun of the
+  decomposition evaluation on that commit gave the same file, byte for byte, as its first run on
+  891de6e.

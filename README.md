@@ -26,7 +26,7 @@ nothing else used. Negative results are reported as plainly as positive ones.
 | Do hybrid agentic systems decide better than classical search? | **No.** The hybrid matches greedy Monte Carlo (−0.0008, 95% CI −0.0030 to +0.0014) and costs more. Tools matter more than the number of agents. | [3,600 missions](#result-of-the-main-study) |
 | Would a better model help? | **Barely.** Near-ideal inference gains 0.007 ± 0.011. A perfect reader of incident reports gains about 0.004. | [Value study](docs/value-study.md) |
 | What if the simulator misses a cause? | **Planning can become worse than doing nothing**, in all nine replicated conditions, and a systematic search fixes most of it **without a language model**. | [Figure below](#what-if-the-simulator-is-wrong) |
-| Which simulator errors make planning worse than doing nothing? | **Those that flatter the chosen plans, as a known bound requires.** On 29 systems, errors that discourage acting never did on average; a phantom set of links did on 26. Two of four marks met, and the error that motivated the work did not hurt on average. | [Direction study](docs/direction.md) |
+| Which simulator errors make planning worse than doing nothing? | **Those whose optimism about the chosen plans exceeds the gain the planner believes in**, an exact account that closes within 0.007 on eight systems. On 29 systems, errors that discourage acting never did on average; two of four marks met. | [Direction study](docs/direction.md), [exact account](docs/decomposition.md) |
 | Do real failures pair beyond the nearest substation? | **Yes, often.** In 20,566 public power-grid outages, 42% of the pairs one minute to one hour apart, beyond chance, are three or more lines apart. Weather and power flow can both explain it. | [Real outages](docs/wrong-simulator.md) |
 | Do hidden causes written blind by other agents leave room for an AI reader? | **No.** Knowing them exactly gains only 0.0008 (95% CI −0.0027 to +0.0043), and a search that learns them from 20 incidents does worse than ignoring them. | [24 blind systems](docs/meaningful-causes.md) |
 | Can a search find worse attacks with fewer simulations? | **Yes, modestly.** It beats greedy, the two best singles and random pairs, using about 7% fewer simulations. | [Attacker study](docs/attacker.md) |
@@ -135,10 +135,17 @@ simulated world causes of failure that the planner does not know.
   and beat a planner that never isolates, also with operators who isolate in reaction to coming
   failures; it did not when the trigger of the overload lay outside its language
   ([docs/isolation-repair.md](docs/isolation-repair.md), 2 of 3 marks met).
-- With the overloads of a DC power flow added to the true world of the same grids (not registered in
-  advance), the topological planner still beat doing nothing on average but lost most of its value,
-  did worse than nothing on the three largest grids at the stronger setting, and the search could not
-  repair it ([docs/physical-grids.md](docs/physical-grids.md)).
+- An exact account (the performance-difference lemma, measured with a twin of the true world) closes
+  on eight systems to within 0.007 of mission loss: planning lost to doing nothing only where the
+  simulator's optimism about the chosen plans exceeded the gain it believed in
+  ([docs/decomposition.md](docs/decomposition.md), not registered in advance).
+- Averaging over plausible causes or gating plans against them did as well as the search, and no
+  better ([docs/baselines.md](docs/baselines.md), not registered in advance).
+- In a world with a quasi-static DC power flow, islanding and line trips, the topological planner did
+  not do worse than nothing: its simulator was pessimistic about the physics. A planner that knows the
+  physics served up to a fifth more of the unserved demand, not significant over six grids
+  ([docs/power-grids.md](docs/power-grids.md), not registered in advance). A first, flawed power-flow
+  study is withdrawn ([docs/physical-grids.md](docs/physical-grids.md)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">

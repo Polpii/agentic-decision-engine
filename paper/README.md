@@ -1,7 +1,8 @@
 # Paper
 
-*Search Before Models: What Language Agents Add to Decisions About Cascading Failures.* A short
-preprint that gathers the six studies of this repository. Every number comes from the committed
+*When Does a Misspecified Simulator Make Planning Worse Than Doing Nothing?* A preprint that gathers
+the studies of this repository on wrong simulators, registered and not, with a table of every claim
+and its status. Every number comes from the committed
 files in [`results/`](../results) and the plans in [`docs/`](../docs).
 
 ## Build
