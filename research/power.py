@@ -22,6 +22,11 @@ physics, in its simulator (:meth:`adie.core.mechanism.Mechanism.served`). The pl
 earlier studies, which do not know it, believe that an isolated bus keeps part of its service.
 
 ``load`` scales demand and the output of the case together, to stress the grid.
+
+``feedback`` (the third power-flow world, research/feedback_grids.py) lets the physics cause
+failures: during a step, every line that the cascade trips adds ``feedback`` to the hazard of each
+bus at its ends that is still in the network, as damage from the fault and the misoperation of
+protection. Without it, the physics changes what buses serve but never which buses fail.
 """
 
 from __future__ import annotations
@@ -132,20 +137,32 @@ def grid(key: str, ids: tuple[str, ...]) -> Grid:
     return g
 
 
+CACHE = 200_000  # cascades kept per world, by the set of buses out
+
+
 @dataclass
 class Power:
-    """The interface of a hidden cause, plus :meth:`served`. Adds no hazard of failure."""
+    """The interface of a hidden cause, plus :meth:`served`. Adds hazard only with feedback."""
 
     grid: Grid
     trips: bool = True
     load: float = 1.0
+    feedback: float = 0.0
     #: Share of demand not served and lines tripped, at each call on a single state (the world's).
     shed: list[float] = field(default_factory=list)
     tripped: list[int] = field(default_factory=list)
+    _memo: dict[bytes, tuple[np.ndarray, np.ndarray]] = field(default_factory=dict, repr=False)
 
     @classmethod
-    def of(cls, key: str, system: CompiledSystem, trips: bool = True, load: float = 1.0) -> Power:
-        return cls(grid(key, tuple(system.ids)), trips, load)
+    def of(
+        cls,
+        key: str,
+        system: CompiledSystem,
+        trips: bool = True,
+        load: float = 1.0,
+        feedback: float = 0.0,
+    ) -> Power:
+        return cls(grid(key, tuple(system.ids)), trips, load, feedback)
 
     groups = 0
 
@@ -156,25 +173,52 @@ class Power:
         return np.zeros(uniforms.shape, F32)
 
     def hazard(self, failed: np.ndarray, effects: Effects, strikes: np.ndarray) -> np.ndarray:
-        return np.zeros(np.broadcast_shapes(failed.shape, effects.flow.shape), F32)
+        shape = np.broadcast_shapes(failed.shape, effects.flow.shape)
+        if not self.feedback:
+            return np.zeros(shape, F32)
+        _, tripped, out = self._outcome(failed, effects, shape)
+        ends = tripped.astype(F32) @ np.abs(self.grid.incidence).astype(F32)  # trips at each bus
+        return (F32(self.feedback) * ends * ~out).astype(F32)
 
     def expected(self, belief: np.ndarray, effects: Effects) -> np.ndarray:
-        return np.zeros(np.broadcast_shapes(belief.shape, effects.flow.shape), F32)
+        return self.hazard((belief > 0.5).astype(F32), effects, np.zeros(0, F32))
 
     def served(self, failed: np.ndarray, effects: Effects) -> np.ndarray:
         shape = np.broadcast_shapes(failed.shape, effects.flow.shape)
+        share, tripped, _ = self._outcome(failed, effects, shape)
+        if len(shape) == 1:
+            demand = self.grid.demand
+            self.shed.append(float(1 - share @ demand / demand.sum()))
+            self.tripped.append(int(tripped.sum()))
+        return share.astype(F32)
+
+    def _outcome(
+        self, failed: np.ndarray, effects: Effects, shape: tuple[int, ...]
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Served share of each bus, lines tripped and buses out, in the shape of the states."""
         out = (np.broadcast_to(failed, shape) > 0) | (np.broadcast_to(effects.flow, shape) < 1)
         flat = out.reshape(-1, shape[-1])
         unique, inverse = np.unique(flat, axis=0, return_inverse=True)
-        share, trips = self.cascade(unique)
-        if len(shape) == 1:
-            demand = self.grid.demand
-            self.shed.append(float(1 - share[0] @ demand / demand.sum()))
-            self.tripped.append(int(trips[0]))
-        return share[inverse.ravel()].reshape(shape).astype(F32)
+        keys = [np.packbits(row).tobytes() for row in unique]
+        todo = [k for k, key in enumerate(keys) if key not in self._memo]
+        if len(self._memo) + len(todo) > CACHE:
+            self._memo.clear()
+            todo = list(range(len(keys)))
+        if todo:
+            share, tripped = self.cascade(unique[todo])
+            for row, k in enumerate(todo):
+                self._memo[keys[k]] = (share[row], tripped[row])
+        share = np.stack([self._memo[key][0] for key in keys])[inverse.ravel()]
+        tripped = np.stack([self._memo[key][1] for key in keys])[inverse.ravel()]
+        lines = len(self.grid.ends)
+        return (
+            share.reshape(shape),
+            tripped.reshape((*shape[:-1], lines)),
+            out,
+        )
 
     def cascade(self, out: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        """Served share of each bus after the cascade of trips, and the lines tripped."""
+        """Served share of each bus after the cascade of trips, and which lines tripped."""
         g = self.grid
         open_ = np.zeros((len(out), len(g.ends)), bool)
         for _ in range(ROUNDS):
@@ -183,4 +227,4 @@ class Power:
             if not self.trips or not over.any():
                 break
             open_ |= over
-        return served, open_.sum(axis=1)
+        return served, open_
