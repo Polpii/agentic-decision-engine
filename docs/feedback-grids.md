@@ -53,10 +53,15 @@ uncommitted changes).
 
 - **The physics changes the actions.** Isolations differ from those of the cascade without feedback in
   16% (κ = 0.05) and 23% (κ = 0.2) of worlds. The planner isolates 0.6 to 0.7 buses per mission.
-- **No harm.** Naive minus nothing is negative in every condition. On single grids the worst is +0.007
-  (IEEE 24, topological; IEEE 57, strong feedback).
-- **Pessimism.** The twin finds the naive planner pessimistic about its plans in every condition, and
-  the part due to the physics alone is negative: with the flows, the same plans are worth more.
+- **No harm detected, little exposure.** Naive minus nothing is negative in every condition, but its
+  intervals reach +0.034 and +0.028 with feedback, and the negative means come from IEEE 14. Without
+  IEEE 14 (computed after the run), −0.004 ± 0.009 and −0.000 ± 0.008 with feedback. On single grids
+  the worst is +0.007. The planner isolates in 44 to 46% of worlds, almost never on RTS-GMLC.
+- **Recurring feedback.** Tripped lines close again at the next step and the cascade is recomputed from
+  the buses then out, so a line kept overloaded adds κ at every step.
+- **Estimated pessimism.** The twin's estimate of the naive planner's optimism is negative in every
+  condition, and so is the part due to the physics alone, but every interval includes zero. Without
+  IEEE 14 the physics part is −0.002 ± 0.010 and +0.001 ± 0.014.
 - **Value forgone.** The informed planner serves more demand than the naive one on every grid in every
   physical condition (18 of 18). With feedback the naive planner secures about half the demand the
   informed one secures (8.2 of 15.7 points at κ = 0.05, 7.0 of 14.6 at κ = 0.2).
@@ -75,15 +80,17 @@ uncommitted changes).
 
 ## Reading
 
-- **The physics produced both kinds of error, and the net one discourages acting.** Isolating a bus
-  removes its lines and pushes flow onto others, the shape of *rebound*, and never isolating was
-  slightly better than naive. But the planner undervalues the rest of its plans more, because it does
-  not see the trips that inaction lets happen. Its net optimism is negative, and as the account predicts
-  for such errors, the cost was value forgone, not harm.
-- **The self-check was right to stay quiet.** Where the planner's errors concern inaction, the check
-  has nothing to see, and the losses of single worlds are mostly the noise of one sampled mission.
-- **What this does not show.** That errors about flows cannot be harmful on other grids, under other
-  operating points or with controlled islanding. The feedback is a modelling choice with one parameter.
+- **Knowing the flows is worth demand; ignoring them did no detectable harm.** The robust result is
+  that the physics-aware planner serves more demand on every grid. The naive planner was not
+  detectably worse than doing nothing, but it isolated rarely, so the route to harm that the physics
+  opens (isolating removes lines and pushes flow onto others; never isolating was slightly better than
+  naive) was little exercised.
+- **The net optimism is estimated negative, not established.** Its sign rests mainly on IEEE 14.
+- **The self-check stayed quiet.** The action-triggered error here was small, and the losses of single
+  worlds are mostly the noise of one sampled mission.
+- **What this does not show.** That errors about flows cannot be harmful with more isolation, on other
+  grids, at tighter operating points, with AC physics or with controlled islanding. The feedback is a
+  modelling choice with one parameter.
 
 ## Limits
 

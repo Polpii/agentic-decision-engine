@@ -148,14 +148,14 @@ simulated world causes of failure that the planner does not know.
   ([docs/power-grids.md](docs/power-grids.md), not registered in advance). A first, flawed power-flow
   study is withdrawn ([docs/physical-grids.md](docs/physical-grids.md)).
 - When line trips damage the buses they connect, so that the physics changes what fails and what the
-  planner does, the topological planner was still never worse than doing nothing. It was pessimistic,
-  and a planner that knows the flows served more demand on every grid, about twice as much extra
+  planner does, the topological planner was not detectably worse than doing nothing, but it isolated
+  rarely. A planner that knows the flows served more demand on every grid, about twice as much extra
   demand with feedback; no comparison survives correction over six grids
   ([docs/feedback-grids.md](docs/feedback-grids.md), not registered in advance).
 - A self-check that compares the planner's forecasts with what follows each decision, where its plan
-  acts against where it does not, needs no twin. It rose only for the error that made planning worse
-  than doing nothing, and it is blind, as the account predicts, to errors about what would happen
-  without acting. Stopping isolation when it fired cut a third of that harm, too late to avoid it
+  acts against where it does not, needs no twin. It moved mainly for the self-inflicted overload, but
+  tracked optimism no better than the plain forecast error, and it is blind, as the account predicts, to errors about what would happen
+  without acting. Stopping isolation when it fired lowered that harm, not significantly, and too late to avoid it
   ([docs/self-check.md](docs/self-check.md), not registered in advance).
 
 <picture>

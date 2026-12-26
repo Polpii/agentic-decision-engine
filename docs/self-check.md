@@ -67,23 +67,32 @@ mission loss. That threshold was fixed before the development seeds and not chan
 - **The forecasts are wrong almost everywhere.** The residual is positive in every condition with a
   missing cause, and even with none. Above 0.01, it would fire in 95% of the worlds without a phantom,
   harmful or not.
-- **Only one error sits where the plan acts.** The self-check moves only for a missing rebound, the one
-  condition where planning lost.
-  - Analyses after the run: it separates those worlds from the rest with an AUC of 0.78; the residual
-    reaches 0.72.
-  - Within that condition, its Spearman correlation with the twin's optimism is 0.43.
+- **The analyses written before the run.** Pooled over all worlds, the self-check's Spearman
+  correlation with the twin's optimism is 0.17, against 0.32 for the residual. Its AUC for a negative
+  true gain is 0.59, against 0.62. On these measures it does not beat the plain residual.
+- **Its value is specificity, after the run.** The self-check moves mainly for a missing rebound, the
+  one condition where planning lost. It is small but above zero in three other conditions (0.002 to
+  0.006).
+  - It was designed after the exact account had shown that condition to be harmful, on the same
+    systems; only the worlds are new.
+  - It separates those worlds from the rest with an AUC of 0.78, the residual 0.72. The bootstrap
+    interval over systems of the difference, [−0.004, 0.118], includes zero.
+  - Within that condition its Spearman correlation with the twin's optimism is 0.43, the residual's
+    0.62.
 - **It is weak on single worlds.** It flags worlds where planning lost more than 0.02 with an AUC of
   0.60; the residual reaches 0.65. Part of the reason is that the harm of one sampled mission is noisy.
 - **Blind to the phantom remote, as predicted.** Its optimism (+0.069) lies in what the planner fears
   from inaction. The check reads −0.001.
 - **The gate helps, too late.**
-  - It removed a third of the harm of a missing rebound (p = 0.031 uncorrected, Holm 0.56).
+  - It lowered the harm of a missing rebound by an estimated third (p = 0.031 uncorrected, Holm 0.56,
+    so not established).
   - Its false alarms cost nothing measurable.
   - The gated planner still lost to doing nothing (+0.069) and to never isolating (by 0.112). The check
     fires after the first period at the earliest, when the first isolations have done their damage.
 
 ## Reading
 
-A planner can audit the consequences of its actions, but not its fears. A check of forecasts against
+A planner can audit the consequences of its actions, but not its fears, and a phantom danger it acts
+against did harm on the written systems of [`direction.md`](direction.md). A check of forecasts against
 outcomes is informative about harm only when it is restricted to where the plan acts. Even then, it
 detects an action-triggered error after the first decision that triggers it.

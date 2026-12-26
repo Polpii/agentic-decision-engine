@@ -1,4 +1,4 @@
-\begin{thebibliography}{65}
+\begin{thebibliography}{66}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -49,6 +49,13 @@ Sergey~V. Buldyrev, Roni Parshani, Gerald Paul, H.~Eugene Stanley, and Shlomo
 Benjamin~A. Carreras, Vickie~E. Lynch, Ian Dobson, and David~E. Newman.
 \newblock Complex dynamics of blackouts in power transmission systems.
 \newblock \emph{Chaos}, 14\penalty0 (3):\penalty0 643--652, 2004.
+
+\bibitem[Chen et~al.(2005)Chen, Thorp, and Dobson]{chen2005cascading}
+Jie Chen, James~S. Thorp, and Ian Dobson.
+\newblock Cascading dynamics and mitigation assessment in power system
+  disturbances via a hidden failure model.
+\newblock \emph{International Journal of Electrical Power \& Energy Systems},
+  27\penalty0 (4):\penalty0 318--326, 2005.
 
 \bibitem[Daneshmand et~al.(2014)Daneshmand, Gomez-Rodriguez, Song, and
   Sch{\"o}lkopf]{daneshmand2014estimating}
