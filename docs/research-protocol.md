@@ -99,3 +99,13 @@ These were made on development seeds and are recorded because they shape the res
   Their evaluations ran on commit be4a1ce with the fixed provenance check. The rerun of the
   decomposition evaluation on that commit gave the same file, byte for byte, as its first run on
   891de6e.
+- 2026-12-26: two more studies, after the fifth round of reviews, were not registered in advance:
+  [self-check.md](self-check.md), a check of the planner against its own forecasts that needs no twin,
+  and [feedback-grids.md](feedback-grids.md), a third power-flow world whose line trips raise the
+  hazard of the buses they connect.
+  - Their code was committed (b0658b5, ae3173a) before either evaluation ran.
+  - A first evaluation attempt ran out of memory, and a second was cut off when the computer shut down.
+    Neither wrote any result. The evaluations were then run once each, with four workers.
+  - The feedback study's provenance file records the commit at the end of its run (b9a0538). Commits made during
+    the run touched only `docs/`, `paper/` and `results/`, so the code under `research/` and `src/` is
+    that of ae3173a.

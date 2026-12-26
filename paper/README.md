@@ -1,6 +1,6 @@
 # Paper
 
-*When Does a Misspecified Simulator Make Planning Worse Than Doing Nothing?* A preprint that gathers
+*When Does a Wrong Simulator Make Planning Worse Than Doing Nothing, and Can the Planner Tell?* A preprint that gathers
 the studies of this repository on wrong simulators, registered and not, with a table of every claim
 and its status. Every number comes from the committed
 files in [`results/`](../results) and the plans in [`docs/`](../docs).

@@ -1,4 +1,4 @@
-\begin{thebibliography}{61}
+\begin{thebibliography}{65}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -11,11 +11,31 @@ Javier Aguilar~Mart{\'i}n.
   prediction-accuracy in {LLM}-synthesized code world models.
 \newblock \emph{arXiv preprint arXiv:2607.14169}, 2026.
 
+\bibitem[Alshiekh et~al.(2018)Alshiekh, Bloem, Ehlers, K{\"o}nighofer, Niekum,
+  and Topcu]{alshiekh2018safe}
+Mohammed Alshiekh, Roderick Bloem, R{\"u}diger Ehlers, Bettina K{\"o}nighofer,
+  Scott Niekum, and Ufuk Topcu.
+\newblock Safe reinforcement learning via shielding.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2018.
+
+\bibitem[Angrist and Pischke(2009)]{angrist2009mostly}
+Joshua~D. Angrist and J{\"o}rn-Steffen Pischke.
+\newblock \emph{Mostly Harmless Econometrics: An Empiricist's Companion}.
+\newblock Princeton University Press, 2009.
+
 \bibitem[Athay et~al.(1979)Athay, Podmore, and Virmani]{athay1979practical}
 T.~Athay, R.~Podmore, and S.~Virmani.
 \newblock A practical method for the direct analysis of transient stability.
 \newblock \emph{IEEE Transactions on Power Apparatus and Systems},
   PAS-98\penalty0 (2):\penalty0 573--584, 1979.
+
+\bibitem[Box(1980)]{box1980sampling}
+George E.~P. Box.
+\newblock Sampling and {B}ayes' inference in scientific modelling and
+  robustness.
+\newblock \emph{Journal of the Royal Statistical Society, Series A},
+  143\penalty0 (4):\penalty0 383--430, 1980.
 
 \bibitem[Buldyrev et~al.(2010)Buldyrev, Parshani, Paul, Stanley, and
   Havlin]{buldyrev2010catastrophic}
@@ -83,6 +103,12 @@ Emily~B. Fisher, Richard~P. O'Neill, and Michael~C. Ferris.
 \newblock Optimal transmission switching.
 \newblock \emph{IEEE Transactions on Power Systems}, 23\penalty0 (3):\penalty0
   1346--1355, 2008.
+
+\bibitem[Gelman et~al.(1996)Gelman, Meng, and Stern]{gelman1996posterior}
+Andrew Gelman, Xiao-Li Meng, and Hal Stern.
+\newblock Posterior predictive assessment of model fitness via realized
+  discrepancies.
+\newblock \emph{Statistica Sinica}, 6\penalty0 (4):\penalty0 733--760, 1996.
 
 \bibitem[Gomez~Rodriguez et~al.(2010)Gomez~Rodriguez, Leskovec, and
   Krause]{gomez2010inferring}

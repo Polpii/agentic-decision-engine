@@ -15,7 +15,7 @@
 \newcommand{\repository}{\ifanonymous an anonymised repository\else
   \url{https://github.com/Polpii/agentic-decision-engine}\fi}
 
-\title{When Does a Misspecified Simulator Make Planning\\Worse Than Doing Nothing?}
+\title{When Does a Wrong Simulator Make Planning\\Worse Than Doing Nothing, and Can the Planner Tell?}
 \author{\ifanonymous Anonymous authors\else Paul-Peter Arslan\\Institute for Future Technologies\fi}
 \date{December 2026}
 
@@ -23,29 +23,22 @@
 \maketitle
 
 \begin{abstract}
-A planner that optimises against a wrong simulator picks the plans the simulator overvalues. For
-protective actions against cascading failures, we ask which simulator errors make planning worse than
-doing nothing, and whether past incidents can repair them. The performance-difference lemma gives an
-exact account: a closed-loop planner loses to doing nothing exactly when the simulator's optimism about
-the plans it executes exceeds the gain it believes in. In an open testbed we measure every term of
-this account with a twin of the true world, and split the optimism into the parts due to a hidden
-mechanism, the map and the belief about the state. Since the identity holds by construction, its
-measurement checks the twin; on eight systems the twin matched the observed harm (pooled residual
-$0.007 \pm 0.009$, noisy on single worlds), and attributed the one error that made planning worse
-than doing nothing, an overload that the planner's own isolations cause, to the hidden mechanism
-rather than to the map or the belief. A
-pre-registered study on 29 systems met two of four marks: errors classed in advance as discouraging
-action never made planning worse than doing nothing on average, but isolation, the action these
-errors concern, mattered on only three systems. On six public grids where it matters, a held-out
-likelihood search over readable causes learned to restrict isolation near generators when its
-language contained the trigger, and not otherwise; on new worlds its advantage over giving up
-isolation held with one of two operator policies, and simple remedies (averaging plausible causes,
-pessimistic gating) did as well and no better. Three studies added after reviews, including a
-quasi-static power flow with line trips, were not registered in advance; in the power-flow world the
-topological planner did not do worse than nothing on average, and its measured optimism about the
-physics was negative, though with six grids neither estimate is significant, and that world's physics
-changes what is served but not what fails. Code, dated plans and every result, failed marks included, are
-public.
+A planner that optimises against a wrong simulator of cascading failures can do worse than doing
+nothing. We ask which errors cause this and whether the planner can tell. By the performance-difference
+lemma, planning loses to doing nothing exactly when the simulator's optimism about the executed plans
+exceeds the gain the planner believes in, and that optimism is the simulator's error about what the
+planner does minus its error about what would have happened had it done nothing. In an open testbed with
+a twin of the true world, studies on up to 29 simulated systems and six public power grids find that
+harm needs an error the chosen plans trigger. The one error that made planning worse than doing nothing
+was an overload caused by the planner's own isolations, and only where isolating matters. Errors about
+the world, including the power flows that a topological planner ignores on grids whose line trips
+damage buses, made the planner pessimistic and cost value, about half the extra demand a planner that
+knows the flows serves, without harm. The first term of the optimism can be observed after each
+decision; the second cannot. A self-check that compares forecasts with outcomes where the plan acts,
+against where it does not, needs no twin, rose only for the harmful error and is blind to errors about
+inaction: a planner can audit the consequences of its actions, but not its fears. Stopping isolation
+when it fired cut a third of the harm, too late to prevent it. Five studies were registered in advance;
+the others, including the power-grid and self-check studies, were not.
 \end{abstract}
 
 \section{Introduction}
@@ -54,49 +47,55 @@ Decisions about cascading failures, such as which server to isolate, which line 
 supplier to replace, are planned against a simulator of how failures spread. The simulator is never
 exact, and a planner that optimises against it picks the plans it overvalues: the optimizer's
 curse~\cite{smith2006optimizer}, or model exploitation in model-based reinforcement
-learning~\cite{janner2019trust}. Safe policy improvement asks for guarantees of not doing worse than a
-baseline policy~\cite{thomas2015high,petrik2016safe,laroche2019safe}. For protective actions the
-natural baseline is to do nothing, and the practical question is which errors of a simulator make
-planning worse than that baseline, and whether they can be found from past incidents.
+learning~\cite{janner2019trust}. For protective actions the natural baseline is to do nothing, and
+safe policy improvement asks for guarantees of not doing worse than a
+baseline~\cite{thomas2015high,petrik2016safe,laroche2019safe}. This paper asks two questions in an
+open testbed where the true world, the planner's simulator and the incidents available to repair it
+are under control: which errors of a simulator make planning worse than doing nothing, and can a
+planner tell, from what it observes, that its simulator is making it do harm?
 
-An elementary bound (Section~\ref{sec:bound}) gives a necessary condition: planning can do worse
-than doing nothing only if the simulator is more optimistic about the chosen plan than about doing
-nothing. For a planner that decides repeatedly, the performance-difference
-lemma~\cite{kakade2002approximately} turns it into an identity (Proposition~\ref{prop:account}). Neither
-is new. What we add is to measure every term of the identity at every decision of a closed-loop
-planner, to split the optimism by where the simulator departs from the world, and to test what it
-predicts, in an open testbed where the true world, the planner's simulator and the incidents
-available to repair it are under control.
+The first question has an exact answer in accounting form. For a planner that decides repeatedly, the
+performance-difference lemma~\cite{kakade2002approximately} says that planning loses to doing nothing
+exactly when the simulator's optimism about the executed plans, believed gain minus true gain, exceeds
+the gain the planner believes in (Proposition~\ref{prop:account}). The identity is not new and holds by
+construction; we use it as an instrument. A twin of the true world measures each term at each decision
+of a closed-loop planner, and swapping the parts of the true world into the simulator one at a time
+says where the optimism comes from. Writing the optimism as the simulator's error about the executed
+plan minus its error about doing nothing (Equation~\ref{eq:split}) also answers the second question in
+principle: the first error can be observed in what follows a decision; the second concerns a trajectory
+that is never executed once the planner acts.
 
-Our contributions are empirical:
+Our findings, across studies that were registered in advance and studies that were not
+(Table~\ref{tab:claims}):
 \begin{itemize}
-  \item A first study and a replication over three planners and three levels of sensor noise in
-        which one omission, an overload that the planner's own isolations cause, made planning worse
-        than doing nothing, mostly on one system (Sections~\ref{sec:cost} and~\ref{sec:general}).
-  \item A pre-registered study on 29 systems that separates errors about the world from errors
-        about actions, and errors that flatter acting from errors that discourage it. Errors that
-        discourage acting cost value but never made planning worse than doing nothing on average; a
-        partial audit of the optimism correlates with harm, but no more than the true gain it
-        contains (Section~\ref{sec:direction}).
-  \item The exact account on eight systems: it closes, the noisy map and belief contribute little,
-        and harm appears where the optimism due to the hidden mechanism exceeds the believed gain
-        (Section~\ref{sec:account}).
-  \item A map of where a classical repair works: a held-out likelihood search over readable causes,
-        tested with its exact cause removed, a cause outside its language, targeted, reactive or
-        absent actions in past incidents, few incidents, and no hidden cause; a pre-registered test, on
-        six grid topologies, of whether it learns the mechanism or only to stop isolating; and a
-        comparison with simple remedies from robust and Bayesian planning (Section~\ref{sec:search}).
-  \item A world with a quasi-static power flow, islanding and line trips, in which a topological
-        planner is compared with doing nothing and with a planner that knows the physics, in mission
-        loss and in demand not served (Section~\ref{sec:physics}).
-  \item Two negative results: hidden causes written in words by agents that never saw the code were
-        worth almost nothing to a planner that knows them (Appendix~\ref{sec:knowledge}), and real
-        outage records show that failures pair beyond the local map, which says nothing about errors
-        on actions (Appendix~\ref{app:outages}).
+  \item \textbf{Harm needs an error that the chosen plans trigger.} Over a first study, a replication
+        over three planners and three noise levels, and a study of 29 systems that separates the kind of
+        an error from its direction, the one error that made planning worse than doing nothing was an
+        overload caused by the planner's own isolations, and only on systems where isolating is worth
+        something. Errors about the world cost value without making planning worse than doing nothing;
+        errors that discourage acting never did on average. The exact account, on eight systems,
+        places the harmful optimism in the hidden mechanism, not in the noisy map or belief
+        (Section~\ref{sec:errors}).
+  \item \textbf{The physics a topological planner ignores made it timid, not harmful.} On six public
+        grids whose line trips damage the buses they connect, a planner blind to power flows changed its
+        actions but was never worse than doing nothing. The twin found it pessimistic, and it served
+        about half the extra demand that a planner knowing the flows served, less on every grid
+        (Section~\ref{sec:power}).
+  \item \textbf{A planner can audit the consequences of its actions, but not its fears.} A self-check
+        that compares the planner's forecast with what follows each decision, on the components its plan
+        touches against those it does not, needs no twin. It rose for the one error that made planning
+        worse than doing nothing and stayed near zero for the others, although the planner's forecasts
+        were wrong almost everywhere. Stopping isolation when it fired cut a third of that harm, too late
+        to avoid it. It is blind, as Equation~\ref{eq:split} predicts, to errors about what would happen without
+        acting (Section~\ref{sec:selfcheck}).
+  \item \textbf{Repair from incidents works when the language of causes can express the trigger.} A
+        held-out likelihood search over readable causes learned to restrict isolation near generators
+        when its language contained that trigger and not otherwise; averaging plausible causes or
+        pessimistic gating did as well and no better (Section~\ref{sec:repair}).
 \end{itemize}
-Table~\ref{tab:claims} lists every claim with the study behind it and whether that study was
-registered in advance. A first power-flow study in an earlier version of this paper was flawed and is
-withdrawn (Appendix~\ref{app:physics1}).
+Supporting and negative results are in the appendices: hidden causes written in words by outside agents
+were worth almost nothing to a planner that knows them, real outage records show failures pairing
+beyond the local map, and an earlier power-flow study was flawed and is withdrawn.
 
 \section{Setting}
 \label{sec:setting}
@@ -122,8 +121,8 @@ harden, back up or restore components, at a cost, within a budget. The \emph{mis
 where $\overline{F}$ is the criticality-weighted share of failed components and $\overline{S}$ the
 weighted share of service delivered, both averaged over the 24 steps, and $B$ the share of the budget
 spent. Doing nothing scores between about $0.1$ and $0.6$ on most systems, and from $0.03$ to $0.83$ on
-the grids of Section~\ref{sec:search}, depending on the first failures; a good
-plan gains a few hundredths. The loss has no physical unit; Section~\ref{sec:physics} also reports the
+the grids of Section~\ref{sec:repair}, depending on the first failures; a good
+plan gains a few hundredths. The loss has no physical unit; Section~\ref{sec:power} also reports the
 share of demand not served. Planners minimise $0.75$ times the mean plus $0.25$
 times the CVaR$_{90}$ of the simulated loss.
 
@@ -150,7 +149,7 @@ under the planner's own simulator, and a deterministic policy gate decides what 
 The strengths of \emph{storm} and \emph{remote} were set so that the mechanism explains about 10, 25
 and 50\% of failures when nobody acts. Those of \emph{rebound} were set by hand and are large: over an
 isolation of six steps, a neighbour fails from this cause alone with probability about 0.26, 0.59 and
-0.91 before vulnerability. We do not claim these strengths are realistic. Section~\ref{sec:direction}
+0.91 before vulnerability. We do not claim these strengths are realistic. Section~\ref{sec:errors}
 measures every error on a common scale, its effect on the planner's own valuations. A mechanism can be
 \emph{missing} (the world has it, the simulator does not) or a \emph{phantom} (the simulator has it,
 the world does not); the first studies use missing mechanisms only.
@@ -205,6 +204,16 @@ before decision $k$ are the same. So $J(\pi_{k+1}) - J(\pi_k) = \mathbb{E}[G_k(x
 \varnothing)] = -\mathbb{E}[\gamma_k]$; sum over $k$.
 \end{proof}
 
+Writing $R_k(a) = G_k(x_k, a) - \hat G_k(x_k, a)$ for the simulator's error on a plan, true loss minus
+believed loss, the optimism of a decision is
+\begin{equation}
+  \omega_k \;=\; R_k(\hat a_k) \;-\; R_k(\varnothing),
+  \label{eq:split}
+\end{equation}
+the error about what the planner does minus the error about what would have happened had it done
+nothing. An error that changes the loss of every plan alike, whatever the planner does, cancels; only
+errors that depend on the plan can make it optimistic.
+
 The mission loss of Section~\ref{sec:setting} has this form. The identity says nothing that cannot be
 checked: each $\gamma_k$ can be estimated by a twin of the true world, with the true state, map,
 parameters and mechanism, and the sum compared with the harm actually observed. What it adds is an
@@ -223,43 +232,20 @@ the planner believes in.
 \section{Protocol}
 \label{sec:protocol}
 
-The studies of Sections~\ref{sec:cost} to~\ref{sec:direction} and~\ref{sec:search}, and that of
-Appendix~\ref{sec:knowledge}, wrote their arms, measures and pass marks in a dated document of the
-public repository before the run that decides them. Those written after reviews of an earlier version
-(Section~\ref{sec:direction} and the last two parts of Section~\ref{sec:search}) were also pushed
-before their judgement, so the host records when they existed, but only hours before; for the earlier
-ones the dates are those of the commits. The three studies added after the third round of reviews
-(Sections~\ref{sec:account}, \ref{sec:remedies} and~\ref{sec:physics}) were \emph{not registered in
-advance}: their settings were chosen on development seeds, their analyses were written in the scripts
-before the evaluation seeds ran, and each was run once on new seeds, but no plan was published first.
-Table~\ref{tab:claims} lists every claim of the abstract with its status. Development uses its own seed ranges; each judgement uses a range
-that nothing else touches and is run once. Every result file records the commit that produced it. It
-also records whether the code had uncommitted changes, but that check was broken until the studies of
-Sections~\ref{sec:account}, \ref{sec:remedies} and~\ref{sec:physics}: it looked at the wrong paths and
-always answered no. For the earlier files that flag means nothing, and the claim that a judgement ran on
-committed code rests on the commit history alone. Comparisons are paired on identical worlds with common
-random numbers and reported with 95\% $t$ intervals, with Holm correction where several tests share a
-question. Where we claim generality we treat systems, not worlds, as the unit. Analyses decided after
-seeing data are labelled.
-
-Two decisions departed from the plans, both in the same direction. The first study allowed a second
-part, with a language model, on the cases where a search with a list of known causes failed; and the
-study of blind causes allowed a language-model reader. Neither was run: in the first, the only such
-case was links drawn at random, about which no reader could know anything; in the second, the value of
-knowing the causes exactly was already indistinguishable from zero. No language model takes decisions
-in this paper.
-
-\paragraph{Learning from incidents.} Planners that learn see twenty past incidents on the same system,
-each a full timeline of failures and actions. In each incident the operators isolate two failed
-components at random and restore two others at every decision point; random actions make the effect
-of isolation easy to identify, and Section~\ref{sec:search} tests other policies. A per-component
-correction of the mapped hazard is fitted by expectation--maximisation for a Poisson model in which a
-failure means at least one event. In the first studies the arms differ only in the simulator behind
-the same planner: \emph{naive} uses the map; \emph{calibrated} adds the fitted rates; \emph{informed}
-adds the true mechanism at its true strength to the fitted rates; \emph{waiting} never acts.
-\emph{Informed} is a reference, not an oracle: with no hidden mechanism it loses $0.007 \pm 0.006$ to
-\emph{naive}, the price of the fitted rates. The later studies use no fitted rates.
-Table~\ref{tab:arms} lists the arms and measures of all studies.
+Five studies wrote their arms, measures and pass marks in a dated document of the public repository
+before the run that decides them: the first study and its replication, the study of 29 systems, and
+two studies of the search. Those written after reviews of an earlier version were pushed only hours
+before their judgement, and for the earlier ones the dates are those of the commits. The other studies
+(the exact account, the simple remedies, the power-flow worlds and the self-check) were \emph{not
+registered in advance}: their settings were chosen on development seeds, their analyses written in the
+scripts before the evaluation seeds ran, and each was run once on new seeds, but no plan was published
+first. Table~\ref{tab:claims} lists every claim with its status. Every result file records the commit
+that produced it and, from the exact account on, whether the code had uncommitted changes (the check
+was broken before). Comparisons are paired on identical worlds with common random numbers and
+reported with 95\% $t$ intervals, two-sided unless marked, with Holm correction where several tests
+share a question. Where we claim generality, systems, not worlds, are the unit. No language model takes
+decisions in this paper; two planned language-model parts were not run because the cases they were
+meant for did not arise (Appendix~\ref{app:first}).
 
 \begin{table}[t]
   \centering
@@ -272,33 +258,28 @@ Table~\ref{tab:arms} lists the arms and measures of all studies.
     \midrule
     Waiting, doing nothing & never acts & all \\
     Naive, trusting the map & simulator with the mapped system only & all \\
-    Calibrated & naive plus failure rates fitted to incidents & \S\ref{sec:cost} \\
-    Informed & calibrated plus the true mechanism & \S\ref{sec:cost}, \S\ref{sec:general} \\
-    Reference & naive plus the true mechanism, no fitted rates & \S\ref{sec:direction}, \S\ref{sec:search} \\
-    Never & naive with isolation forbidden & \S\ref{sec:direction}, \S\ref{sec:search}, \S\ref{sec:physics} \\
-    Phantom & naive plus a mechanism the world does not have & \S\ref{sec:direction} \\
-    Search & naive plus the cause chosen from incidents & \S\ref{sec:search} \\
-    Averaged & naive plus the plausible causes, weighted by held-out likelihood & \S\ref{sec:remedies} \\
-    Union & naive plus every plausible cause at once & \S\ref{sec:remedies} \\
-    Gate & search, then drops actions while that lowers the worst plausible loss & \S\ref{sec:remedies} \\
-    Rule & naive, then drops isolations of buses next to a generator & \S\ref{sec:remedies} \\
-    Physics-aware & naive with the power flow of the true world & \S\ref{sec:physics} \\
-    Twin & true system, state, parameters and mechanism; values plans only & \S\ref{sec:account}, \S\ref{sec:physics} \\
+    Reference & naive plus the true mechanism & \S\ref{sec:errors}, \S\ref{sec:repair} \\
+    Never & naive with isolation forbidden & \S\ref{sec:errors}--\ref{sec:repair} \\
+    Phantom & naive plus a mechanism the world does not have & \S\ref{sec:errors}, \S\ref{sec:selfcheck} \\
+    Physics-aware & naive with the power flow and feedback of the true world & \S\ref{sec:power} \\
+    Gated & naive that stops isolating once its self-check fires & \S\ref{sec:power}, \S\ref{sec:selfcheck} \\
+    Search & naive plus the cause chosen from incidents & \S\ref{sec:repair} \\
+    Averaged, union, gate, rule & remedies from incidents; Appendix~\ref{app:remedies} & \S\ref{sec:repair} \\
+    Twin & true system, state, parameters and mechanism; values plans only & \S\ref{sec:errors}--\ref{sec:selfcheck} \\
     \midrule
     Harm & loss of an arm minus loss of doing nothing; positive is worse & \\
-    Regret & loss of an arm minus loss of the reference or informed arm & \\
-    Recovered & share of the regret of naive that the search removes & \\
-    Believed gain & $\sum_k \beta_k$, the planner's own gain over doing nothing & \S\ref{sec:account}, \S\ref{sec:physics} \\
-    Optimism & $\sum_k \omega_k$; in \S\ref{sec:direction} only its part due to the mechanism & \\
+    Believed gain & $\sum_k \beta_k$, the planner's own gain over doing nothing & \\
+    Optimism & $\sum_k \omega_k$, believed gain minus the twin's gain & \\
+    Self-check & excess residual where the plan acts, summed over decisions; no twin & \S\ref{sec:power}, \S\ref{sec:selfcheck} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{table}[t]
   \centering
-  \caption{Every claim of the abstract, the study behind it and its status. Registered: arms, measures
-  and marks in a dated public plan before the deciding run. Intervals are 95\%, over systems unless
-  stated; $p$ two-sided unless marked one-sided.}
+  \caption{Every claim, the study behind it and its status. Registered: arms, measures and marks in a
+  dated public plan before the deciding run. Intervals are 95\%, over systems unless stated; $p$
+  two-sided unless marked one-sided.}
   \label{tab:claims}
   \scriptsize
   \setlength{\tabcolsep}{3pt}
@@ -306,25 +287,498 @@ Table~\ref{tab:arms} lists the arms and measures of all studies.
     \toprule
     Claim & Where & Registered & Result \\
     \midrule
-    A missing \emph{rebound} makes planning worse than doing nothing & \S\ref{sec:cost}, \S\ref{sec:general} & yes & $+0.063 \pm 0.022$ over worlds; not at the system unit ($\pm 0.250$ over three systems, $-0.008$ to $0.197$ over five); one system carries it \\
-    Errors that discourage acting never make planning worse than nothing on average (mark 1) & \S\ref{sec:direction} & yes & met, 29 systems; for a phantom \emph{rebound} close to true by construction \\
-    Regret larger when the error flatters acting (mark 2) & \S\ref{sec:direction} & yes & not met \\
-    Harm follows optimism more than error size (mark 3) & \S\ref{sec:direction} & yes & met; nothing beyond the true gain (partial $\rho = -0.13$) \\
-    A missing \emph{rebound} hurts across 29 systems (mark 4) & \S\ref{sec:direction} & yes & not met, $+0.013 \pm 0.018$ \\
-    The exact account closes & \S\ref{sec:account} & no & identity check: pooled residual $+0.007 \pm 0.009$, eight systems; per condition up to $+0.014 \pm 0.016$; no margin fixed \\
-    Harm where the optimism exceeds the believed gain & \S\ref{sec:account} & no & only for a missing \emph{rebound}: $0.164$ against $0.066$, harm $+0.095 \pm 0.051$ \\
-    The search recovers half the loss with the cause outside its language & \S\ref{sec:search} & yes & met, 80\% [70, 88] \\
-    The search beats never isolating when only generators are overloaded & \S\ref{sec:search} & yes & met for both operator policies: registered one-sided $t$, Holm $p = 0.021$ and $0.016$; exact one-sided sign-flip $p = 1/64$, Holm $0.047$; on new worlds two-sided $p = 0.10$ (random) and $0.010$ (reactive), not registered \\
-    \ldots{} and when the trigger is outside its language & \S\ref{sec:search} & yes & not met \\
-    Simple remedies match the search & \S\ref{sec:remedies} & no & averaged and gate within $0.002$ of the search everywhere; union and rule worse in some variants \\
-    A topological planner does not do worse than nothing under a power flow & \S\ref{sec:physics} & no & $-0.017$ to $-0.034$, no test significant after Holm; optimism negative \\
-    A physics-aware planner serves more demand & \S\ref{sec:physics} & no & 1.3 to 5.0 points, uncorrected $p$ 0.012 to 0.033, Holm $\ge 0.25$ \\
+    A missing \emph{rebound} makes planning worse than doing nothing & \S\ref{sec:errors}, App.~\ref{app:first} & yes & $+0.063 \pm 0.022$ over worlds; not at the system unit ($-0.008$ to $0.197$ over five systems); one system carries it \\
+    Errors that discourage acting never make planning worse than nothing on average & \S\ref{sec:errors} & yes & met, 29 systems; for a phantom \emph{rebound} close to true by construction \\
+    A missing \emph{rebound} hurts across 29 systems & \S\ref{sec:errors} & yes & not met, $+0.013 \pm 0.018$; hurts on the three systems where isolating matters \\
+    Regret larger when the error flatters acting; harm follows optimism more than error size & App.~\ref{app:direction} & yes & first not met; second met but explained by the audit (partial $\rho = -0.13$) \\
+    The exact account closes & \S\ref{sec:errors} & no & identity check: pooled residual $+0.007 \pm 0.009$, eight systems \\
+    Harm where the optimism exceeds the believed gain & \S\ref{sec:errors} & no & only for a missing \emph{rebound}: $0.164$ against $0.066$, harm $+0.095 \pm 0.051$ \\
+    Ignoring power flows makes planning worse than doing nothing when trips damage buses & \S\ref{sec:power} & no & not observed: $-0.018$ to $-0.027$ with feedback, positive on no grid by more than $0.007$ \\
+    Knowing the flows serves more demand & \S\ref{sec:power} & no & $7.5 \pm 5.3$ points with feedback, $p = 0.015$, Holm $0.29$; on every grid in every physical condition \\
+    The self-check rises only for the error the plan triggers, not for errors about inaction & \S\ref{sec:selfcheck} & no & missing \emph{rebound} $+0.027 \pm 0.013$ against at most $0.006$, fired in 73\% of worlds against 26 to 41\%; phantom \emph{remote} $-0.001$ at optimism $+0.069$ \\
+    Gating on the self-check reduces harm & \S\ref{sec:selfcheck}, \S\ref{sec:power} & no & $-0.028 \pm 0.025$, Holm $0.56$; still worse than doing nothing; no effect on the grids \\
+    The search recovers half the loss with the cause outside its language & \S\ref{sec:repair} & yes & met, 80\% [70, 88] \\
+    The search beats never isolating when only generators are overloaded & \S\ref{sec:repair} & yes & met: registered one-sided $t$, Holm $p = 0.021$ and $0.016$; exact one-sided sign-flip Holm $0.047$; new worlds two-sided $p = 0.10$ and $0.010$, not registered \\
+    \ldots{} and when the trigger is outside its language & \S\ref{sec:repair} & yes & not met \\
+    Simple remedies match the search & \S\ref{sec:repair} & no & averaged and gate within $0.002$ of the search; union and rule worse in some variants \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\section{What a missing cause costs}
-\label{sec:cost}
+\section{Which errors make planning worse than doing nothing}
+\label{sec:errors}
+
+\paragraph{Three registered studies.} A first study (120 worlds per case, three generated environments)
+and a replication planned before it ran (three planners, three noise levels, five systems, 200 worlds per
+condition) found one error that made planning worse than doing nothing: a missing \emph{rebound}, the
+overload the planner's own isolations cause. Trusting the map lost to doing nothing by $0.063 \pm 0.022$
+in the first study and by $0.082$ to $0.107$ in all nine conditions of the replication, intervals over
+worlds; but one system carried it (the enterprise network, $+0.214$; the supply chain $-0.002$), and with
+the five systems as the unit the effect is $0.095$, $-0.008$ to $0.197$
+(Appendix~\ref{app:first}). Missing \emph{storm} and \emph{remote} cost value against a planner that
+knows them, \emph{remote} up to more than the whole value of planning, without making planning worse
+than doing nothing.
+
+A third study, planned after reviews, separated the kind of error from its direction on 29 systems, each
+mechanism missing and phantom at three strengths, 20 worlds per system and cell
+(Figure~\ref{fig:direction}). Errors classed in advance as discouraging action, a missing
+\emph{remote} and a phantom \emph{rebound}, never made planning worse than doing nothing on average over
+systems (mark~1, met). A missing \emph{rebound} did not hurt on average over the 29 systems ($+0.013 \pm
+0.018$, mark~4, not met): it hurt on the three systems where isolating is worth something ($0.11$ to
+$0.19$) and nowhere else, because on the other 26 a planner forbidden to isolate loses nothing and the
+error is never triggered. Over systems, harm and the number of isolations per mission correlate at
+$0.65$. Errors about actions matter where the plans the planner picks trigger them. An unplanned
+finding points the same way: a phantom \emph{remote}, links that do not exist and that isolation would
+cut, made planning worse than doing nothing by $0.039 \pm 0.015$, the planner isolating 5.8 components
+per mission against a danger that was not there. The marks on regret and on optimism against error size
+are reported in Appendix~\ref{app:direction}; the second is largely an artefact of how the partial audit
+is built.
+
+\paragraph{The exact account.} The audits of these studies swapped only the hidden mechanism into the
+planner's simulator, ignoring its noisy map and uncertain belief. A study \emph{not registered in
+advance} measures every term of Proposition~\ref{prop:account}: at each decision where the planner acts,
+the chosen plan and doing nothing are valued (mean loss, 192 rollouts, common random numbers) under four
+simulators that differ one part at a time: the planner's own; with the true mechanism; also with the true
+map and parameters; and also with the true failed components, a twin of the true world (which resets
+service and buffers, so its account is close to exact). Eight systems with at least 15 components, 20 new
+worlds each, no error and each mechanism missing and phantom at full strength (Table~\ref{tab:account}).
+
+The twin matched the observed harm (pooled residual $+0.007 \pm 0.009$ with systems as the unit,
+correlation $0.76$ over 1{,}120 single worlds, noisy on single worlds with a standard deviation of
+$0.07$); since the identity holds by construction, this checks the twin. The split is informative. A
+missing \emph{rebound} is the one condition where the optimism, $0.164 \pm 0.078$, exceeded the believed
+gain, $0.066$, and the one where planning lost ($+0.095 \pm 0.051$); its optimism came from the mechanism
+($0.192$), not from the map or the belief. A phantom \emph{remote} was optimistic too ($+0.058$) but the
+planner believed in more gain ($0.110$), so planning still helped: optimism is necessary for harm, not
+sufficient. A missing \emph{storm} flattered acting ($+0.057$) without harm. With no hidden mechanism
+the planner was slightly \emph{pessimistic} ($-0.012 \pm 0.011$), mostly about the state, and its
+occasional losses to doing nothing were noise around a gain of $0.079$. The noisy map and parameters
+contributed less than $0.01$ everywhere.
+
+The pattern across these studies is that harm needs an error the chosen plans trigger. Errors about the
+world that act whatever the planner does shift $R_k(\hat a_k)$ and $R_k(\varnothing)$ alike and cancel in
+the optimism (Equation~\ref{eq:split}); errors that make the planner's own actions dangerous do not.
+Sections~\ref{sec:power} and~\ref{sec:selfcheck} ask whether such errors arise from physics rather than
+by construction, and whether a planner can see them without a twin.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/direction.pdf}
+  \caption{\textbf{Left:} loss of the planner that trusts its simulator minus loss of doing nothing,
+  at full strength, with 95\% intervals over 29 systems. Orange: errors classed in advance as
+  flattering acting; blue: as discouraging it; grey: unclassified. \textbf{Right:} the same difference
+  against the optimism about acting measured at the planner's own decisions, one point per system,
+  mechanism, direction and strength (mean of 20 worlds).}
+  \label{fig:direction}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{The exact account (Proposition~\ref{prop:account}) on eight systems, 20 worlds each, mean
+  loss; means and 95\% intervals over systems. Harm: planning minus doing nothing, observed. Twin: the
+  harm the twin of the true world accounts for. Believed gain and optimism are summed over decisions;
+  the optimism is split into the parts due to the mechanism, the map and the state. Not registered in
+  advance.}
+  \label{tab:account}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    Error & Harm & Twin & Believed gain & Optimism & Mechanism & Map & State \\
+    \midrule
+    None             & $-0.079 \pm 0.054$ & $-0.088$ & $0.076$ & $-0.012 \pm 0.011$ & $0$       & $-0.003$ & $-0.009$ \\
+    Missing storm    & $-0.005 \pm 0.013$ & $-0.013$ & $0.070$ & $+0.057 \pm 0.033$ & $+0.056$ & $+0.002$ & $-0.002$ \\
+    Phantom storm    & $-0.055 \pm 0.050$ & $-0.057$ & $0.022$ & $-0.035 \pm 0.035$ & $-0.024$ & $-0.001$ & $-0.009$ \\
+    Missing remote   & $-0.035 \pm 0.043$ & $-0.050$ & $0.068$ & $+0.018 \pm 0.022$ & $+0.010$ & $+0.005$ & $+0.003$ \\
+    Phantom remote   & $-0.046 \pm 0.054$ & $-0.052$ & $0.110$ & $+0.058 \pm 0.050$ & $+0.076$ & $-0.008$ & $-0.010$ \\
+    Missing rebound  & $+0.095 \pm 0.051$ & $+0.098$ & $0.066$ & $+0.164 \pm 0.078$ & $+0.192$ & $-0.005$ & $-0.024$ \\
+    Phantom rebound  & $-0.037 \pm 0.034$ & $-0.049$ & $0.045$ & $-0.004 \pm 0.008$ & $0$       & $+0.002$ & $-0.006$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+\section{Power flows that cause failures}
+\label{sec:power}
+
+On a real grid, what a lost bus costs is set by how power flows redistribute, which reaches lines far
+from the bus~\cite{hines2010topological}, and removing a line can overload others, the physical analogue
+of \emph{rebound}~\cite{witthaut2012braess}. This study, \emph{not registered in advance}, asks whether a
+topological planner meets the harmful kind of error when such physics decides which buses fail. It
+follows two earlier power-flow studies: the first was flawed and is withdrawn
+(Appendix~\ref{app:physics1}); in the second the physics changed what buses serve but not which fail,
+so the topological planner took the same actions in every condition and the study could not test
+whether errors about flows lead it astray (Appendix~\ref{app:physics2}).
+
+\paragraph{The world.} The six grids of Section~\ref{sec:repair} (IEEE 14, 24, 30, 39 and 57 buses and
+the 73-bus RTS-GMLC) receive their MATPOWER data~\cite{zimmerman2011matpower}: reactances and taps,
+demand, generator outputs and limits. A bus that has failed or is isolated leaves the network with its
+lines, demand and generation. In each island, units keep their output; a deficit is shared in
+proportion to headroom up to each unit's limit, a surplus cut in proportion to output, and demand the
+island cannot produce is shed in proportion. A DC power flow gives the line flows; lines above their
+rating trip together and the flow is solved again until none is overloaded, a quasi-static cascade.
+Ratings are the case's rateA where it has them (IEEE 24, 30, 39, RTS-GMLC); IEEE 14 and 57 have none, and
+each of their lines is rated at the largest flow it carries in the intact grid or after any single line
+outage. Each bus serves the share of its demand that its island delivers. What is new is
+\emph{feedback}: during a step, every line the cascade trips adds a hazard $\kappa$ to each bus at its
+ends that is still in the network, as damage from the fault and misoperation of protection. Failed
+buses then stay failed until they recover, so trips have lasting effects through the buses they damage.
+
+\paragraph{Design.} Four conditions share the same worlds: the \emph{topological} world, as a control;
+the \emph{cascade} without feedback ($\kappa = 0$, the second study); and \emph{feedback} with $\kappa =
+0.05$ and $\kappa = 0.2$ per tripped line, chosen on three development worlds per grid so that doing
+nothing loses more (from $0.18$ to $0.21$ and $0.26$ of mission loss on average) without collapse (at most
+52\% of demand unserved on any grid). Missions start with two failed buses and spread along lines is a
+quarter of that of the other studies, as in the second study. The arms are doing nothing;
+\emph{naive}, greedy Monte Carlo with the topological map, with the exact account (whose twin knows
+the physics) and the self-check of Section~\ref{sec:selfcheck}; \emph{gated}, the same planner stopping
+isolation when its self-check fires, with the threshold of the synthetic study; \emph{never}, the map
+without isolation; and \emph{physics-aware}, the same planner whose simulator runs the true power flow
+and feedback. Outcomes are the mission loss and the share of demand not served. Grids are the unit,
+30 new worlds each, Holm correction over the 20 comparisons of each outcome; because the derived
+ratings of IEEE 14 and 57 are fragile, the main comparisons are repeated without these two grids.
+
+\paragraph{The physics changed the actions but caused no harm.} With feedback, doing nothing lost more
+($0.125$ of mission loss in the topological control, $0.200$ with the cascade, $0.256$ and $0.292$ with
+feedback; 14 to 39\% of demand unserved), and the planner's isolations differed from those of the
+cascade without feedback in 16\% and 23\% of worlds (Table~\ref{tab:power}). Yet the planner blind to
+flows was never worse than doing nothing: its loss against doing nothing was negative in every condition
+($-0.010$ to $-0.027$, every Holm $p = 1$) and positive on no grid by more than $0.007$.
+
+\paragraph{It made both kinds of error; the net one discourages acting.} Isolating a bus removes its
+lines and pushes flow onto others, the shape of \emph{rebound}, and a planner forbidden to isolate was
+slightly better than the naive one in every physical condition ($0.006$ to $0.009$, $p \ge 0.10$). But
+the twin found the naive planner \emph{pessimistic} about its plans as a whole in every condition
+($-0.017$ to $-0.024$ summed over decisions), and the part of that pessimism due to the physics alone was
+negative too: once the flows are known, doing nothing is worse and the same plans are worth more. As
+Proposition~\ref{prop:account} predicts for an error of this sign, the cost was value forgone. The
+physics-aware planner served more demand than the naive one on every grid in every physical
+condition, 18 of 18, by $4.5$, $7.5$ and $7.6$ points on average ($p = 0.038$, $0.015$ and $0.015$; Holm
+$0.63$, $0.29$ and $0.29$ over the twenty comparisons); with feedback, the naive planner secured about
+half the demand the physics-aware one secured ($8.2$ of $15.7$ points at $\kappa = 0.05$). Without the two
+grids whose ratings are derived, the gain was smaller and tighter ($4.8 \pm 2.4$ and $4.6 \pm 2.0$
+points with feedback, $p = 0.008$ and $0.005$, analysis after the run). No difference passes Holm
+correction over six grids; the direction holds on every grid.
+
+\paragraph{The self-check stayed quiet.} Its value lay between $-0.003$ and $+0.001$, the gate closed in
+8 to 11\% of worlds and changed the loss by at most $0.001$, and as a predictor of the single worlds
+where the planner lost to doing nothing it was no better than chance (area under the ROC curve $0.36$ to
+$0.47$). This is what Equation~\ref{eq:split} predicts where the planner's errors concern inaction
+rather than its actions: there is nothing in the consequences of its plans to see, and its losses in
+single worlds are mostly the noise of one sampled mission. The physics of these grids, in short,
+produced the kind of error that makes a planner timid, not the kind that makes it harmful; we found the
+harmful kind only where we wrote it in.
+
+\begin{table}[t]
+  \centering
+  \caption{Power flows that cause failures: six grids, 30 worlds each; means and 95\% intervals over
+  grids. Loss differences in mission loss, demand in points of the share of demand unserved; negative
+  favours the first arm. Optimism and its physics part are the twin's, summed over decisions. Not
+  registered in advance.}
+  \label{tab:power}
+  \footnotesize
+  \setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & \multicolumn{2}{c}{Doing nothing} & Naive $-$ & \multicolumn{2}{c}{Physics-aware $-$ naive} & & \\
+    \cmidrule(lr){2-3}\cmidrule(lr){5-6}
+    Condition & Loss & Unserved & nothing & Loss & Demand & Optimism & Physics \\
+    \midrule
+    Topological            & $0.125$ & 13.9\% & $-0.010 \pm 0.026$ & $0$ & $0$ & $-0.008 \pm 0.010$ & $0$ \\
+    Cascade                & $0.200$ & 27.8\% & $-0.025 \pm 0.045$ & $-0.011 \pm 0.018$ & $-4.5 \pm 4.1$ & $-0.024 \pm 0.032$ & $-0.014$ \\
+    Feedback, $\kappa=0.05$ & $0.256$ & 34.9\% & $-0.027 \pm 0.061$ & $-0.028 \pm 0.027$ & $-7.5 \pm 5.3$ & $-0.023 \pm 0.040$ & $-0.011$ \\
+    Feedback, $\kappa=0.2$  & $0.292$ & 38.8\% & $-0.018 \pm 0.046$ & $-0.033 \pm 0.027$ & $-7.6 \pm 5.4$ & $-0.017 \pm 0.033$ & $-0.006$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Can the planner tell?}
+\label{sec:selfcheck}
+
+The account needs a twin of the true world, which an operator does not have. Equation~\ref{eq:split}
+says what a planner could see instead. Over the period that follows a decision, the world executes
+$\hat a_k$ and nothing else, so the loss the world shows in that period, minus the loss the simulator
+forecast for it, estimates the first term, $R_k(\hat a_k)$, over that period. The second term,
+$R_k(\varnothing)$, concerns a trajectory that is never executed once the planner acts: no statistic of
+the executed trajectory identifies it without an assumption. A planner can audit the consequences of
+its actions, but not its fears.
+
+\paragraph{A self-check.} We make the assumption local. Call a component \emph{touched} by a plan when
+the plan changes its forecast loss by at least a tenth of the largest change. On untouched components
+the plan and doing nothing coincide in the simulator, and we assume they coincide in the world, so
+their residual, per unit of criticality, is the simulator's error under either. The self-check of a
+decision is the residual of the touched components minus what they would show at the untouched
+components' residual per unit of criticality: a difference in differences, the untouched components
+serving as controls~\cite{angrist2009mostly}. It is a realized-discrepancy check in the sense of
+posterior predictive assessment~\cite{gelman1996posterior}, restricted to where the plan acts. Errors
+that do not depend on the plan and spread evenly, such as a storm, raise both groups and cancel, as
+they cancel in $\omega_k$. Errors the plan triggers near where it acts, such as an overload around an
+isolated component, raise the touched group only. Errors about inaction concentrated where the planner
+acts, such as a phantom cause the planner acts to prevent, violate the assumption: their optimism lives
+in $R_k(\varnothing)$ on the touched components, and the check cannot see them. The check uses one
+period of forecast (256 rollouts of the planner's own simulator) and the realized outcomes of that
+period, which components failed and what service each delivered, as an operator learns them after the
+fact rather than through the noisy sensors the planner decides on; we sum it over decisions. A \emph{gated} planner stops isolating for the rest of the mission once the summed
+check exceeds $0.01$ of mission loss, a threshold fixed before any run and left unchanged after the
+development seeds.
+
+\paragraph{Design.} The worlds are those of the exact account (Section~\ref{sec:errors}): eight
+systems, no error and each mechanism missing and phantom at full strength, 20 new worlds per system and
+condition, greedy Monte Carlo at uncertainty 0.4, \emph{not registered in advance}. Each world runs the
+search with both the twin's account and the self-check, the gated search, never isolating and doing
+nothing. As a naive comparison we also report the \emph{residual}, the same forecast error summed over
+all components with no control group.
+
+\paragraph{The forecasts are wrong almost everywhere; only some errors are where the plan acts.} The
+residual was positive in every condition with a missing mechanism and even with none ($+0.055 \pm
+0.011$ of mission loss, the noisy map and belief), and largest for a missing \emph{remote} and
+\emph{storm} ($0.134$ and $0.116$), which did not make planning worse than doing nothing
+(Table~\ref{tab:selfcheck}). A check that fires when the planner's forecasts fail would fire in 95\% of
+the worlds without a phantom, harmful or not. The self-check was near zero in every condition but one:
+a missing \emph{rebound}, $+0.027 \pm 0.013$ against $0.002$ to $0.006$ elsewhere, the one condition
+where planning lost (Figure~\ref{fig:selfcheck}). At the threshold fixed in advance it fired in 73\% of
+those worlds and in 26 to 41\% of the others. It separates missing-\emph{rebound} worlds from the rest
+with an area under the ROC curve of $0.78$ (analysis after the run) (the residual $0.72$), and within that
+condition it tracks the twin's optimism (Spearman $0.43$). As a detector of harm in single worlds it is
+weak: pooled over conditions, it flags worlds where planning lost more than $0.02$ with an area of
+$0.60$ (the residual $0.65$, analyses after the run), partly because the harm of one sampled mission is
+noisy (standard deviation $0.07$, Section~\ref{sec:errors}). As Equation~\ref{eq:split} predicts, it is
+blind to a phantom \emph{remote}, whose optimism ($+0.069 \pm 0.048$) lies in the planner's belief that
+doing nothing would let the phantom links spread failures: the check reads $-0.001$.
+
+\paragraph{The gate helps, too late.} Stopping isolation when the check fired cut the loss of a missing
+\emph{rebound} by $0.028 \pm 0.025$ (uncorrected $p = 0.031$, Holm $0.56$), a third of its harm, and cost
+nothing measurable where it fired without need ($-0.000$ to $+0.005$ against the search, every $p \ge
+0.15$). The gated planner still lost to doing nothing ($+0.069 \pm 0.055$) and to never isolating by
+$0.112$: the check fires at the end of the first period at the earliest, by which time the isolations of
+the first decision have done most of the damage. Seeing the consequences of one's actions after the fact
+limits harm only when actions are repeated, and a cautious first decision, or a probe, would be needed
+to do better.
+
+\begin{table}[t]
+  \centering
+  \caption{The self-check against the twin, eight systems, 20 worlds each; means and 95\% intervals over
+  systems, in mission loss summed over decisions. Optimism: measured by the twin. Residual: forecast error
+  summed over all components, no control. Self-check: excess residual where the plan acts. Fired: share of
+  worlds where the gated planner's check exceeded $0.01$. Not registered in advance.}
+  \label{tab:selfcheck}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Error & Optimism & Residual & Self-check & Fired & Search $-$ nothing & Gated $-$ search \\
+    \midrule
+    None            & $-0.011 \pm 0.010$ & $+0.055$ & $+0.002 \pm 0.002$ & 35\% & $-0.075 \pm 0.056$ & $+0.004 \pm 0.007$ \\
+    Missing storm   & $+0.055 \pm 0.032$ & $+0.116$ & $+0.006 \pm 0.006$ & 41\% & $+0.003 \pm 0.010$ & $-0.000 \pm 0.002$ \\
+    Phantom storm   & $-0.028 \pm 0.028$ & $-0.020$ & $+0.004 \pm 0.003$ & 33\% & $-0.044 \pm 0.045$ & $+0.005 \pm 0.007$ \\
+    Missing remote  & $+0.020 \pm 0.020$ & $+0.134$ & $+0.005 \pm 0.008$ & 33\% & $-0.039 \pm 0.024$ & $+0.001 \pm 0.003$ \\
+    Phantom remote  & $+0.069 \pm 0.048$ & $-0.016$ & $-0.001 \pm 0.006$ & 41\% & $-0.032 \pm 0.048$ & $+0.002 \pm 0.007$ \\
+    Missing rebound & $+0.164 \pm 0.081$ & $+0.102$ & $+0.027 \pm 0.013$ & 73\% & $+0.097 \pm 0.055$ & $-0.028 \pm 0.025$ \\
+    Phantom rebound & $-0.002 \pm 0.009$ & $+0.047$ & $+0.003 \pm 0.003$ & 26\% & $-0.045 \pm 0.041$ & $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/self-check.pdf}
+  \caption{\textbf{Left:} the self-check, which needs no twin, against the optimism measured by the twin,
+  one point per system and condition (mean of 20 worlds). Only a missing \emph{rebound} (orange) moves it;
+  a phantom \emph{remote}, optimistic about acting because of what the planner fears from inaction, does
+  not. \textbf{Right:} loss against doing nothing of the search and of the search gated by its self-check,
+  95\% intervals over eight systems.}
+  \label{fig:selfcheck}
+\end{figure}
+
+\section{Repairing the simulator from incidents}
+\label{sec:repair}
+
+If a list of known mechanisms includes the right one, choosing among them by held-out likelihood is
+enough: a learner choosing among \emph{storm}, \emph{remote} and \emph{rebound} recognised
+\emph{rebound} in 345 of 360 worlds. Without such a list we search a small language of causes read as a
+sentence: \emph{components that are} (failed, isolated, being restored) \emph{raise the hazard of}
+(themselves, what they feed, what feeds them, any neighbour, components of the same kind, layer or group,
+everyone) \emph{for} (all targets, or one kind of component), 80 to 431 candidates. For each, one strength
+is fitted on half of twenty past incidents and scored on the other half, both ways, and the best is
+kept only if its held-out log-likelihood gain exceeds $3 + \log K$ for $K$ candidates. In discrete time
+this is a point-process model with action covariates, close to network inference from
+cascades~\cite{gomez2011uncovering,daneshmand2014estimating} and Granger causality for Hawkes
+processes~\cite{xu2016learning}. In each incident the operators isolate two failed components at random
+and restore two others at each decision.
+
+On 29 systems with \emph{rebound} at full strength, a registered study found the search recovered 80\%
+(70 to 88\%) of what trusting the map lost when the mechanism lay outside its language, 88\% with the
+exact sentence removed and nothing when the incidents contained no action, as it must
+(Appendix~\ref{app:search}). These recoveries say less than they seem: under that overload a planner
+forbidden to isolate does as well as one that knows the cause, so any cause that teaches abstention
+recovers the loss.
+
+\paragraph{Learning the mechanism, or learning to abstain?} A registered study put the search where
+isolating is worth something and the right repair keeps some isolations: the six grid topologies of
+Section~\ref{sec:power}, without power flow, with the overload on every neighbour of an isolated bus; on
+the generator buses next to it only, a trigger the language says exactly; or on every neighbour but only
+while a generator bus is isolated, a trigger it cannot express. Past operators isolate at random or
+\emph{reactively} (the two working buses with the most failed neighbours). When only generators are
+overloaded, the search beat never isolating by $0.018 \pm 0.014$ (random operators) and $0.022 \pm 0.014$
+(reactive), keeping 67\% and 83\% of the value of isolating (Table~\ref{tab:isolation}). The two variants
+share their worlds and differ only in the incidents, so they are one finding, and a thin one: the
+registered one-sided $t$ test over six systems gives Holm-corrected $p = 0.021$ and $0.016$; an exact
+one-sided sign-flip test, added after reviews, gives $p = 1/64$, $0.047$ after Holm, and two-sided it
+would not pass. On new worlds, not registered, the advantage held with reactive operators ($p = 0.010$)
+but not clearly with random ones ($p = 0.10$). The search chose the exact sentence in under half of
+the worlds and another sentence ending at a generator in most others: it learned to restrict isolation
+near generators rather than the precise trigger. When the trigger lay outside the language it did not
+($-0.002 \pm 0.029$).
+
+\paragraph{Simple remedies.} A study not registered in advance compared, on 30 new worlds per grid,
+three remedies from the related work in simple forms: \emph{averaged}, a simulator whose hazards are
+those of the plausible causes weighted by the exponential of their held-out gain; \emph{union}, every
+plausible cause at once; and \emph{gate}, the search's plan pruned while that lowers the worst mean loss
+over plausible causes; and a hand-written rule that drops isolations of buses next to a generator.
+Averaging and gating stayed within $0.002$ of the search everywhere (every difference $p \ge 0.08$);
+union paid for its pessimism where no cause was hidden ($+0.017 \pm 0.011$, $p = 0.013$); the rule was
+the worst (Appendix~\ref{app:remedies}). These remedies would not have changed the conclusions above.
+
+\begin{table}[t]
+  \centering
+  \caption{Does the search learn the mechanism or only to stop isolating? Six grid topologies, 30 worlds
+  each; losses against the planner that knows the cause, 95\% intervals over systems. \emph{Never}: the
+  map, with isolation forbidden. Isolations per mission of the reference planner and of the search.
+  Registered.}
+  \label{tab:isolation}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lrrrrc}
+    \toprule
+    Hidden overload, operators & Trust map & Never & Search & Isolations & Search beats never \\
+    \midrule
+    Every neighbour, random       & $+0.172 \pm 0.071$ & $-0.001 \pm 0.010$ & $+0.000 \pm 0.000$ & 0.0 / 0.0 & -- \\
+    Generators only, random       & $+0.059 \pm 0.038$ & $+0.026 \pm 0.018$ & $+0.009 \pm 0.018$ & 3.1 / 3.4 & met \\
+    After a generator, random     & $+0.059 \pm 0.038$ & $+0.042 \pm 0.023$ & $+0.039 \pm 0.030$ & 5.2 / 4.4 & not met \\
+    Generators only, reactive     & $+0.059 \pm 0.038$ & $+0.026 \pm 0.018$ & $+0.005 \pm 0.012$ & 3.1 / 3.4 & met \\
+    Every neighbour, reactive     & $+0.172 \pm 0.071$ & $-0.001 \pm 0.010$ & $+0.000 \pm 0.000$ & 0.0 / 0.0 & -- \\
+    None, reactive                & $0$                & $+0.052 \pm 0.026$ & $+0.002 \pm 0.008$ & 5.8 / 6.5 & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Planning with a wrong model.} That optimising against an estimate selects what it overvalues
+is the optimizer's curse~\cite{smith2006optimizer}; model-based reinforcement learning meets it as model
+exploitation and limits how far plans may trust the model~\cite{janner2019trust}, and model accuracy
+bounds the useful planning horizon~\cite{jiang2015dependence}. Safe policy improvement gives
+guarantees of not doing worse than a baseline policy, from confidence
+bounds~\cite{thomas2015high}, robust baseline regret~\cite{petrik2016safe} or bootstrapping on the
+baseline~\cite{laroche2019safe}; robust planning guards against a set of
+models~\cite{iyengar2005robust,nilim2005robust,wiesemann2013robust}. Offline model-based reinforcement
+learning counters the optimism we measure by penalising uncertain model
+regions~\cite{yu2020mopo,kidambi2020morel,yu2021combo}, sim-to-real transfer randomises the simulator
+instead~\cite{tobin2017domain}, and off-policy evaluation estimates a new policy's value from data
+gathered under another~\cite{thomas2016data}. Section~\ref{sec:repair} compares with simple
+versions of three of these ideas, averaging over plausible models, planning against all of them and
+refusing actions some plausible model says are harmful; the account of Section~\ref{sec:errors} needs
+the true world, which those methods do not have. That account is the performance-difference
+lemma~\cite{kakade2002approximately} applied to doing nothing as the baseline policy. Models that are judged by
+likelihood need not be good for control~\cite{lambert2020objective}, which motivates value-aware and
+value-equivalent models~\cite{farahmand2017value,grimm2020value} and decision-focused
+learning~\cite{wilder2019melding,elmachtoub2022smart}. Data collected under one policy can mislead about
+another~\cite{ross2012agnostic}, and predictions that change what they predict are
+performative~\cite{perdomo2020performative}. Recent work makes the decision-relevance point for learned
+world models~\cite{wang2026drpe,aguilar2026verified} and for simulators used to train language
+agents~\cite{mao2026errors}. We do not propose a method against these failures; we measure, in one
+domain, which errors trigger them and how the harm decomposes. Calibrating a simulator with an explicit model discrepancy term is the
+statistical answer to the same problem~\cite{kennedy2001bayesian}.
+
+\paragraph{Checking a model against what it predicts.} Comparing a model's predictions with realized
+outcomes is the core of model criticism~\cite{box1980sampling} and of posterior predictive checks with
+realized discrepancies~\cite{gelman1996posterior}. The self-check of Section~\ref{sec:selfcheck}
+restricts such a check to where a plan acts, with the untouched components as controls, the logic of
+difference in differences~\cite{angrist2009mostly}, and Equation~\ref{eq:split} says which part of the
+optimism any such check can reach. Shields that block unsafe actions at run
+time~\cite{alshiekh2018safe} need a specification of what is unsafe; the gated planner instead stops an
+action class when its own forecasts fail where it acts.
+
+\paragraph{Cascades and their data.} Models of cascading blackouts, with power flows~\cite{carreras2004complex,nedic2006criticality}
+or between interdependent networks~\cite{dobson2007complex,buldyrev2010catastrophic}, study how
+failures spread; topological models can mislead about
+power-grid vulnerability~\cite{hines2010topological}. Protective removal of components can stop or
+worsen a cascade~\cite{motter2004cascade}, and choosing which nodes or links to remove to contain a
+spreading process is network immunization~\cite{pastorsatorras2002immunization,tong2012gelling}; in grids, controlled islanding~\cite{senroy2006decision} is
+its real counterpart, switching lines out to relieve flows is optimised in transmission
+switching~\cite{fisher2008optimal}, interaction models learn which line outages lead to which from
+simulated cascades~\cite{qi2015interaction}, and topology control is learned in the L2RPN
+challenges~\cite{marot2020learning}; and in power networks removing a line can destabilise others,
+the physical analogue of \emph{rebound}~\cite{witthaut2012braess}. Utility outage data show propagation
+that is local in an influence graph but not on the grid~\cite{hines2017cascading,zhou2019influence}, and
+give statistics of cascade size~\cite{dobson2012estimating,dobson2016obtaining}. Inferring who
+influences whom from timed events is classical~\cite{gomez2010inferring,gomez2011uncovering,
+zhou2013learning,xu2016learning}, with recovery conditions that depend on the amount of
+data~\cite{daneshmand2014estimating}.
+
+\paragraph{Language models and simulators.} Language models have been used as world models for
+planning~\cite{hao2023reasoning,guan2023leveraging}, with limits that argue for external
+verifiers~\cite{kambhampati2024llms}, and to propose simulator structure then calibrated on
+data~\cite{holt2025gsim}; models that identify a simulator's limitation often still make the wrong
+design choice~\cite{hwang2026siris}. Agents adopt corrupted tool outputs~\cite{yang2026overreliance}, and
+perturbing tool transitions hurts more than perturbing observations~\cite{zhou2026agentrobustbench}. Our
+search plays the structural role without a model, as a baseline that such work could report.
+
+\section{Limitations}
+
+All decision worlds are simulated; only the outage records are real. The exact account needs the true
+world; its twin resets service and buffers and so is close to exact, and it values the plans executed,
+not every candidate. Its split of the optimism swaps the parts in one order (mechanism, map, state); a
+Shapley split could share the small map and state parts differently. The self-check reads the realized
+outcomes of each period, which failures occurred and what service was delivered, not the noisy sensor
+readings; it looks one period ahead, so effects that come later escape it; and its assumption that
+untouched components share the error of touched ones under inaction is checked only in these worlds.
+The gate fires at the end of the first decision period at the earliest and helped little; its
+threshold was fixed once, not studied. On the grids the planner did no harm, so there the self-check had
+nothing to detect, and its power against harm rests on the synthetic worlds. One planner, greedy Monte Carlo, is accounted
+for. On the grids, the parameters other than the electrical ones are drawn by a rule; the power flow is
+DC and quasi-static; trips are instantaneous at the rating, with no redispatch or load shedding to
+relieve a line first; an isolated bus is de-energised with all its lines, which is not controlled
+islanding; the feedback from trips to failures is a modelling choice with one parameter; and the ratings
+of IEEE 14 and 57 are derived ones with no margin. The strengths of \emph{rebound} are large and set by
+hand. Incident timelines are complete and exact. The search's language contains \emph{rebound} exactly,
+and the remedies compared are simple versions of their families. 24 of the 29 systems were written by
+language-model agents of one model family and weigh most in the averages over systems; isolating was
+worth something on only three of them. Effects are small in mission loss, though on the grids they
+amount to points of demand served. The studies were designed one after another, each after seeing the
+results of the previous ones, and no correction spans them.
+
+\section{Conclusion}
+
+Whether a wrong simulator makes planning worse than doing nothing depended less on how wrong it was
+than on where. Across these studies, only errors that the planner's own actions trigger made it do harm;
+errors about the world, including power flows that a topological planner ignores, made it timid and cost
+value instead. The account that says so also says what a planner can check on its own: the consequences
+of what it did, not the dangers it acted against. A self-check built on that distinction saw the harmful
+error and no other, but only after the first decision had done most of the damage. A planner that must
+not do worse than doing nothing from its first decision needs more than hindsight, such as cautious
+first actions or deliberate probes; this testbed can measure whether they help.
+
+\paragraph{Reproducibility.} Code, plans with their dates, result files with the commit that produced
+them, and the scripts behind every number are at
+\repository, under \texttt{docs/}, \texttt{research/} and
+\texttt{results/}.
+
+\paragraph{Use of AI tools.} The blind systems of Appendix~\ref{sec:knowledge} were written by
+language-model agents, as described. An AI coding assistant helped write the software, draft and edit
+this text, and review an earlier version. The author designed the studies, checked every result and
+takes responsibility for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+
+\section{The first study and its replication}
+\label{app:first}
+
+\paragraph{The first study.}
 
 We ran 120 worlds per case (three generated environments of 32 components, an enterprise network, a
 supply chain and a cloud platform, times 40 seeds), each with every arm, with greedy Monte Carlo at
@@ -354,8 +808,7 @@ caused, a case of causal confusion~\cite{dehaan2019causal}.
   \label{fig:wrong}
 \end{figure}
 
-\section{Across planners and noise}
-\label{sec:general}
+\paragraph{Across planners and noise.}
 
 A replication, planned before it ran, repeated the first comparison with greedy Monte Carlo,
 cross-entropy search and integer programming, at uncertainty 0.2, 0.4 and 0.6, on the three generated
@@ -370,7 +823,7 @@ by $0.047$ to $0.065$. Against the informed planner, \emph{rebound} cost more th
 \emph{storm} in all nine conditions ($0.092$ to $0.141$, against $0.030$ to $0.059$ and $0.005$ to
 $0.011$), but on cell averages: on the cloud platform and the supply chain \emph{remote} cost more.
 Across systems the effect ranged from $-0.002$ to $0.214$; with the five systems as units, its mean
-of $0.095$ has a 95\% interval of $-0.008$ to $0.197$. Section~\ref{sec:direction} repeats the question
+of $0.095$ has a 95\% interval of $-0.008$ to $0.197$. Section~\ref{app:direction} repeats the question
 on 29 systems.
 
 \begin{table}[t]
@@ -406,8 +859,20 @@ on 29 systems.
   \end{tabular}
 \end{table}
 
-\section{Errors about actions, or errors that flatter acting?}
-\label{sec:direction}
+\paragraph{Departures from the plans.} The first study allowed a second part, with a language model, on
+the cases where a search with a list of known causes failed; and the study of blind causes
+(Appendix~\ref{sec:knowledge}) allowed a language-model reader. Neither was run: in the first, the only
+such case was links drawn at random, about which no reader could know anything; in the second, the
+value of knowing the causes exactly was already indistinguishable from zero.
+
+\paragraph{Learning from incidents in the first study.} A per-component correction of the mapped hazard
+was fitted by expectation--maximisation to twenty past incidents. \emph{Calibrated} adds the fitted
+rates to the map; \emph{informed} adds the true mechanism to them. \emph{Informed} is a reference, not an
+oracle: with no hidden mechanism it loses $0.007 \pm 0.006$ to \emph{naive}, the price of the fitted
+rates. The later studies use no fitted rates.
+
+\section{The study of 29 systems}
+\label{app:direction}
 
 In the first study the only error about actions, a missing \emph{rebound}, also makes the simulator
 optimistic about acting, while missing \emph{storm} and \emph{remote} make it, if anything,
@@ -488,111 +953,19 @@ never exceeded $0.007$, but 90 of those cells are ones where the planner never a
 harm are both near zero by construction. These cell-level facts follow largely from how the audit is built, since the planner acts only when it
 believes acting helps. In a third of the worlds with harm above $0.02$ the measured optimism was not
 positive: the audit captures only the hidden mechanism, not the errors from sensors and the map, and it
-values the planner's objective while harm is one sampled mission. Section~\ref{sec:account} measures
+values the planner's objective while harm is one sampled mission. Section~\ref{sec:errors} measures
 the full account.
-
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/direction.pdf}
-  \caption{\textbf{Left:} loss of the planner that trusts its simulator minus loss of doing nothing,
-  at full strength, with 95\% intervals over 29 systems. Orange: errors classed in advance as
-  flattering acting; blue: as discouraging it; grey: unclassified. \textbf{Right:} the same difference
-  against the optimism about acting measured at the planner's own decisions, one point per system,
-  mechanism, direction and strength (mean of 20 worlds).}
-  \label{fig:direction}
-\end{figure}
 
 \paragraph{Deciding less often.} An earlier version of this paper argued that a planner which
 re-observes every six steps absorbs errors about the world but not errors about its own actions. If so,
 deciding once at the start of the mission should increase the regret of missing \emph{storm} and
-\emph{remote}. On the five systems of Section~\ref{sec:general} at full strength (20 worlds each, seeds
+\emph{remote}. On the five systems of Section~\ref{app:first} at full strength (20 worlds each, seeds
 reserved for this part, reported without a mark), it did not: deciding once changed the regret against
 the reference planner by $-0.005 \pm 0.008$ for \emph{storm}, $-0.019 \pm 0.019$ for \emph{remote} and
 $-0.001 \pm 0.038$ for \emph{rebound}. We withdraw that explanation.
 
-\section{Where the harm comes from: an exact account}
-\label{sec:account}
-
-The audit of Section~\ref{sec:direction} swaps only the hidden mechanism into the planner's simulator,
-so it is not the optimism of Proposition~\ref{prop:account}: it ignores the planner's noisy map and its
-uncertain belief about which components have failed, and it is zero by construction where there is no
-hidden mechanism, although planning lost to doing nothing in a third of those worlds. This study, asked
-for by the reviews and \emph{not registered in advance}, measures the full account.
-
-\paragraph{Design.} At every decision where the planner acts, the chosen plan and doing nothing are
-valued, with the mean loss and 192 rollouts on common random numbers, under four simulators that
-differ one part at a time: the planner's own; the same with the true mechanism (the earlier audit); also
-with the true map and parameters, without noise; and also with the true failed components, a twin of
-the true world. The twin starts from the true failures but resets service and buffers, so its account
-is close to exact, not exact. The systems are the three generated environments and the five grid
-topologies with at least 15 buses (the hidden groups of \emph{storm} need 15 components), 20 new worlds
-each, with no error and each mechanism missing and phantom at full strength, greedy Monte Carlo at
-uncertainty 0.4. Systems are the unit (Table~\ref{tab:account}).
-
-\paragraph{The account closes.} In every condition the harm observed and the harm the twin accounts
-for agree within $0.015$ of mission loss; pooled over conditions, observed harm exceeds the twin's by
-$+0.007 \pm 0.009$, with systems as the unit, and the two correlate at $0.76$ over the 1{,}120 single
-worlds. The residual is positive in six of seven conditions and reliably so for a missing \emph{storm}
-($+0.008 \pm 0.006$), so the twin slightly underestimates harm, as expected from its reset of service.
-On single worlds the account is noisy (standard deviation of the residual $0.07$), which is why the
-earlier world-level statements of the audit were weak.
-
-\paragraph{Where the optimism comes from.} With no hidden mechanism the planner is slightly
-\emph{pessimistic} ($-0.012 \pm 0.011$), mostly about the state: it acts on failures it is unsure of,
-and they are worth less in its simulator than in the world. Its occasional losses to doing nothing
-there, a quarter of the worlds, are noise around a mean gain of $0.079$. With a missing
-\emph{rebound} the optimism, $0.164 \pm 0.078$, comes entirely from the mechanism ($0.192$), against a
-believed gain of $0.066$: the one condition where optimism exceeds believed gain on average, and the
-one where planning lost ($+0.095 \pm 0.051$). A phantom \emph{remote} is optimistic too ($+0.058 \pm
-0.050$, $0.076$ from the mechanism), but the planner believes in a larger gain ($0.110$), so planning
-still helped on average: optimism is necessary for harm, not sufficient, as Proposition~\ref{prop:account}
-says. A missing \emph{storm} flatters acting ($+0.057$) without making planning worse than doing
-nothing, which explains why the earlier audit found its sign hard to guess. The noisy map and
-parameters contribute less than $0.01$ in every condition. At the level of single worlds, the optimism
-exceeded the believed gain in 52\% of the worlds where planning lost and in 9\% of the others.
-
-\begin{table}[t]
-  \centering
-  \caption{The exact account (Proposition~\ref{prop:account}) on eight systems, 20 worlds each, mean
-  loss; means and 95\% intervals over systems. Harm: planning minus doing nothing, observed. Twin: the
-  harm the twin of the true world accounts for. Believed gain and optimism are summed over decisions;
-  the optimism is split into the parts due to the mechanism, the map and the state. Not registered in
-  advance.}
-  \label{tab:account}
-  \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{lrrrrrrr}
-    \toprule
-    Error & Harm & Twin & Believed gain & Optimism & Mechanism & Map & State \\
-    \midrule
-    None             & $-0.079 \pm 0.054$ & $-0.088$ & $0.076$ & $-0.012 \pm 0.011$ & $0$       & $-0.003$ & $-0.009$ \\
-    Missing storm    & $-0.005 \pm 0.013$ & $-0.013$ & $0.070$ & $+0.057 \pm 0.033$ & $+0.056$ & $+0.002$ & $-0.002$ \\
-    Phantom storm    & $-0.055 \pm 0.050$ & $-0.057$ & $0.022$ & $-0.035 \pm 0.035$ & $-0.024$ & $-0.001$ & $-0.009$ \\
-    Missing remote   & $-0.035 \pm 0.043$ & $-0.050$ & $0.068$ & $+0.018 \pm 0.022$ & $+0.010$ & $+0.005$ & $+0.003$ \\
-    Phantom remote   & $-0.046 \pm 0.054$ & $-0.052$ & $0.110$ & $+0.058 \pm 0.050$ & $+0.076$ & $-0.008$ & $-0.010$ \\
-    Missing rebound  & $+0.095 \pm 0.051$ & $+0.098$ & $0.066$ & $+0.164 \pm 0.078$ & $+0.192$ & $-0.005$ & $-0.024$ \\
-    Phantom rebound  & $-0.037 \pm 0.034$ & $-0.049$ & $0.045$ & $-0.004 \pm 0.008$ & $0$       & $+0.002$ & $-0.006$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\section{Repairing the simulator from incidents, and where it breaks}
-\label{sec:search}
-
-\paragraph{The search.} If a list of known mechanisms includes the right one, choosing among them by
-held-out likelihood is enough: a learner choosing among \emph{storm}, \emph{remote} and \emph{rebound}
-recognised \emph{rebound} in 345 of 360 worlds. Without such a list we search a small language of
-causes read as a sentence: \emph{components that are} (failed, isolated, being restored) \emph{raise
-the hazard of} (themselves, what they feed, what feeds them, any neighbour, components of the same
-kind, layer or group, everyone) \emph{for} (all targets, or one kind of component). It holds 160 to 178
-candidates on the generated environments, 80 on the grids and 248 to 431 on the systems written by
-outside agents. For each, one strength is fitted on half of the incidents and scored on the other
-half, both ways, and the best is kept only if its held-out log-likelihood gain exceeds $3 + \log K$ for
-$K$ candidates. In discrete time this is a point-process model with action covariates, close to
-network inference from cascades~\cite{gomez2011uncovering,daneshmand2014estimating} and to Granger
-causality for Hawkes processes~\cite{xu2016learning}. The search is never given the family of the true
-mechanism, but its language contains \emph{rebound} exactly, as the sentence \emph{isolated $\to$ any
-neighbour $\to$ any node}, with one strength to fit.
+\section{The search: best case and harder cases}
+\label{app:search}
 
 \paragraph{The best case.} On 120 judged worlds per case, the search left a reliable gap to the
 informed planner only for \emph{remote} at full strength ($0.047 \pm 0.016$); its gaps for
@@ -607,7 +980,7 @@ worlds, mostly \emph{failed $\to$ everyone}. With a hidden \emph{storm} at full 
 ``isolated components precede failures'' is confounded with ``many components are failing''.
 
 \paragraph{Harder cases.} A second study, planned after the reviews, ran the search on the 29 systems of
-Section~\ref{sec:direction} with \emph{rebound} at full strength and no fitted rates, in eight
+Section~\ref{app:direction} with \emph{rebound} at full strength and no fitted rates, in eight
 variants: the best case; the exact sentence removed from the language; a mechanism outside the language
 (the overload strikes components exactly two links from the isolated one, never one, with the same
 total hazard); operators who isolate the failed components with the most working neighbours; incidents
@@ -628,7 +1001,7 @@ systems, as in the first study, but in only 7\% on the written systems; these fa
 $0.0007 \pm 0.0008$.
 
 These recoveries say less than they seem. Under \emph{rebound} at full strength a planner forbidden to
-isolate does as well as the reference planner (Section~\ref{sec:direction}), so any cause that teaches
+isolate does as well as the reference planner (Section~\ref{app:direction}), so any cause that teaches
 the planner not to isolate recovers the whole loss. Outside the language, the search chose
 \emph{isolated $\to$ everyone} in 463 of 580 worlds, a cause that keeps the true trigger and does just
 that. The study cannot tell learning the mechanism from learning to abstain.
@@ -657,61 +1030,8 @@ that. The study cannot tell learning the mechanism from learning to abstain.
   \end{tabular}
 \end{table}
 
-\paragraph{Learning the mechanism, or learning to abstain?} A third study, planned after a second round
-of reviews, puts the search where isolating is worth something and where the right repair keeps some
-isolations. Isolating was worth more than $0.01$ on only three of the 29 systems, two of them grids, so it
-uses six public grid topologies: the IEEE 14, 24, 30, 39 and 57-bus cases and the 73-bus RTS-GMLC, built
-by the same rule. The hidden overload, at the per-link hazard of \emph{rebound} at full strength, either
-strikes every neighbour of an isolated bus, as before; or strikes only the generator buses next to an
-isolated bus, which the language says exactly (\emph{isolated $\to$ any neighbour $\to$ a generator});
-or strikes every neighbour but only while a generator bus is isolated, a trigger the language cannot
-express. Past operators isolate at random, or \emph{reactively}: the two working buses with the most
-failed neighbours, as one would before an expected failure. A new arm, \emph{never}, plans with the map
-but may not isolate. The marks asked that, where the reference planner beats \emph{never}, the search
-beat it too, on three variants, with the six systems as units and Holm correction (30 worlds per system).
-
-Two of the three marks were met (Table~\ref{tab:isolation}). When only generators are overloaded, the
-search beat never isolating by $0.018 \pm 0.014$ with random operators and $0.022 \pm 0.014$ with reactive
-ones, keeping 67\% and 83\% of the value of isolating and isolating as often as the reference planner.
-The two variants share their worlds and their hidden overload and differ only in the incidents, so
-they are one finding under two policies of the past operators, not two, and a thin one: the search beat
-never isolating on all six systems in both. The registered test, a one-sided $t$ test over systems,
-gives Holm-corrected $p = 0.021$ and $0.016$; an exact one-sided sign-flip test, added after the
-reviews because six systems strain the $t$ test, gives $p = 1/64$, the smallest six systems allow, or
-$0.047$ after Holm correction, and two-sided it would not pass. The exact sentence was chosen in only 47\%
-and 38\% of the worlds; in most of the others the search chose another sentence ending at a generator
-(84\% and 92\% in all). It learned to restrict isolation near generators rather than the precise
-trigger.
-When the trigger lay outside the language, it did not ($-0.002 \pm 0.029$): it kept 6\% of that value,
-and recovered a third of what trusting the map lost. With the overload on every neighbour, never
-isolating was as good as knowing the cause, and so was the search. With reactive operators and no hidden
-cause, the search chose a cause in 91\% of worlds, mostly spread along the map's own links, which these
-operators' actions confound with failure; the false discoveries cost $0.002 \pm 0.008$.
-
-\begin{table}[t]
-  \centering
-  \caption{Does the search learn the mechanism or only to stop isolating? Six grid topologies, 30 worlds
-  each; losses against the reference planner, 95\% intervals over systems. \emph{Never}: the map, with
-  isolation forbidden. Isolations per mission of the reference planner and of the search.}
-  \label{tab:isolation}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lrrrrc}
-    \toprule
-    Hidden overload, operators & Trust map & Never & Search & Isolations & Search beats never \\
-    \midrule
-    Every neighbour, random       & $+0.172 \pm 0.071$ & $-0.001 \pm 0.010$ & $+0.000 \pm 0.000$ & 0.0 / 0.0 & -- \\
-    Generators only, random       & $+0.059 \pm 0.038$ & $+0.026 \pm 0.018$ & $+0.009 \pm 0.018$ & 3.1 / 3.4 & met \\
-    After a generator, random     & $+0.059 \pm 0.038$ & $+0.042 \pm 0.023$ & $+0.039 \pm 0.030$ & 5.2 / 4.4 & not met \\
-    Generators only, reactive     & $+0.059 \pm 0.038$ & $+0.026 \pm 0.018$ & $+0.005 \pm 0.012$ & 3.1 / 3.4 & met \\
-    Every neighbour, reactive     & $+0.172 \pm 0.071$ & $-0.001 \pm 0.010$ & $+0.000 \pm 0.000$ & 0.0 / 0.0 & -- \\
-    None, reactive                & $0$                & $+0.052 \pm 0.026$ & $+0.002 \pm 0.008$ & 5.8 / 6.5 & -- \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\subsection{Simple remedies}
-\label{sec:remedies}
+\section{Simple remedies}
+\label{app:remedies}
 
 Picking one cause is not the only way to use incidents. This study, \emph{not registered in advance},
 adds three remedies from the related work, in simple forms, and a rule written by hand, to the six
@@ -735,7 +1055,7 @@ useful isolations ($+0.049 \pm 0.025$). On these new worlds the registered findi
 Table~\ref{tab:isolation} held with reactive operators, the search beating never isolating by $0.018
 \pm 0.012$ ($p = 0.010$), but not clearly with random ones ($0.013 \pm 0.017$, $p = 0.10$); with the
 trigger outside the language it again did not ($0.003 \pm 0.014$). The study answers the narrow
-question, whether these remedies would have changed the conclusions of Section~\ref{sec:search}: they
+question, whether these remedies would have changed the conclusions of Section~\ref{sec:repair}: they
 would not.
 
 \begin{table}[t]
@@ -761,8 +1081,8 @@ would not.
   \end{tabular}
 \end{table}
 
-\section{A world with power flows}
-\label{sec:physics}
+\section{The second power-flow world, without feedback}
+\label{app:physics2}
 
 On a real grid, what a lost bus costs is set by how power flows redistribute, which reaches lines far
 from the bus, not by a hazard on its neighbours~\cite{hines2010topological}. A topological simulator
@@ -772,7 +1092,7 @@ advance}, asks which of the two dominates for the planner of the earlier studies
 that knows the physics would gain. It replaces a first power-flow study that the reviews found flawed
 (Appendix~\ref{app:physics1}).
 
-\paragraph{Design.} The six grids of Section~\ref{sec:search} receive their MATPOWER
+\paragraph{Design.} The six grids of Section~\ref{sec:repair} receive their MATPOWER
 data~\cite{zimmerman2011matpower}: reactances and transformer taps, demand, generator outputs and
 limits. Units with no output in the case, which include the synchronous condensers but also units
 that are off, are not counted as generation; in IEEE 57 the case's outputs fall 322~MW short of demand,
@@ -804,12 +1124,12 @@ found in the first study, missions start with two failed buses, spread along lin
 of the earlier studies, and the topological coupling of service along lines is removed, the physics
 supplying the coupling in the world; these settings were chosen on three development worlds per grid,
 so that doing nothing leaves 14 to 32\% of demand unserved. The arms are doing nothing; \emph{naive},
-greedy Monte Carlo with the topological map, with the exact account of Section~\ref{sec:account},
+greedy Monte Carlo with the topological map, with the exact account of Section~\ref{sec:errors},
 whose twin knows the physics; \emph{never}, the map without isolation; and \emph{physics-aware}, the
 same planner whose simulator runs the power flow of the true world. With six grids as the unit and
 30 new worlds each, every outcome's table of 20 comparisons is Holm-corrected.
 
-\paragraph{Results.} No comparison survives the correction (Table~\ref{tab:physics}); what follows are
+\paragraph{Results.} No comparison survives the correction (Table~\ref{tab:physics2}); what follows are
 estimates, not findings. The topological planner beat doing nothing on average in every condition, by
 $0.017$ to $0.034$ of mission loss and 5 to 9 points of demand served, with wide intervals: the gain is
 large on IEEE 14 ($0.08$ to $0.15$ of loss, 17 to 32 points), small elsewhere, and slightly negative
@@ -838,7 +1158,7 @@ an isolated bus loses its lines, which the physics punishes and the topological 
   points. Optimism and its part due to the physics are those of the exact account of the topological
   planner. Holm correction over the 20 comparisons of each outcome leaves no $p$ below $0.25$. Not
   registered in advance.}
-  \label{tab:physics}
+  \label{tab:physics2}
   \footnotesize
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{lrrrrrr}
@@ -854,119 +1174,6 @@ an isolated bus loses its lines, which the physics punishes and the topological 
     \bottomrule
   \end{tabular}
 \end{table}
-
-\section{Related work}
-\label{sec:related}
-
-\paragraph{Planning with a wrong model.} That optimising against an estimate selects what it overvalues
-is the optimizer's curse~\cite{smith2006optimizer}; model-based reinforcement learning meets it as model
-exploitation and limits how far plans may trust the model~\cite{janner2019trust}, and model accuracy
-bounds the useful planning horizon~\cite{jiang2015dependence}. Safe policy improvement gives
-guarantees of not doing worse than a baseline policy, from confidence
-bounds~\cite{thomas2015high}, robust baseline regret~\cite{petrik2016safe} or bootstrapping on the
-baseline~\cite{laroche2019safe}; robust planning guards against a set of
-models~\cite{iyengar2005robust,nilim2005robust,wiesemann2013robust}. Offline model-based reinforcement
-learning counters the optimism we measure by penalising uncertain model
-regions~\cite{yu2020mopo,kidambi2020morel,yu2021combo}, sim-to-real transfer randomises the simulator
-instead~\cite{tobin2017domain}, and off-policy evaluation estimates a new policy's value from data
-gathered under another~\cite{thomas2016data}. Section~\ref{sec:remedies} compares with simple
-versions of three of these ideas, averaging over plausible models, planning against all of them and
-refusing actions some plausible model says are harmful; the account of Section~\ref{sec:account} needs
-the true world, which those methods do not have. That account is the performance-difference
-lemma~\cite{kakade2002approximately} applied to doing nothing as the baseline policy. Models that are judged by
-likelihood need not be good for control~\cite{lambert2020objective}, which motivates value-aware and
-value-equivalent models~\cite{farahmand2017value,grimm2020value} and decision-focused
-learning~\cite{wilder2019melding,elmachtoub2022smart}. Data collected under one policy can mislead about
-another~\cite{ross2012agnostic}, and predictions that change what they predict are
-performative~\cite{perdomo2020performative}. Recent work makes the decision-relevance point for learned
-world models~\cite{wang2026drpe,aguilar2026verified} and for simulators used to train language
-agents~\cite{mao2026errors}. We do not propose a method against these failures; we measure, in one
-domain, which errors trigger them and how the harm decomposes. Calibrating a simulator with an explicit model discrepancy term is the
-statistical answer to the same problem~\cite{kennedy2001bayesian}.
-
-\paragraph{Cascades and their data.} Models of cascading blackouts, with power flows~\cite{carreras2004complex,nedic2006criticality}
-or between interdependent networks~\cite{dobson2007complex,buldyrev2010catastrophic}, study how
-failures spread; topological models can mislead about
-power-grid vulnerability~\cite{hines2010topological}. Protective removal of components can stop or
-worsen a cascade~\cite{motter2004cascade}, and choosing which nodes or links to remove to contain a
-spreading process is network immunization~\cite{pastorsatorras2002immunization,tong2012gelling}; in grids, controlled islanding~\cite{senroy2006decision} is
-its real counterpart, switching lines out to relieve flows is optimised in transmission
-switching~\cite{fisher2008optimal}, interaction models learn which line outages lead to which from
-simulated cascades~\cite{qi2015interaction}, and topology control is learned in the L2RPN
-challenges~\cite{marot2020learning}; and in power networks removing a line can destabilise others,
-the physical analogue of \emph{rebound}~\cite{witthaut2012braess}. Utility outage data show propagation
-that is local in an influence graph but not on the grid~\cite{hines2017cascading,zhou2019influence}, and
-give statistics of cascade size~\cite{dobson2012estimating,dobson2016obtaining}. Inferring who
-influences whom from timed events is classical~\cite{gomez2010inferring,gomez2011uncovering,
-zhou2013learning,xu2016learning}, with recovery conditions that depend on the amount of
-data~\cite{daneshmand2014estimating}.
-
-\paragraph{Language models and simulators.} Language models have been used as world models for
-planning~\cite{hao2023reasoning,guan2023leveraging}, with limits that argue for external
-verifiers~\cite{kambhampati2024llms}, and to propose simulator structure then calibrated on
-data~\cite{holt2025gsim}; models that identify a simulator's limitation often still make the wrong
-design choice~\cite{hwang2026siris}. Agents adopt corrupted tool outputs~\cite{yang2026overreliance}, and
-perturbing tool transitions hurts more than perturbing observations~\cite{zhou2026agentrobustbench}. Our
-search plays the structural role without a model, as a baseline that such work could report.
-
-\section{Limitations}
-
-All decision worlds are simulated; only the outage records are real. The exact account needs the true
-world, which a real operator does not have; its twin resets service and buffers and so is close to
-exact, not exact, and it values the plans executed, not every candidate. Its split of the optimism
-swaps the parts in one order (mechanism, then map, then state); another order, or a Shapley split,
-could share the small map and state parts differently. We give no estimator of the optimism that does
-without the twin, so the account explains harm in the testbed but is not yet a tool. One planner, greedy Monte
-Carlo, is accounted for. On the grids, the parameters other than the electrical ones are drawn once
-per grid and the spread besides the power flow is topological; the power flow is DC and quasi-static,
-an isolated bus is de-energised with all its lines, which is not controlled islanding, and
-operators switch lines, redispatch and shed load to protect lines rather than isolate buses. The
-physics does not feed back into failures, so it cannot change the topological planner's actions, and
-the ratings of IEEE 14 and 57 are derived ones with no margin. With six grids, no comparison of Section~\ref{sec:physics} survives correction. The strengths of
-\emph{rebound} are large and set by hand. Incident timelines are complete and exact. The search's
-language contains \emph{rebound} exactly; the causes outside it were not repaired well, and the
-remedies of Section~\ref{sec:remedies} are simple versions of their families. The direction of each
-error was classed by hand. 24 of the 29 systems were written by language-model agents of one model
-family and weigh most in the averages over systems; isolating was worth something on only three of
-them. Effects are small in mission loss (planning is worth about $0.03$ on the 29 systems), though on
-the grids they amount to points of demand served. The studies were designed one after another, each
-after seeing the results of the previous ones, and no correction spans their marks; the registered
-plans were pushed only hours before their judgements, the three studies added after the third round of
-reviews were not registered at all, and the check that result files came from committed code was
-broken for every study before them.
-
-\section{Conclusion}
-
-Planning against a wrong simulator does worse than doing nothing exactly when the simulator's optimism
-about the executed plans exceeds the gain the planner believes in. Measured with a twin of the true
-world, the identity is an accounting check rather than a test, but its parts are informative: the
-overload that a planner's own isolations cause is the one error whose optimism, due to the hidden
-mechanism and not to the noisy map or belief, outweighed the believed gain; errors that discourage
-acting cost value but did not make planning worse than doing nothing; and a topological planner facing
-a power flow was, in our estimates, pessimistic rather than optimistic and did not lose to doing
-nothing, while a planner that knows the physics served more demand, by amounts that six grids cannot
-confirm. Where isolating matters, a
-likelihood search over readable causes learned which isolations are dangerous when its language could
-say what triggers them, and simple averaging or gating over plausible causes did no better. The
-practical reading is modest: ask of a simulator not how wrong it is but whether its errors favour the
-plans it recommends over doing nothing by more than the gain it promises; check it against recorded
-outcomes of acting; and expect a repair from incidents to work only if the language of causes can
-express what really triggers the failures.
-
-\paragraph{Reproducibility.} Code, plans with their dates, result files with the commit that produced
-them, and the scripts behind every number are at
-\repository, under \texttt{docs/}, \texttt{research/} and
-\texttt{results/}.
-
-\paragraph{Use of AI tools.} The blind systems of Appendix~\ref{sec:knowledge} were written by
-language-model agents, as described. An AI coding assistant helped write the software, draft and edit
-this text, and review an earlier version. The author designed the studies, checked every result and
-takes responsibility for the content.
-
-\bibliographystyle{plainnat}
-\bibliography{refs}
-
-\appendix
 
 \section{How much is knowledge of hidden causes worth here?}
 \label{sec:knowledge}
@@ -985,7 +1192,7 @@ nothing (Figure~\ref{fig:meaningful}). In this bank the value of knowing the cau
 indistinguishable from zero, but so is the room for it: planning itself gains only $0.031$. The 29
 responses are errors about actions at the strengths of \emph{rebound}, yet they cost nothing. Each
 touches one to three named parts and only when one particular part is isolated, and on these systems
-the planner isolates rarely (Section~\ref{sec:direction}): an error about actions matters when the
+the planner isolates rarely (Section~\ref{app:direction}): an error about actions matters when the
 plans the planner picks trigger it. A forward version of the search did slightly worse than ignoring
 the causes ($+0.0045$, $0.0000$ to $+0.0090$), mostly by adding groups of components that had failed
 together by chance. A development run with every hazard three times stronger was inconclusive
@@ -1054,7 +1261,7 @@ dispatch of IEEE 57 exceeded the units' limits. Its support for the bound, posit
 101 of 104 worlds where planning clearly lost, matched the base rate, positive in 97\% of all worlds.
 And in demand not served, the outcome a grid operator would read, the topological planner beat doing
 nothing in all 18 cells of grid and setting, including those where it lost in mission loss.
-Section~\ref{sec:physics} repeats the question with line trips, the cases' ratings and limits, a regime
+Section~\ref{sec:power} repeats the question with line trips, the cases' ratings and limits, a regime
 out of collapse and a planner that knows the physics, and finds no harm. Since the regime and the
 physics changed together, and the new physics feeds back into service but not into failures, it does
 not show which change removed the harm. The withdrawn

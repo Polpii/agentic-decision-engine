@@ -269,8 +269,11 @@ def self_check(path: Path = SELF_CHECK) -> None:
         c = by_system(part, lambda r: f(r, "self_check"))
         color = ORANGE if label == "Missing rebound" else (BLUE if way == "phantom" else GREY)
         face = color if way != "phantom" else "white"
-        legend = {"Missing rebound": "Missing rebound", "No error": "No error, other missing",
-                  "Phantom storm": "Phantom causes"}.get(label)
+        legend = {
+            "Missing rebound": "Missing rebound",
+            "No error": "No error, other missing",
+            "Phantom storm": "Phantom causes",
+        }.get(label)
         left.scatter([o[k] for k in c], [c[k] for k in c], s=12, facecolors=face, edgecolors=color,
                      linewidths=0.8, label=legend)  # fmt: skip
     left.axhline(0, color="#b8b8b8", linewidth=0.8)
@@ -279,13 +282,16 @@ def self_check(path: Path = SELF_CHECK) -> None:
     left.set_ylabel("Self-check (no twin)")
     left.set_title("One point per system and condition", fontsize=8, color=INK, loc="left")
     left.legend(frameon=False, fontsize=6.5, loc="upper left")
-    for y, (label, error, way) in enumerate(conditions):
+    for y, (_label, error, way) in enumerate(conditions):
         part = [r for r in data if r["error"] == error and r["direction"] == way]
         for dy, (a, color) in ((-0.15, ("naive", ORANGE)), (0.15, ("gated", BLUE))):
-            m, h = interval(np.array(list(by_system(part, lambda r, a=a: f(r, a) - f(r, "waiting")).values())))
+            m, h = interval(
+                np.array(list(by_system(part, lambda r, a=a: f(r, a) - f(r, "waiting")).values()))
+            )
+            name = "Search" if a == "naive" else "Gated search"
             right.errorbar([m], [y + dy], xerr=[h], color=color, marker="o", markersize=3.5,
                            linewidth=0, elinewidth=1.3, capsize=0,
-                           label=("Search" if a == "naive" else "Gated search") if y == 0 else None)  # fmt: skip
+                           label=name if y == 0 else None)  # fmt: skip
     right.axvline(0, color="#b8b8b8", linewidth=0.8)
     right.set_yticks(range(len(conditions)), [c[0] for c in conditions])
     right.invert_yaxis()

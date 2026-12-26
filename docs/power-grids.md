@@ -110,7 +110,8 @@ simulator of a planner that knows the physics.
 - **Isolation de-energises a bus.** That is not controlled islanding.
 
 The natural next study would make trips persist and let overloads raise bus hazard, so that the
-physics changes what the planner observes and does.
+physics changes what the planner observes and does. That study is
+[`feedback-grids.md`](feedback-grids.md).
 
 ## Reading
 
