@@ -241,8 +241,65 @@ def main_study() -> None:
     plt.close(fig)
 
 
+SELF_CHECK = RESULTS / "self-check" / "evaluation.csv"
+
+
+def self_check(path: Path = SELF_CHECK) -> None:
+    """The self-check against the twin's optimism, and what the gate does, by condition."""
+    data = rows(path)
+    conditions = [
+        ("No error", "none", "none"),
+        ("Missing storm", "storm", "missing"),
+        ("Phantom storm", "storm", "phantom"),
+        ("Missing remote", "remote", "missing"),
+        ("Phantom remote", "remote", "phantom"),
+        ("Missing rebound", "rebound", "missing"),
+        ("Phantom rebound", "rebound", "phantom"),
+    ]
+
+    def f(r: dict[str, str], k: str) -> float:
+        return float(r[k])
+
+    fig, (left, right) = plt.subplots(
+        1, 2, figsize=(6.9, 2.8), gridspec_kw={"width_ratios": [1.1, 1]}
+    )
+    for label, error, way in conditions:
+        part = [r for r in data if r["error"] == error and r["direction"] == way]
+        o = by_system(part, lambda r: f(r, "gain_planner") - f(r, "gain_world"))
+        c = by_system(part, lambda r: f(r, "self_check"))
+        color = ORANGE if label == "Missing rebound" else (BLUE if way == "phantom" else GREY)
+        face = color if way != "phantom" else "white"
+        legend = {"Missing rebound": "Missing rebound", "No error": "No error, other missing",
+                  "Phantom storm": "Phantom causes"}.get(label)
+        left.scatter([o[k] for k in c], [c[k] for k in c], s=12, facecolors=face, edgecolors=color,
+                     linewidths=0.8, label=legend)  # fmt: skip
+    left.axhline(0, color="#b8b8b8", linewidth=0.8)
+    left.axvline(0, color="#b8b8b8", linewidth=0.8)
+    left.set_xlabel("Optimism measured by the twin")
+    left.set_ylabel("Self-check (no twin)")
+    left.set_title("One point per system and condition", fontsize=8, color=INK, loc="left")
+    left.legend(frameon=False, fontsize=6.5, loc="upper left")
+    for y, (label, error, way) in enumerate(conditions):
+        part = [r for r in data if r["error"] == error and r["direction"] == way]
+        for dy, (a, color) in ((-0.15, ("naive", ORANGE)), (0.15, ("gated", BLUE))):
+            m, h = interval(np.array(list(by_system(part, lambda r, a=a: f(r, a) - f(r, "waiting")).values())))
+            right.errorbar([m], [y + dy], xerr=[h], color=color, marker="o", markersize=3.5,
+                           linewidth=0, elinewidth=1.3, capsize=0,
+                           label=("Search" if a == "naive" else "Gated search") if y == 0 else None)  # fmt: skip
+    right.axvline(0, color="#b8b8b8", linewidth=0.8)
+    right.set_yticks(range(len(conditions)), [c[0] for c in conditions])
+    right.invert_yaxis()
+    right.set_xlabel("Loss minus doing nothing")
+    right.spines["left"].set_visible(False)
+    right.tick_params(axis="y", length=0)
+    right.legend(frameon=False, fontsize=6.5, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(OUT / "self-check.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for draw in (wrong_simulator, generality, direction, meaningful):
+    for draw in (wrong_simulator, generality, direction, meaningful, self_check):
         draw()
         print(f"wrote paper/figures/{draw.__name__.replace('_', '-')}.pdf")
