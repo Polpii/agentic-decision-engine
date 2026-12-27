@@ -1,0 +1,40 @@
+% Figure 1: what a planner can and cannot observe after acting. Included by main.tex.
+\begin{tikzpicture}[
+    node distance=1.2cm,
+    comp/.style={circle, draw=black!70, thick, minimum size=7mm, inner sep=0pt, font=\footnotesize},
+    iso/.style={comp, fill=black!15, draw=black, densely dashed},
+    hot/.style={comp, fill=orange!35},
+    link/.style={-{Stealth[length=2mm]}, black!55, thick},
+    phantom/.style={-{Stealth[length=2mm]}, blue!60!black, thick, dashed},
+    note/.style={font=\footnotesize, align=center, text width=6.4cm},
+  ]
+  % Left: an error the plan triggers.
+  \begin{scope}
+    \node[iso] (i) {$i$};
+    \node[hot, above right=0.5cm and 1.1cm of i] (a) {$a$};
+    \node[hot, below right=0.5cm and 1.1cm of i] (b) {$b$};
+    \node[comp, right=2.6cm of i] (c) {$c$};
+    \node[comp, left=1.2cm of i] (d) {$d$};
+    \draw[link] (a) -- (c); \draw[link] (b) -- (c); \draw[link] (d) -- (i);
+    \draw[orange!80!black, very thick, -{Stealth[length=2mm]}] (i) to[bend left=25] node[above left, font=\scriptsize, pos=0.45] {overload} (a);
+    \draw[orange!80!black, very thick, -{Stealth[length=2mm]}] (i) to[bend right=25] node[below left, font=\scriptsize, pos=0.45] {overload} (b);
+    \node[note, below=1.35cm of i, xshift=0.9cm] {\textbf{An error the plan triggers.} Isolating $i$ overloads its
+      neighbours, which the simulator does not know. The failures happen where the plan acts, on the
+      executed trajectory: the self-check sees them.};
+    \node[font=\small\bfseries, above=1.1cm of i, xshift=0.9cm] {visible};
+  \end{scope}
+  % Right: a fear the plan acts on.
+  \begin{scope}[xshift=8.2cm]
+    \node[iso] (i2) {$i$};
+    \node[comp, right=2.4cm of i2] (j2) {$j$};
+    \node[comp, above right=0.5cm and 1.1cm of i2] (a2) {$a$};
+    \node[comp, left=1.2cm of i2] (d2) {$d$};
+    \draw[link] (i2) -- (a2); \draw[link] (d2) -- (i2);
+    \draw[phantom] (i2) to[bend right=30] node[below, font=\scriptsize] {feared link} (j2);
+    \node[font=\Large, text=blue!60!black] at ($(i2)!0.42!(j2) + (0,-0.42)$) {$\times$};
+    \node[note, below=1.35cm of i2, xshift=0.9cm] {\textbf{A fear the plan acts on.} The simulator believes
+      a failure of $i$ would spread to $j$, so it isolates $i$. The link is not there, but isolation
+      cuts it either way: nothing on the executed trajectory can tell.};
+    \node[font=\small\bfseries, above=1.1cm of i2, xshift=0.9cm] {invisible};
+  \end{scope}
+\end{tikzpicture}

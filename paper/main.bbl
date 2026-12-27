@@ -19,7 +19,7 @@ Mohammed Alshiekh, Roderick Bloem, R{\"u}diger Ehlers, Bettina K{\"o}nighofer,
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial
   Intelligence}, 2018.
 
-\bibitem[Angrist and Pischke(2009)]{angrist2009mostly}
+\bibitem[Angrist \& Pischke(2009)Angrist and Pischke]{angrist2009mostly}
 Joshua~D. Angrist and J{\"o}rn-Steffen Pischke.
 \newblock \emph{Mostly Harmless Econometrics: An Empiricist's Companion}.
 \newblock Princeton University Press, 2009.
@@ -93,7 +93,7 @@ Ian Dobson, Benjamin~A. Carreras, David~E. Newman, and Jos{\'e}~Miguel
 \newblock \emph{IEEE Transactions on Power Systems}, 31\penalty0 (6):\penalty0
   4831--4841, 2016.
 
-\bibitem[Elmachtoub and Grigas(2022)]{elmachtoub2022smart}
+\bibitem[Elmachtoub \& Grigas(2022)Elmachtoub and Grigas]{elmachtoub2022smart}
 Adam~N. Elmachtoub and Paul Grigas.
 \newblock Smart ``predict, then optimize''.
 \newblock \emph{Management Science}, 68\penalty0 (1):\penalty0 9--26, 2022.
@@ -122,7 +122,7 @@ Andrew Gelman, Xiao-Li Meng, and Hal Stern.
 Manuel Gomez~Rodriguez, Jure Leskovec, and Andreas Krause.
 \newblock Inferring networks of diffusion and influence.
 \newblock In \emph{Proceedings of the 16th ACM SIGKDD International Conference
-  on Knowledge Discovery and Data Mining}, pages 1019--1028, 2010.
+  on Knowledge Discovery and Data Mining}, pp.\  1019--1028, 2010.
 
 \bibitem[Gomez-Rodriguez et~al.(2011)Gomez-Rodriguez, Balduzzi, and
   Sch{\"o}lkopf]{gomez2011uncovering}
@@ -150,7 +150,7 @@ Shibo Hao, Yi~Gu, Haodi Ma, et~al.
 \newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
   Natural Language Processing}, 2023.
 
-\bibitem[Harrison and March(1984)]{harrison1984decision}
+\bibitem[Harrison \& March(1984)Harrison and March]{harrison1984decision}
 J.~Richard Harrison and James~G. March.
 \newblock Decision making and postdecision surprises.
 \newblock \emph{Administrative Science Quarterly}, 29\penalty0 (1):\penalty0
@@ -201,11 +201,11 @@ Nan Jiang, Alex Kulesza, Satinder Singh, and Richard Lewis.
 \newblock In \emph{Proceedings of the International Conference on Autonomous
   Agents and Multiagent Systems}, 2015.
 
-\bibitem[Kakade and Langford(2002)]{kakade2002approximately}
+\bibitem[Kakade \& Langford(2002)Kakade and Langford]{kakade2002approximately}
 Sham Kakade and John Langford.
 \newblock Approximately optimal approximate reinforcement learning.
 \newblock In \emph{Proceedings of the 19th International Conference on Machine
-  Learning}, pages 267--274. Morgan Kaufmann, 2002.
+  Learning}, pp.\  267--274. Morgan Kaufmann, 2002.
 
 \bibitem[Kambhampati et~al.(2024)Kambhampati, Valmeekam, Guan,
   et~al.]{kambhampati2024llms}
@@ -215,12 +215,12 @@ Subbarao Kambhampati, Karthik Valmeekam, Lin Guan, et~al.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning}, 2024.
 
-\bibitem[Kearns and Singh(2002)]{kearns2002near}
+\bibitem[Kearns \& Singh(2002)Kearns and Singh]{kearns2002near}
 Michael Kearns and Satinder Singh.
 \newblock Near-optimal reinforcement learning in polynomial time.
 \newblock \emph{Machine Learning}, 49:\penalty0 209--232, 2002.
 
-\bibitem[Kennedy and O'Hagan(2001)]{kennedy2001bayesian}
+\bibitem[Kennedy \& O'Hagan(2001)Kennedy and O'Hagan]{kennedy2001bayesian}
 Marc~C. Kennedy and Anthony O'Hagan.
 \newblock Bayesian calibration of computer models.
 \newblock \emph{Journal of the Royal Statistical Society: Series B},
@@ -273,13 +273,14 @@ Dusko~P. Nedic, Ian Dobson, Daniel~S. Kirschen, Benjamin~A. Carreras, and
 \newblock \emph{International Journal of Electrical Power \& Energy Systems},
   28\penalty0 (9):\penalty0 627--633, 2006.
 
-\bibitem[Nilim and El~Ghaoui(2005)]{nilim2005robust}
+\bibitem[Nilim \& El~Ghaoui(2005)Nilim and El~Ghaoui]{nilim2005robust}
 Arnab Nilim and Laurent El~Ghaoui.
 \newblock Robust control of {M}arkov decision processes with uncertain
   transition matrices.
 \newblock \emph{Operations Research}, 53\penalty0 (5):\penalty0 780--798, 2005.
 
-\bibitem[Pastor-Satorras and Vespignani(2002)]{pastorsatorras2002immunization}
+\bibitem[Pastor-Satorras \& Vespignani(2002)Pastor-Satorras and
+  Vespignani]{pastorsatorras2002immunization}
 Romualdo Pastor-Satorras and Alessandro Vespignani.
 \newblock Immunization of complex networks.
 \newblock \emph{Physical Review E}, 65:\penalty0 036104, 2002.
@@ -304,7 +305,7 @@ Junjian Qi, Kai Sun, and Shengwei Mei.
 \newblock \emph{IEEE Transactions on Power Systems}, 30\penalty0 (2):\penalty0
   804--819, 2015.
 
-\bibitem[Ross and Bagnell(2012)]{ross2012agnostic}
+\bibitem[Ross \& Bagnell(2012)Ross and Bagnell]{ross2012agnostic}
 St{\'e}phane Ross and J.~Andrew Bagnell.
 \newblock Agnostic system identification for model-based reinforcement
   learning.
@@ -324,18 +325,18 @@ Nilanjan Senroy, Gerald~T. Heydt, and Vijay Vittal.
 \newblock \emph{IEEE Transactions on Power Systems}, 21\penalty0 (4):\penalty0
   1790--1797, 2006.
 
-\bibitem[Smith and Winkler(2006)]{smith2006optimizer}
+\bibitem[Smith \& Winkler(2006)Smith and Winkler]{smith2006optimizer}
 James~E. Smith and Robert~L. Winkler.
 \newblock The optimizer's curse: Skepticism and postdecision surprise in
   decision analysis.
 \newblock \emph{Management Science}, 52\penalty0 (3):\penalty0 311--322, 2006.
 
-\bibitem[Thomas and Brunskill(2016)]{thomas2016data}
+\bibitem[Thomas \& Brunskill(2016)Thomas and Brunskill]{thomas2016data}
 Philip~S. Thomas and Emma Brunskill.
 \newblock Data-efficient off-policy policy evaluation for reinforcement
   learning.
 \newblock In \emph{Proceedings of the 33rd International Conference on Machine
-  Learning}, pages 2139--2148, 2016.
+  Learning}, pp.\  2139--2148, 2016.
 
 \bibitem[Thomas et~al.(2015)Thomas, Theocharous, and
   Ghavamzadeh]{thomas2015high}
@@ -351,7 +352,7 @@ Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, and
 \newblock Domain randomization for transferring deep neural networks from
   simulation to the real world.
 \newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
-  Systems (IROS)}, pages 23--30, 2017.
+  Systems (IROS)}, pp.\  23--30, 2017.
 
 \bibitem[Tong et~al.(2012)Tong, Prakash, Eliassi-Rad, Faloutsos, and
   Faloutsos]{tong2012gelling}
@@ -359,7 +360,7 @@ Hanghang Tong, B.~Aditya Prakash, Tina Eliassi-Rad, Michalis Faloutsos, and
   Christos Faloutsos.
 \newblock Gelling, and melting, large graphs by edge manipulation.
 \newblock In \emph{Proceedings of the 21st ACM International Conference on
-  Information and Knowledge Management}, pages 245--254, 2012.
+  Information and Knowledge Management}, pp.\  245--254, 2012.
 \newblock \doi{10.1145/2396761.2396795}.
 
 \bibitem[Wang et~al.(2026)Wang, Fan, and Huang]{wang2026drpe}
@@ -382,7 +383,7 @@ Bryan Wilder, Bistra Dilkina, and Milind Tambe.
 \newblock In \emph{Proceedings of the AAAI Conference on Artificial
   Intelligence}, 2019.
 
-\bibitem[Witthaut and Timme(2012)]{witthaut2012braess}
+\bibitem[Witthaut \& Timme(2012)Witthaut and Timme]{witthaut2012braess}
 Dirk Witthaut and Marc Timme.
 \newblock {B}raess's paradox in oscillator networks, desynchronization and
   power outage.

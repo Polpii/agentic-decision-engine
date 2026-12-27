@@ -92,6 +92,7 @@ class Cautious(Watched):
     probe = False  # at most one isolation until a period with an isolation has been seen
     rule = False  # stop isolating once a period's self-check exceeds its believed gain
     quick = False  # first decision periods of QUICK steps
+    margin = 1.0  # the rule stops once the self-check exceeds the believed gain times this
 
     def __init__(
         self, config: MissionConfig, truth: Mechanism, system: CompiledSystem, believed: Mechanism
@@ -128,7 +129,7 @@ class Cautious(Watched):
         gain = self.record["believed_epoch_gain"] - gain
         if not self.seen:
             self.record["probe_check"], self.record["probe_gain"] = check, gain
-        if self.rule and check > gain:
+        if self.rule and check > self.margin * gain:
             self.record["stopped_at"] = float(self.world.t)
             self.config = no_isolation(self.config)
         elif self.probe and not self.seen:
