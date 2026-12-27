@@ -30,7 +30,10 @@ NAMES = re.compile(r"arslan|polpii|future technologies", re.IGNORECASE)
 
 def main() -> None:
     archive = subprocess.run(
-        ["git", "archive", "--format=zip", "HEAD"], cwd=ROOT, capture_output=True, check=True
+        ["git", "archive", "--format=zip", "HEAD"],  # noqa: S607 - git from the PATH
+        cwd=ROOT,
+        capture_output=True,
+        check=True,
     ).stdout
     left = []
     with (

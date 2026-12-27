@@ -49,10 +49,11 @@ Usage:
 from __future__ import annotations
 
 import csv
+import json
 import os
 import sys
 from collections.abc import Callable
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 for _name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
@@ -365,14 +366,39 @@ def main(part: str) -> None:
     first, count = SEEDS[part]
     jobs = [(s, first + i) for i in range(count) for s in SYSTEMS]
     workers = int(os.environ.get("ADIE_WORKERS", max(1, (os.cpu_count() or 2) * 5 // 8)))
-    with ProcessPoolExecutor(workers) as pool:  # fewer workers where memory is short
-        rows = [r for batch in pool.map(run, jobs, chunksize=1) for r in batch]
     OUT.mkdir(parents=True, exist_ok=True)
+    # Each finished world is written at once, so a run cut short resumes where it stopped;
+    # every world is fixed by its system and seed, so resuming does not change any result.
+    partial = OUT / f"{part}.partial.jsonl"
+    done: dict[int, list[dict[str, object]]] = {}
+    if partial.exists():
+        for line in partial.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError:  # a line cut off when the machine stopped
+                    continue
+                done[entry["job"]] = entry["rows"]
+    todo = [i for i in range(len(jobs)) if i not in done]
+    print(f"{len(done)} of {len(jobs)} worlds already done, {len(todo)} to run", flush=True)
+    with (
+        ProcessPoolExecutor(workers) as pool,  # fewer workers where memory is short
+        partial.open("a", encoding="utf-8") as log,
+    ):
+        futures = {pool.submit(run, jobs[i]): i for i in todo}
+        for future in as_completed(futures):
+            i = futures[future]
+            done[i] = future.result()
+            log.write(json.dumps({"job": i, "rows": done[i]}) + "\n")
+            log.flush()
+            os.fsync(log.fileno())
+    rows = [r for i in range(len(jobs)) for r in done[i]]
     with (OUT / f"{part}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     provenance(part, first, count, OUT)
+    partial.unlink()
     print(report(read(part)))
 
 

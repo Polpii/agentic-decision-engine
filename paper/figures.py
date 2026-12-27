@@ -323,9 +323,20 @@ def caution(path: Path = BLIND) -> None:
     def gap(condition: str, arm: str) -> float:
         part = [r for r in eight if (r["error"] == "none" and condition == "none")
                 or f"{r['direction']} {r['error']}" == condition]  # fmt: skip
-        return float(np.mean(list(by_system(part, lambda r: float(r["search"]) - float(r[arm])).values())))
+        return float(
+            np.mean(list(by_system(part, lambda r: float(r["search"]) - float(r[arm])).values()))
+        )
 
-    blind = ["capped", "penalty1", "penalty2", "penalty3", "penalty4", "confident1", "confident2", "never"]
+    blind = [
+        "capped",
+        "penalty1",
+        "penalty2",
+        "penalty3",
+        "penalty4",
+        "confident1",
+        "confident2",
+        "never",
+    ]
     names = {"capped": "cap", "penalty1": "", "penalty2": "", "penalty3": "", "penalty4": "price",
              "confident1": "conf.", "confident2": "conf.", "never": "never"}  # fmt: skip
     fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.5), sharex=True)
@@ -350,7 +361,8 @@ def caution(path: Path = BLIND) -> None:
         ax.plot(price["matched_probe"], saved["matched_probe"], color=GREY, marker="o",
                 markersize=5, linewidth=0, label="random stop, probe's rate")  # fmt: skip
         ax.plot(price["probe"], saved["probe"], color=ORANGE, marker="*", markersize=10,
-                linewidth=0, markeredgecolor="white", markeredgewidth=0.6, label="probe")  # fmt: skip
+                linewidth=0, markeredgecolor="white", markeredgewidth=0.6,
+                label="probe")  # fmt: skip
         ax.annotate("probe", (price["probe"], saved["probe"]), textcoords="offset points",
                     xytext=(5, 4), fontsize=7, color=INK, weight="bold")  # fmt: skip
         ax.axhline(0, color="#b8b8b8", linewidth=0.8)
