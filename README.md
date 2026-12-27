@@ -157,6 +157,12 @@ simulated world causes of failure that the planner does not know.
   tracked optimism no better than the plain forecast error, and it is blind, as the account predicts, to errors about what would happen
   without acting. Stopping isolation when it fired lowered that harm, not significantly, and too late to avoid it
   ([docs/self-check.md](docs/self-check.md), not registered in advance).
+- Acting on the self-check after a cautious first decision works for the error it can see. A planner
+  that isolates one component, then stops once the check exceeds the gain it believed in (a rule with no
+  threshold), removed an estimated 70% of the harm of the self-inflicted overload on 32 systems
+  (Holm p = 0.012), for about 7% of the value of planning where nothing was hidden. It did nothing
+  measurable against the phantom links, as predicted
+  ([docs/cautious.md](docs/cautious.md), not registered in advance).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">

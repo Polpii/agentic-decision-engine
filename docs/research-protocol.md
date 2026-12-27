@@ -109,3 +109,11 @@ These were made on development seeds and are recorded because they shape the res
   - The feedback study's provenance file records the commit at the end of its run (b9a0538). Commits made during
     the run touched only `docs/`, `paper/` and `results/`, so the code under `research/` and `src/` is
     that of ae3173a.
+- 2026-12-27: one more study, after the sixth round of reviews, was not registered in advance:
+  [cautious.md](cautious.md), a planner that probes with one isolation and stops once its self-check
+  exceeds the gain it believed in.
+  - The rule has no parameter, so no development seeds were used.
+  - The quick probe, and the budget of its decisions, were added after a timing run on three worlds.
+    The one-seed check then showed that its rule often stops on noise. The rule was not changed.
+  - The code was committed (9a276c4) before the evaluation ran, and the evaluation ran once, with
+    four workers.

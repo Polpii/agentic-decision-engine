@@ -37,9 +37,13 @@ flows was not detectably worse than doing nothing, while one that knew the flows
 every grid. The first term of the optimism can be observed after each decision; the second cannot. A
 self-check that compares forecasts with outcomes where the plan acts, against where it does not, needs
 no twin and moved mainly for the self-inflicted overload, but it is blind to errors about inaction, and
-as a measure of optimism in single worlds it did no better than the plain forecast error. A planner can
-audit the consequences of its actions, but not its fears, and fears can do harm. Five studies were
-registered in advance; the others, including the power-grid and self-check studies, were not.
+as a measure of optimism in single worlds it did no better than the plain forecast error. Acted on
+after a cautious first decision, it becomes a remedy with no parameter: a planner that isolates one
+component, then stops once the check exceeds the gain it believed in, removed an estimated 70\% of the
+harm of the self-inflicted overload on 32 systems, at a cost of 7\% of the value of planning where
+nothing was hidden, and none of the harm of the phantom links. A planner can audit the consequences of
+its actions, but not its fears, and fears can do harm. Five studies were registered in advance; the
+others, including the power-grid, self-check and probe studies, were not.
 \end{abstract}
 
 \section{Introduction}
@@ -91,8 +95,12 @@ Our findings, across studies that were registered in advance and studies that we
         account had shown which error was harmful, and on the analyses written before its run it tracked
         optimism and loss in single worlds no better than the plain forecast error. It is blind, as
         Equation~\ref{eq:split} predicts, to errors about what would happen without acting, including the
-        phantom links that did harm. A planner that stopped isolating when it fired lost less, by an
-        estimated third, but not significantly after correction, and too late to avoid the harm
+        phantom links that did harm. Acting on it after the fact came too late; acting on it after a
+        cautious first decision did not. A planner that isolates one component, then stops once the
+        check exceeds the gain it believed in, a rule with no threshold, lowered the harm of the
+        self-inflicted overload by an estimated 70\% on 32 systems (Holm $p = 0.012$), leaving planning
+        not detectably worse than doing nothing, for about 7\% of the value of planning where nothing
+        was hidden; against the phantom links it did nothing measurable, as predicted
         (Section~\ref{sec:selfcheck}).
   \item \textbf{Repair from incidents works when the language of causes can express the trigger.} A
         held-out likelihood search over readable causes learned to restrict isolation near generators
@@ -242,8 +250,9 @@ Five studies wrote their arms, measures and pass marks in a dated document of th
 before the run that decides them: the first study and its replication, the study of 29 systems, and
 two studies of the search. Those written after reviews of an earlier version were pushed only hours
 before their judgement, and for the earlier ones the dates are those of the commits. The other studies
-(the exact account, the simple remedies, the power-flow worlds and the self-check) were \emph{not
-registered in advance}: their settings were chosen on development seeds, their analyses written in the
+(the exact account, the simple remedies, the power-flow worlds, the self-check and the probe) were
+\emph{not registered in advance}: their settings were chosen on development seeds (the probe has no
+setting to choose), their analyses written in the
 scripts before the evaluation seeds ran, and each was run once on new seeds, but no plan was published
 first, and none named a primary comparison: we read them as exploratory and give Holm-corrected
 values beside uncorrected ones. Table~\ref{tab:claims} lists every claim with its status. Every result file records the commit
@@ -270,6 +279,7 @@ meant for did not arise (Appendix~\ref{app:first}).
     Phantom & naive plus a mechanism the world does not have & \S\ref{sec:errors}, \S\ref{sec:selfcheck} \\
     Physics-aware & naive with the power flow and feedback of the true world & \S\ref{sec:power} \\
     Gated & naive that stops isolating once its self-check fires & \S\ref{sec:power}, \S\ref{sec:selfcheck} \\
+    Probe & one isolation first, then stops if the check exceeds the believed gain & \S\ref{sec:selfcheck} \\
     Search & naive plus the cause chosen from incidents & \S\ref{sec:repair} \\
     Averaged, union, gate, rule & remedies from incidents; Appendix~\ref{app:remedies} & \S\ref{sec:repair} \\
     Twin & true system, state, parameters and mechanism; values plans only & \S\ref{sec:errors}--\ref{sec:selfcheck} \\
@@ -306,6 +316,9 @@ meant for did not arise (Appendix~\ref{app:first}).
     The self-check tracks optimism and true losses (written before the run) & \S\ref{sec:selfcheck} & no & weakly, no better than the plain residual: Spearman $0.17$ ($0.32$), AUC $0.59$ ($0.62$) \\
     \ldots{} moves mainly for the error the plan triggers, not for errors about inaction & \S\ref{sec:selfcheck} & no & missing \emph{rebound} $+0.027 \pm 0.013$ against at most $0.006$; AUC $0.78$, after the run; phantom \emph{remote} $-0.001$ at optimism $+0.069$ \\
     Gating on the self-check reduces harm & \S\ref{sec:selfcheck}, \S\ref{sec:power} & no & $-0.028 \pm 0.025$, Holm $0.56$; still worse than doing nothing; no effect on the grids \\
+    A probe then the check reduces the harm of a missing \emph{rebound} & \S\ref{sec:selfcheck} & no & $-0.017 \pm 0.011$, Holm $0.012$, 32 systems, 20 lower and none higher; then $+0.007 \pm 0.013$ against doing nothing \\
+    \ldots{} but not of a phantom \emph{remote} & \S\ref{sec:selfcheck} & no & against the search $+0.002 \pm 0.006$; still worse than doing nothing, $+0.031$, Holm $0.001$ \\
+    \ldots{} at a small price where nothing is hidden & \S\ref{sec:selfcheck} & no & $+0.003 \pm 0.002$, Holm $0.071$, 7\% of the value of planning; 13\% on the eight systems \\
     The search recovers half the loss with the cause outside its language & \S\ref{sec:repair} & yes & met, 80\% [70, 88] \\
     The search beats never isolating when only generators are overloaded & \S\ref{sec:repair} & yes & met: registered one-sided $t$, Holm $p = 0.021$ and $0.016$; exact one-sided sign-flip Holm $0.047$; new worlds two-sided $p = 0.10$ and $0.010$, not registered \\
     \ldots{} and when the trigger is outside its language & \S\ref{sec:repair} & yes & not met \\
@@ -596,6 +609,68 @@ the first decision have done most of the damage. Seeing the consequences of one'
 limits harm only when actions are repeated, and a cautious first decision, or a probe, would be needed
 to do better.
 
+\paragraph{Probe, then commit.} A last study, \emph{not registered in advance}, tests that remedy. The
+\emph{probe} planner isolates at most one component until it has seen one decision period with an
+isolation, then compares that period's self-check with the gain it believed the period's plan would
+bring. Read through Proposition~\ref{prop:account} one period at a time, the self-check estimates the
+optimism about an action-triggered error, so the observed true gain of the period is about the believed
+gain minus the check; the rule stops isolating for the rest of the mission once the check exceeds the
+believed gain, and otherwise lifts the limit to the usual three isolations per decision. The rule has
+no threshold to tune. To separate its parts, the \emph{rule} arm applies it from a full first decision,
+the \emph{start} arm limits the first isolation without the rule, and \emph{capped} allows one
+isolation per decision throughout. A \emph{quick} probe shortens the first period to two steps and the
+second to four, so it decides once more than the others; it was added after a timing run on three
+worlds, and the one-seed check of the code then showed that over two steps the believed gain is so
+small that its rule often stops on noise. We report it as exploratory. Systems: the eight of the exact
+account and the 24 written systems, where a phantom \emph{remote} did harm; every condition at full
+strength, 20 new worlds per system. Six comparisons were written in the script before the run, Holm
+over them: probe against the search and against doing nothing, for a missing \emph{rebound} (the method
+where the plan triggers the error), for a phantom \emph{remote} (the prediction that it cannot see a
+fear, as probe against start) and with no error (the price of caution).
+
+\paragraph{The probe stops the harm it can see, not the one it cannot.} For a missing \emph{rebound},
+the probe lowered the loss of the search by $0.017 \pm 0.011$ (Holm $p = 0.012$), on 20 of the 32
+systems, higher on none and equal on the other twelve, an estimated 70\% of the
+harm (Table~\ref{tab:cautious}). Planning was then not detectably worse than doing nothing ($+0.007 \pm
+0.013$, Holm $0.28$); on the eight systems, where the harm lives, it went from $+0.092$ to $+0.035$. The
+two parts combine: caution alone lowered the loss by $0.004$ and the rule alone by $0.012$. At the
+probe, the check read $+0.009$ against a believed gain of $0.008$ in these worlds, and between $-0.002$
+and $+0.003$ against gains of $0.007$ to $0.016$ in the others. For a phantom \emph{remote} the probe
+did nothing measurable against the search ($+0.002 \pm 0.006$): the rule, which stopped in 28\% of
+those worlds although the check averaged $-0.002$, removed 8\% of the harm left by caution ($0.003 \pm
+0.002$, Holm $0.006$), and planning stayed worse than doing nothing ($+0.031 \pm 0.015$, Holm $0.001$).
+Even never isolating stayed worse ($+0.019 \pm 0.011$): the phantom distorts the rest of the plan too.
+Where nothing was hidden, caution cost $0.003 \pm 0.002$ (Holm $0.071$), about 7\% of the value of
+planning, and 13\% on the eight systems, where the rule stopped without need in 42\% of the worlds.
+The quick probe, exploratory, went further for a missing \emph{rebound} ($-0.004 \pm 0.012$ against
+doing nothing, $0.011$ below the probe) with no detectable cost where nothing was hidden, but part of
+its stops were noise and it decides once more. Hindsight about one's own actions becomes foresight when
+the first action is small; about one's fears, no observation of what one did helps.
+
+\begin{table}[t]
+  \centering
+  \caption{Probe, then commit: loss of each arm minus doing nothing, 32 systems (eight of the exact
+  account and 24 written), 20 worlds each, full strength; means and 95\% intervals over systems. Probe:
+  one isolation until a period with an isolation is seen, then stop if its self-check exceeds its
+  believed gain. Not registered in advance.}
+  \label{tab:cautious}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Error & Search & Rule & Start & Probe & Quick & Never \\
+    \midrule
+    None            & $-0.037 \pm 0.014$ & $-0.036$ & $-0.036$ & $-0.034 \pm 0.013$ & $-0.035$ & $-0.030$ \\
+    Missing storm   & $-0.007 \pm 0.004$ & $-0.006$ & $-0.006$ & $-0.006 \pm 0.004$ & $-0.004$ & $-0.005$ \\
+    Phantom storm   & $-0.006 \pm 0.012$ & $-0.004$ & $-0.005$ & $-0.003 \pm 0.011$ & $-0.001$ & $+0.002$ \\
+    Missing remote  & $-0.033 \pm 0.008$ & $-0.033$ & $-0.031$ & $-0.030 \pm 0.007$ & $-0.035$ & $-0.024$ \\
+    Phantom remote  & $+0.030 \pm 0.020$ & $+0.027$ & $+0.034$ & $+0.031 \pm 0.015$ & $+0.029$ & $+0.019$ \\
+    Missing rebound & $+0.024 \pm 0.020$ & $+0.012$ & $+0.019$ & $+0.007 \pm 0.013$ & $-0.004$ & $-0.030$ \\
+    Phantom rebound & $-0.029 \pm 0.011$ & $-0.029$ & $-0.029$ & $-0.029 \pm 0.011$ & $-0.032$ & $-0.029$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 \begin{table}[t]
   \centering
   \caption{The self-check against the twin, eight systems, 20 worlds each; means and 95\% intervals over
@@ -776,7 +851,11 @@ outcomes of each period, which failures occurred and what service was delivered,
 readings; it looks one period ahead, so effects that come later escape it; and its assumption that
 untouched components share the error of touched ones under inaction is checked only in these worlds.
 The gate fires at the end of the first decision period at the earliest and helped little; its
-threshold was fixed once, not studied. The check was designed after the exact account, on the same
+threshold was fixed once, not studied. The probe's rule compares one period's check with one period's
+believed gain, so it ignores benefits that come later and stopped without need in 42\% of the worlds
+with no error on the eight systems; its success concerns one error, the one the check was designed
+for, and a single isolation can still do harm when the error is strong. The quick probe decides once
+more than the other arms. The check was designed after the exact account, on the same
 systems and conditions, and has been tested against one harmful error that it can see; on the grids
 the planner did no detectable harm, so there it had nothing to detect. On the grids the planner
 isolated rarely, so the test of an action-triggered error there has little power. Choices fixed after
@@ -805,9 +884,11 @@ planner's own actions cause, and a danger that was not there but that its action
 account that separates them also says what a planner can check on its own: the consequences of what it
 did, not the dangers it acted against. A self-check built on that distinction moved mainly for the
 first kind, was blind to the second as predicted, and was a coarse signal at best, seen only after the
-first decision had done most of the damage. A planner that must
-not do worse than doing nothing from its first decision needs more than hindsight, such as cautious
-first actions or deliberate probes; this testbed can measure whether they help.
+first decision had done most of the damage. Made to read a small first action, it became a remedy:
+probe with one isolation, then stop once the observed excess loss exceeds the believed gain. That rule
+removed most of the harm of the error it can see and none of the harm of the error it cannot. What
+remains open is the second kind: a planner that guards against dangers it cannot observe needs a
+reason to doubt them that does not come from watching itself act.
 
 \paragraph{Reproducibility.} Code, plans with their dates, result files with the commit that produced
 them, and the scripts behind every number are at

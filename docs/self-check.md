@@ -96,3 +96,6 @@ A planner can audit the consequences of its actions, but not its fears, and a ph
 against did harm on the written systems of [`direction.md`](direction.md). A check of forecasts against
 outcomes is informative about harm only when it is restricted to where the plan acts. Even then, it
 detects an action-triggered error after the first decision that triggers it.
+
+A planner that acts on the check after a cautious first decision is studied in
+[`cautious.md`](cautious.md).
