@@ -104,14 +104,14 @@ studies that were not (Table~\ref{tab:claims}):
         whatever the planner does cost value without harm. An exact account on eight systems places the
         harmful optimism in the hidden mechanism, not in the noisy map or belief
         (Section~\ref{sec:errors}).
-  \item \textbf{What a planner can observe.} Under a locality assumption, a difference in residuals
-        between the components a plan touches and the others estimates the optimism of an error the
-        plan triggers without bias, and its bias is exactly the planner's fear
-        (Proposition~\ref{prop:did}). No statistic of the executed trajectory separates a fear the plan
-        acts on from a real danger beyond what the fear predicts where the plan does not act, and any
-        rule that stops acting on such evidence does no better than stopping at random as often
-        (Proposition~\ref{prop:blind}, Corollary~\ref{prop:chance}). A planner can audit the
-        consequences of its actions, but not its fears (Section~\ref{sec:observe}).
+  \item \textbf{What a planner can check.} A difference in residuals between the components a plan
+        touches and the others has an exact expectation: the optimism of the plan, plus a term that is
+        the planner's fear where it acts, minus the part of the plan's effect that spills onto the
+        others (Proposition~\ref{prop:did}). Up to a coupling bound, no statistic of the executed
+        trajectory separates a fear the plan acts on from a real danger, and no rule that stops on such
+        evidence responds to which is true more than a random rule does
+        (Proposition~\ref{prop:blind}, Corollary~\ref{prop:chance}): fears can be audited only by
+        extrapolation from where they are not acted on (Section~\ref{sec:observe}).
   \item \textbf{A self-check, and a probe that acts on it.} The self-check moved mainly for the
         self-inflicted overload, although the planner's forecasts were wrong almost everywhere, and read
         nothing for the phantom links. Acted on after the fact, it came too late. A planner that isolates
@@ -262,128 +262,151 @@ how large it is, but whether it flatters the plans the planner actually picks. T
 this: an error that flatters the chosen plans hurts only when it flatters them by more than the gain
 the planner believes in.
 
-\section{What a planner can observe}
+\section{What a planner can check}
 \label{sec:observe}
 
 The account of Section~\ref{sec:bound} needs a twin of the true world. This section asks what a
 planner can learn without one, from the trajectory it executes. Two results frame the empirical
-sections that follow: under a locality assumption, a difference in residuals estimates the optimism of
-an error the plan triggers (Proposition~\ref{prop:did}); and no statistic of the executed trajectory
-can tell a fear the plan acts on from a real danger, except through what the fear predicts where the
-plan does not act (Proposition~\ref{prop:blind}).
+sections that follow: a difference in residuals estimates the optimism of an error the plan triggers,
+with a bias that is the planner's fear (Proposition~\ref{prop:did}); and, up to a bound on how
+differently two worlds behave along the executed trajectory, nothing in that trajectory can tell a
+fear the plan acts on from a real danger (Proposition~\ref{prop:blind}).
 
-\paragraph{One period at a time.} Fix a decision $k$, reached in the true state $x_k$, where the
-planner executes $\hat a_k$; the next decision comes $\tau$ steps later. The loss of the period is a
-weighted sum over components, $\ell_k(a) = \sum_j c_j \ell^j_k(a)$, where $\ell^j_k(a)$ is the true
-expected loss of component $j$ over the period if $a$ is executed at decision $k$, and $c_j$ its weight.
-Write $\hat\ell^j_k(a)$ for the planner's forecast of the same quantity and $r^j_k(a) = \ell^j_k(a) -
-\hat\ell^j_k(a)$ for the error. The period's believed gain is $\beta^1_k = \hat\ell_k(\varnothing) -
-\hat\ell_k(\hat a_k)$, its true gain $\gamma^1_k = \ell_k(\varnothing) - \ell_k(\hat a_k)$, and its
-optimism, as in Equation~\ref{eq:split},
+\paragraph{One period at a time.} Fix a decision $k$ and write $\mathcal F_k$ for everything fixed at
+that point: the full state of the world (failures, service, buffers, effects in force) and the
+planner's history, plan $\hat a_k$ and forecast. The next decision comes $\tau$ steps later. The loss
+of the period is a weighted sum over components, $\ell_k(a) = \sum_j c_j \ell^j_k(a)$ with weights
+$c_j \ge 0$ summing to one, where $\ell^j_k(a)$ is the true expected loss of component $j$ over the
+period if $a$ is executed at decision $k$; in our implementation $c_j$ is the normalised criticality and
+$\ell^j_k$ the period's share of the mission times the mean over the period of $0.5\,x_j + 0.5\,(1 -
+\text{service}_j)$, the cost of the plan excluded. Write $\hat\ell^j_k(a)$ for the planner's forecast
+of the same quantity (a Monte Carlo estimate under its simulator) and $r^j_k(a) = \ell^j_k(a) -
+\hat\ell^j_k(a)$ for the error, with $\bar r_G(a)$ its mean per unit of weight over a group $G$ of
+components. The period's believed gain is $\beta^1_k = \hat\ell_k(\varnothing) - \hat\ell_k(\hat
+a_k)$, its true gain $\gamma^1_k = \ell_k(\varnothing) - \ell_k(\hat a_k)$, and its optimism, as in
+Equation~\ref{eq:split},
 \begin{equation}
   \omega^1_k \;=\; \beta^1_k - \gamma^1_k \;=\; \sum_j c_j\big(r^j_k(\hat a_k) - r^j_k(\varnothing)\big).
   \label{eq:period}
 \end{equation}
-After the period the planner sees the realised losses $y^j$, with $\mathbb E[y^j \mid x_k] =
-\ell^j_k(\hat a_k)$, so the residual $y^j - \hat\ell^j_k(\hat a_k)$ estimates $r^j_k(\hat a_k)$ without
-bias. Nothing it sees involves $r^j_k(\varnothing)$.
+These concern one period and leave out the plan's cost and its effects beyond the period, unlike the
+$\gamma_k$ of Proposition~\ref{prop:account}. After the period we give the check the realised losses
+$y^j$, the true failure and service of each component, with $\mathbb E[y^j \mid \mathcal F_k] =
+\ell^j_k(\hat a_k)$. Our planner's sensors report failures only noisily and service not at all; an
+operator learns both after the fact. The residual $y^j - \hat\ell^j_k(\hat a_k)$ estimates $r^j_k(\hat
+a_k)$ without bias; nothing observed involves $r^j_k(\varnothing)$ directly.
 
-\paragraph{The self-check.} Split the components into those the plan \emph{touches}, $T$, where the
-forecast under $\hat a_k$ differs from that under $\varnothing$, and the others, $U$. Writing $C_T =
-\sum_{j \in T} c_j$ and $\bar\rho_U = \sum_{j\in U} c_j (y^j - \hat\ell^j_k(\hat a_k)) / \sum_{j\in U}
-c_j$ for the residual of the untouched components per unit of weight, the self-check is
+\paragraph{The self-check.} Split the components into those the plan \emph{touches}, $T$, and the
+others, $U$, both fixed by $\mathcal F_k$ and non-empty (otherwise the check is zero). With $C_T =
+\sum_{j \in T} c_j$ and $\bar\rho_U$ the residual of the untouched components per unit of weight, the
+self-check is
 \begin{equation}
   S_k \;=\; \sum_{j\in T} c_j \big(y^j - \hat\ell^j_k(\hat a_k)\big) \;-\; C_T\, \bar\rho_U,
   \label{eq:selfcheck}
 \end{equation}
 a difference in differences in which the untouched components are the
-controls~\cite{angrist2009mostly}.
+controls~\citep{angrist2009mostly}.
 
 \begin{proposition}
 \label{prop:did}
-Assume (A1) the plan changes neither the true nor the forecast loss of an untouched component,
-$\ell^j_k(\hat a_k) = \ell^j_k(\varnothing)$ and $\hat\ell^j_k(\hat a_k) = \hat\ell^j_k(\varnothing)$ for
-$j \in U$; and (A2) the error under doing nothing has the same mean per unit of weight on the touched
-and untouched components, $\bar r_T(\varnothing) = \bar r_U(\varnothing)$. Then $\mathbb E[S_k \mid
-x_k] = \omega^1_k$, and $\beta^1_k - S_k$ is an unbiased estimate of the period's true gain. Without
-(A2),
+For any split of the components into $T$ and $U$,
 \[
-  \mathbb E[S_k \mid x_k] \;=\; \omega^1_k \;+\; C_T\big(\bar r_T(\varnothing) - \bar r_U(\varnothing)\big).
+  \mathbb E[S_k \mid \mathcal F_k] \;=\; \omega^1_k
+  \;+\; C_T\big(\bar r_T(\varnothing) - \bar r_U(\varnothing)\big)
+  \;-\; \big(\bar r_U(\hat a_k) - \bar r_U(\varnothing)\big).
 \]
+In particular, if (A1) the plan does not change the error on untouched components, $r^j_k(\hat a_k) =
+r^j_k(\varnothing)$ for $j \in U$, and (A2) the error under doing nothing has the same mean per unit
+of weight on both groups, then $\mathbb E[S_k \mid \mathcal F_k] = \omega^1_k$, and $\beta^1_k - S_k$
+estimates the period's true gain without bias.
 \end{proposition}
 \begin{proof}
-By (A1), $r^j_k(\hat a_k) = r^j_k(\varnothing)$ on $U$, so $\mathbb E[\bar\rho_U] = \bar
-r_U(\hat a_k) = \bar r_U(\varnothing)$ and the untouched terms of Equation~\ref{eq:period} vanish:
-$\omega^1_k = \sum_{T} c_j r^j_k(\hat a_k) - C_T \bar r_T(\varnothing)$. Taking expectations in
-Equation~\ref{eq:selfcheck}, $\mathbb E[S_k] = \sum_T c_j r^j_k(\hat a_k) - C_T \bar r_U(\varnothing)$.
-Subtract.
+Taking expectations in Equation~\ref{eq:selfcheck}, $\mathbb E[S_k \mid \mathcal F_k] = \sum_T c_j
+r^j_k(\hat a_k) - C_T \bar r_U(\hat a_k)$. Splitting Equation~\ref{eq:period} over the two groups,
+$\omega^1_k = \sum_T c_j r^j_k(\hat a_k) - C_T \bar r_T(\varnothing) + C_U(\bar r_U(\hat a_k) -
+\bar r_U(\varnothing))$ with $C_U = 1 - C_T$. Subtract.
 \end{proof}
 
-Errors that act alike everywhere, whatever the planner does, satisfy (A2) and cancel. An error that the
-plan triggers near where it acts, such as an overload around an isolated component, raises $r^j_k(\hat
-a_k)$ on $T$, and $S_k$ sees it. A \emph{fear}, a danger the simulator expects on the touched
-components if nothing is done, is an error about $\varnothing$ concentrated on $T$: it makes $\bar
-r_T(\varnothing)$ negative, raises the optimism by $C_T|\bar r_T(\varnothing)|$ and leaves $\mathbb
-E[S_k]$ unchanged. The bias term is exactly the fear.
+The three terms say what the check sees. Errors that act alike everywhere, whatever the planner does,
+cancel. An error the plan triggers near where it acts, such as an overload around an isolated
+component, raises $r^j_k(\hat a_k)$ on $T$ and enters through $\omega^1_k$; the part of it that falls
+on untouched components (here, neighbours of an isolated component whose forecast changes by less
+than a tenth of the largest change) enters the last term and lowers the check. A \emph{fear}, a
+danger the simulator expects on the touched components if nothing is done, is an error about
+$\varnothing$ concentrated on $T$: it makes $\bar r_T(\varnothing) - \bar r_U(\varnothing)$ negative
+and cancels in the check exactly the optimism it adds. A fear spread alike over both groups is
+detected; one concentrated where the plan acts is not, and a planner acts where its fear is largest.
+The check is an extrapolation from where the plan does not act, through (A2), and fears break (A2) by
+selection.
 
-Could another statistic do better? The next result says that it cannot, beyond what the fear
-predicts where the plan does not act. Let a world be the transition law of the true system and a
-planner a rule $\pi$, possibly random, from the history of its observations to plans. Observations are
-the world's states seen through sensors whose noise does not depend on the world.
+Could another statistic do better? Let a world be the transition law of the true system and a planner
+a rule $\pi$, possibly random, from the history of its observations to plans. Observations are the
+world's states seen through sensors whose noise does not depend on the world.
 
 \begin{proposition}
 \label{prop:blind}
-Let two worlds $W$ and $W'$ differ only in their mechanism, $m$ and $m'$, and write $\Delta_t =
-\sum_j s_j\,|m_j(x_t, a_t) - m'_j(x_t, a_t)|$ for their difference in hazard at step $t$ in the state
-reached and under the plan executed. For every event $E$ of the observation history of a mission run
-with $\pi$,
+Let two worlds $W$ and $W'$ differ only in their mechanism, $m$ and $m'$. Write $\Delta_t = \sum_j
+s_{tj}\,|m_j(x_t, a_t, \xi_t) - m'_j(x_t, a_t, \xi_t)|$ for their difference in hazard at step $t$, in
+the state reached, under the effects in force and the exogenous randomness $\xi_t$ of the mechanism
+(the strikes of \emph{storm}), with $s_{tj}$ the vulnerability multiplier at step $t$. For every event
+$E$ of the executed trajectory of a mission run with $\pi$ (states, observations and plans),
 \[
   \big|\Pr_W^\pi(E) - \Pr_{W'}^\pi(E)\big| \;\le\; \mathbb E_W^\pi\Big[\sum_t \Delta_t\Big] \;=:\; D_\pi .
 \]
-In particular, if $m$ and $m'$ agree on every state and plan that $\pi$ reaches with positive
-probability in $W$, every statistic of the executed trajectory, and every decision taken from it, has
-the same law in both worlds, while $r_k(\varnothing)$, the optimism and the harm of planning may differ.
+Hence the loss of planning differs between the two worlds by at most $D_\pi$ times the largest
+mission loss, and the harm of planning, its loss minus that of doing nothing, can differ by more only
+through the loss of doing nothing, which no executed trajectory of $\pi$ reveals.
 \end{proposition}
 \begin{proof}
-Run both worlds on the same random numbers: the same sensor noise, the same randomness of the
-planner, and the same uniform $U_{tj}$ for each component and step, a component failing when
-$U_{tj}$ falls below its probability of failing, $1 - e^{-h_{tj}}$ in $W$ and $1 - e^{-h'_{tj}}$ in
-$W'$. Recoveries and service follow the same rules in both. Until the first step at which some
-$U_{tj}$ falls between the two probabilities, the two runs have the same states, observations and
-plans. Given a common history up to $t$, that happens at step $t$ with probability at most $\sum_j
-|e^{-h_{tj}} - e^{-h'_{tj}}| \le \sum_j |h_{tj} - h'_{tj}| = \Delta_t$, since $h \mapsto e^{-h}$ is
-1-Lipschitz on $h \ge 0$ and the hazards differ only by the mechanism. Summing over steps, the runs
-part with probability at most $\mathbb E_W^\pi[\sum_t \Delta_t]$, the expectation being over the
-common history, which is $W$'s. Two coupled observation histories that agree except on an event of
-probability $q$ have laws within $q$ in total variation.
+Run both worlds on the same random numbers: the same sensor noise, randomness of the planner and
+strikes $\xi_t$, and the same uniform $U_{tj}$ for each component and step, a working component failing
+when $U_{tj}$ falls below $1 - e^{-h_{tj}}$ in $W$ and $1 - e^{-h'_{tj}}$ in $W'$; these sources are
+independent of each other and of the past. Recoveries and service follow the same rules in both. Until
+the first step at which some $U_{tj}$ falls between the two probabilities, the two runs have the same
+states, observations and plans. Given a common history up to $t$, that happens at step $t$ with
+probability at most $\sum_j |e^{-h_{tj}} - e^{-h'_{tj}}| \le \sum_j |h_{tj} - h'_{tj}| = \Delta_t$,
+since $h \mapsto e^{-h}$ is 1-Lipschitz on $h \ge 0$ and the hazards differ by $s_{tj}(m_j - m'_j)$.
+Summing over steps, the runs part with probability at most $\mathbb E_W^\pi[\sum_t \Delta_t]$, the
+expectation being over the common history, which is $W$'s. Coupled trajectories that agree except on an
+event of probability $q$ have laws within $q$ in total variation~\citep{lindvall1992lectures}.
 \end{proof}
 
 \begin{corollary}
 \label{prop:chance}
 Let $\psi$ be any rule that decides from the observations to stop acting (a self-check with any
-threshold, a test, a learned detector). The probability that $\psi$ stops by any given decision differs
-between $W$ and $W'$ by at most $D_\pi$. If stopping lowers the loss in $W$ and raises it in $W'$, then
-on the pair $\{W, W'\}$, $\psi$ does no better, up to $D_\pi$, than a rule that stops at random with
-the same probability.
+threshold, a test, a learned detector). For every decision $k$, the probabilities that $\psi$ has
+stopped by decision $k$ in $W$ and in $W'$ differ by at most $D_\pi$, computed for the planner without
+stopping up to decision $k$. So $\psi$ responds to whether $W$ or $W'$ is true no more than a rule that
+stops at random at the same times, up to $D_\pi$.
 \end{corollary}
+\begin{proof}
+Until $\psi$ stops, the planner with $\psi$ and the planner without it execute the same trajectory;
+apply Proposition~\ref{prop:blind} to the event that $\psi$ has stopped by decision $k$, a function of
+that trajectory.
+\end{proof}
 
-Two cases follow. A missing mechanism triggered by the planner's own actions, such as \emph{rebound},
-acts along the executed trajectory: $D_\pi$ is its hazard around the isolated components, large exactly
-when it does harm, and a rule can beat chance. A phantom danger that the plan acts against, such as
-links that isolation would cut, is the opposite. Let $W$ be the true world and $W'$ the world in which
-the phantom links that leave or enter the components the plan isolates are real. Along the executed trajectory those
-links are cut, so $D_\pi$ is at most the residual hazard they keep through isolation (a factor $0.05$
-here), while in $W'$ isolating is right and in $W$ it is wasted. The rest of the phantom, links the plan
-leaves alone, does show in the data, as forecasts of failures that do not come. But a planner can read
-that as evidence about the links it cut only by assuming that links it cut and links it left are
-alike: fears can be audited only by extrapolation from where they are not acted on. The self-check,
-which compares touched with untouched components, removes precisely that evidence.
+A missing mechanism triggered by the planner's own actions, such as \emph{rebound}, acts along the
+executed trajectory: $D_\pi$ is its hazard around the isolated components, large exactly when it does
+harm, so the bound does not prevent a rule from telling the worlds apart. A phantom danger the plan
+acts against is the opposite. Fix a set $I$ of components, let $W$ be the true world and $W'$ the world
+in which the phantom links that touch $I$ are real, and let $\pi$ isolate $I$ at every decision.
+Isolation multiplies a link's hazard by $0.05$ at each isolated end, so $D_\pi$ is $0.05$ times the
+hazard these links would carry from failed sources: about $24 \times 0.25 \times 0.05 \times 0.2
+\approx 0.06$ for one link whose source is failed a fifth of the time. In $W'$ isolating $I$ may be
+right; in $W$ it is wasted; a trajectory of $\pi$ barely tells them apart. The rest of the phantom,
+links the plan leaves alone, does show in the data, as forecasts of failures that do not come, and a
+planner can read it as evidence about the links it cut only by assuming that the links it cut and the
+links it left are alike: fears can be audited only by extrapolation from where they are not acted on.
+This is the coverage, or positivity, condition of causal inference and off-policy
+evaluation~\citep{holland1986statistics,hernan2020causal,levine2020offline}, failing exactly where the
+planner is most afraid.
 
-Corollary~\ref{prop:chance} also gives the empirical test of Section~\ref{sec:selfcheck}: a rule
-that reads the self-check should beat a random rule that stops as often, and at the same times, for an
-error the plan triggers, and should not for a fear. None of this is deep; its use is to say what a
-check of one's own decisions can and cannot deliver before any experiment, and to fix the control
-that an experiment needs.
+Section~\ref{sec:selfcheck} tests these predictions. By Proposition~\ref{prop:did}, the check should move
+for an error the plan triggers and stay at its noise for a fear; a planner that stops on the check
+should then do better than a random rule that stops as often and at the same times for the first kind
+of error, and, for the second, gain only what stopping at the moments the check happens to fire is
+worth. None of this is deep; its use is to say, before any experiment, what a check of one's own
+decisions can deliver, and to fix the control that an experiment needs.
 
 \section{Protocol}
 \label{sec:protocol}
@@ -392,12 +415,13 @@ Five studies wrote their arms, measures and pass marks in a dated document of th
 before the run that decides them: the first study and its replication, the study of 29 systems, and
 two studies of the search. Those written after reviews of an earlier version were pushed only hours
 before their judgement, and for the earlier ones the dates are those of the commits. The other studies
-(the exact account, the simple remedies, the power-flow worlds, the self-check and the probe) were
-\emph{not registered in advance}: their settings were chosen on development seeds (the probe's rule
-has no threshold to tune, and no development seeds were used for it), their analyses written in the
-scripts before the evaluation seeds ran, and each was run once on new seeds, but no plan was published
-first, and none named a primary comparison: we read them as exploratory and give Holm-corrected
-values beside uncorrected ones. Table~\ref{tab:claims} lists every claim with its status. Every result file records the commit
+(the exact account, the simple remedies, the power-flow worlds, the self-check, the probe and its
+blind controls) were \emph{not registered in advance}: their settings were chosen on development seeds
+(the probe's rule has no threshold to tune, no development seeds were used for it, and the prices of
+the penalty arms were chosen on one check seed), their analyses written in the scripts before the
+evaluation seeds ran, and each was run once on new seeds, but no plan was published first. The last
+two named their planned comparisons in the script before the run; the others named none, and we read
+them as exploratory, giving Holm-corrected values beside uncorrected ones. Table~\ref{tab:claims} lists every claim with its status. Every result file records the commit
 that produced it and, from the exact account on, whether the code had uncommitted changes (the check
 was broken before). Comparisons are paired on identical worlds with common random numbers and
 reported with 95\% $t$ intervals, two-sided unless marked, with Holm correction where several tests
@@ -569,32 +593,18 @@ by construction, and whether a planner can see them without a twin.
 \section{Can the planner tell?}
 \label{sec:selfcheck}
 
-The account needs a twin of the true world, which an operator does not have. Equation~\ref{eq:split}
-says what a planner could see instead. Over the period that follows a decision, the world executes
-$\hat a_k$ and nothing else, so the loss the world shows in that period, minus the loss the simulator
-forecast for it, estimates the first term, $R_k(\hat a_k)$, over that period. The second term,
-$R_k(\varnothing)$, concerns a trajectory that is never executed once the planner acts: no statistic of
-the executed trajectory identifies it without an assumption. A planner can audit the consequences of
-its actions, but not its fears.
+We now test the self-check of Equation~\ref{eq:selfcheck} without a twin, then a planner that acts on
+it, and ask whether what helps is the check or only the caution it brings.
 
-\paragraph{A self-check.} We make the assumption local. Call a component \emph{touched} by a plan when
-the plan changes its forecast loss by at least a tenth of the largest change. On untouched components
-the plan and doing nothing coincide in the simulator, and we assume they coincide in the world, so
-their residual, per unit of criticality, is the simulator's error under either. The self-check of a
-decision is the residual of the touched components minus what they would show at the untouched
-components' residual per unit of criticality: a difference in differences, the untouched components
-serving as controls~\citep{angrist2009mostly}. It is a realized-discrepancy check in the sense of
-posterior predictive assessment~\citep{gelman1996posterior}, restricted to where the plan acts. Errors
-that do not depend on the plan and spread evenly, such as a storm, raise both groups and cancel, as
-they cancel in $\omega_k$. Errors the plan triggers near where it acts, such as an overload around an
-isolated component, raise the touched group only. Errors about inaction concentrated where the planner
-acts, such as a phantom cause the planner acts to prevent, violate the assumption: their optimism lives
-in $R_k(\varnothing)$ on the touched components, and the check cannot see them. The check uses one
-period of forecast (256 rollouts of the planner's own simulator) and the realized outcomes of that
-period, which components failed and what service each delivered, as an operator learns them after the
-fact rather than through the noisy sensors the planner decides on; we sum it over decisions. A \emph{gated} planner stops isolating for the rest of the mission once the summed
-check exceeds $0.01$ of mission loss, a threshold fixed before any run and left unchanged after the
-development seeds.
+\paragraph{The check in practice.} A component is \emph{touched} when the plan changes its forecast loss
+by at least a tenth of the largest change, so that (A1) of Proposition~\ref{prop:did} holds only
+approximately. The check uses one period of forecast (256 rollouts of the planner's own simulator) and
+the realised outcomes of that period, which components failed and what service each delivered, as an
+operator learns them after the fact rather than through the noisy sensors the planner decides on; it is
+a realised-discrepancy check in the sense of posterior predictive assessment~\citep{gelman1996posterior},
+restricted to where the plan acts, and we sum it over decisions. A \emph{gated} planner stops isolating
+for the rest of the mission once the summed check exceeds $0.01$ of mission loss, a threshold fixed
+before any run and left unchanged after the development seeds.
 
 \paragraph{Design.} The systems and conditions are those of the exact account
 (Section~\ref{sec:errors}): the three generated environments and the five grids with at least 15 buses

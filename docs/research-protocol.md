@@ -117,3 +117,14 @@ These were made on development seeds and are recorded because they shape the res
     The one-seed check then showed that its rule often stops on noise. The rule was not changed.
   - The code was committed (9a276c4) before the evaluation ran, and the evaluation ran once, with
     four workers.
+- 2026-12-27: one more study, while preparing the TMLR version, was not registered in advance:
+  [blind-caution.md](blind-caution.md). It asks whether the probe's self-check carries information or
+  whether any caution does as well. It compares the probe with random stops at the probe's rate and
+  with cautious methods from the literature, and replicates the probe on new worlds.
+  - Its five planned comparisons are written in the script.
+  - The four prices of the penalty arms were chosen on the check seed (98300), from the number of
+    isolations alone, with no error and no other arm.
+  - The one-seed check showed that the matched random control read the world it controlled. It was
+    changed, before the evaluation, to take its rates from the other worlds of the same system.
+  - The code was committed (b13f10b) before the evaluation ran, and the evaluation ran once, with eight
+    workers.

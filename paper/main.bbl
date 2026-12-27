@@ -1,4 +1,4 @@
-\begin{thebibliography}{66}
+\begin{thebibliography}{78}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -30,6 +30,12 @@ T.~Athay, R.~Podmore, and S.~Virmani.
 \newblock \emph{IEEE Transactions on Power Apparatus and Systems},
   PAS-98\penalty0 (2):\penalty0 573--584, 1979.
 
+\bibitem[Berkenkamp et~al.(2017)Berkenkamp, Turchetta, Schoellig, and
+  Krause]{berkenkamp2017safe}
+Felix Berkenkamp, Matteo Turchetta, Angela~P. Schoellig, and Andreas Krause.
+\newblock Safe model-based reinforcement learning with stability guarantees.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
 \bibitem[Box(1980)]{box1980sampling}
 George E.~P. Box.
 \newblock Sampling and {B}ayes' inference in scientific modelling and
@@ -56,6 +62,12 @@ Jie Chen, James~S. Thorp, and Ian Dobson.
   disturbances via a hidden failure model.
 \newblock \emph{International Journal of Electrical Power \& Energy Systems},
   27\penalty0 (4):\penalty0 318--326, 2005.
+
+\bibitem[Chow et~al.(2015)Chow, Tamar, Mannor, and Pavone]{chow2015risk}
+Yinlam Chow, Aviv Tamar, Shie Mannor, and Marco Pavone.
+\newblock Risk-sensitive and robust decision-making: a {CVaR} optimization
+  approach.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2015.
 
 \bibitem[Daneshmand et~al.(2014)Daneshmand, Gomez-Rodriguez, Song, and
   Sch{\"o}lkopf]{daneshmand2014estimating}
@@ -111,6 +123,18 @@ Emily~B. Fisher, Richard~P. O'Neill, and Michael~C. Ferris.
 \newblock \emph{IEEE Transactions on Power Systems}, 23\penalty0 (3):\penalty0
   1346--1355, 2008.
 
+\bibitem[Fujimoto \& Gu(2021)Fujimoto and Gu]{fujimoto2021minimalist}
+Scott Fujimoto and Shixiang~Shane Gu.
+\newblock A minimalist approach to offline reinforcement learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\bibitem[Garc{\'i}a \& Fern{\'a}ndez(2015)Garc{\'i}a and
+  Fern{\'a}ndez]{garcia2015comprehensive}
+Javier Garc{\'i}a and Fernando Fern{\'a}ndez.
+\newblock A comprehensive survey on safe reinforcement learning.
+\newblock \emph{Journal of Machine Learning Research}, 16\penalty0
+  (42):\penalty0 1437--1480, 2015.
+
 \bibitem[Gelman et~al.(1996)Gelman, Meng, and Stern]{gelman1996posterior}
 Andrew Gelman, Xiao-Li Meng, and Hal Stern.
 \newblock Posterior predictive assessment of model fitness via realized
@@ -157,6 +181,11 @@ J.~Richard Harrison and James~G. March.
   26--42, 1984.
 \newblock \doi{10.2307/2393078}.
 
+\bibitem[Hern{\'a}n \& Robins(2020)Hern{\'a}n and Robins]{hernan2020causal}
+Miguel~A. Hern{\'a}n and James~M. Robins.
+\newblock \emph{Causal Inference: What If}.
+\newblock Chapman \& Hall/CRC, 2020.
+
 \bibitem[Hines et~al.(2010)Hines, Cotilla-Sanchez, and
   Blumsack]{hines2010topological}
 Paul Hines, Eduardo Cotilla-Sanchez, and Seth Blumsack.
@@ -170,6 +199,12 @@ Paul D.~H. Hines, Ian Dobson, and Pooya Rezaei.
   is not the actual grid topology.
 \newblock \emph{IEEE Transactions on Power Systems}, 32\penalty0 (2):\penalty0
   958--967, 2017.
+
+\bibitem[Holland(1986)]{holland1986statistics}
+Paul~W. Holland.
+\newblock Statistics and causal inference.
+\newblock \emph{Journal of the American Statistical Association}, 81\penalty0
+  (396):\penalty0 945--960, 1986.
 
 \bibitem[Holt et~al.(2025)Holt, Ruiz~Luyten, Berthon, et~al.]{holt2025gsim}
 Samuel Holt, Max Ruiz~Luyten, Antonin Berthon, et~al.
@@ -200,6 +235,12 @@ Nan Jiang, Alex Kulesza, Satinder Singh, and Richard Lewis.
 \newblock The dependence of effective planning horizon on model accuracy.
 \newblock In \emph{Proceedings of the International Conference on Autonomous
   Agents and Multiagent Systems}, 2015.
+
+\bibitem[Jin et~al.(2021)Jin, Yang, and Wang]{jin2021pessimism}
+Ying Jin, Zhuoran Yang, and Zhaoran Wang.
+\newblock Is pessimism provably efficient for offline {RL}?
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, 2021.
 
 \bibitem[Kakade \& Langford(2002)Kakade and Langford]{kakade2002approximately}
 Sham Kakade and John Langford.
@@ -247,6 +288,17 @@ Romain Laroche, Paul Trichelair, and Remi Tachet~des Combes.
 \newblock In \emph{Proceedings of the 36th International Conference on Machine
   Learning}, 2019.
 
+\bibitem[Levine et~al.(2020)Levine, Kumar, Tucker, and Fu]{levine2020offline}
+Sergey Levine, Aviral Kumar, George Tucker, and Justin Fu.
+\newblock Offline reinforcement learning: Tutorial, review, and perspectives on
+  open problems.
+\newblock \emph{arXiv preprint arXiv:2005.01643}, 2020.
+
+\bibitem[Lindvall(1992)]{lindvall1992lectures}
+Torgny Lindvall.
+\newblock \emph{Lectures on the Coupling Method}.
+\newblock Wiley, 1992.
+
 \bibitem[Mao et~al.(2026)Mao, Wen, Zhao, et~al.]{mao2026errors}
 Yuchen Mao, Zhihao Wen, Yiwen Zhao, et~al.
 \newblock Which world-model errors matter for training language agents?
@@ -259,6 +311,12 @@ Antoine Marot, Benjamin Donnot, Camilo Romero, Balthazar Donon, Marvin
 \newblock Learning to run a power network challenge for training topology
   controllers.
 \newblock \emph{Electric Power Systems Research}, 189:\penalty0 106635, 2020.
+
+\bibitem[Moldovan \& Abbeel(2012)Moldovan and Abbeel]{moldovan2012safe}
+Teodor~Mihai Moldovan and Pieter Abbeel.
+\newblock Safe exploration in {M}arkov decision processes.
+\newblock In \emph{Proceedings of the 29th International Conference on Machine
+  Learning}, 2012.
 
 \bibitem[Motter(2004)]{motter2004cascade}
 Adilson~E. Motter.
@@ -363,6 +421,13 @@ Hanghang Tong, B.~Aditya Prakash, Tina Eliassi-Rad, Michalis Faloutsos, and
   Information and Knowledge Management}, pp.\  245--254, 2012.
 \newblock \doi{10.1145/2396761.2396795}.
 
+\bibitem[Turchetta et~al.(2016)Turchetta, Berkenkamp, and
+  Krause]{turchetta2016safe}
+Matteo Turchetta, Felix Berkenkamp, and Andreas Krause.
+\newblock Safe exploration in finite {M}arkov decision processes with
+  {G}aussian processes.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2016.
+
 \bibitem[Wang et~al.(2026)Wang, Fan, and Huang]{wang2026drpe}
 Linhao Wang, Yiyan Fan, and Dongjin Huang.
 \newblock Not all errors matter: Decision-relevant prediction error predicts
@@ -388,6 +453,11 @@ Dirk Witthaut and Marc Timme.
 \newblock {B}raess's paradox in oscillator networks, desynchronization and
   power outage.
 \newblock \emph{New Journal of Physics}, 14:\penalty0 083036, 2012.
+
+\bibitem[Wu et~al.(2019)Wu, Tucker, and Nachum]{wu2019behavior}
+Yifan Wu, George Tucker, and Ofir Nachum.
+\newblock Behavior regularized offline reinforcement learning.
+\newblock \emph{arXiv preprint arXiv:1911.11361}, 2019.
 
 \bibitem[Xu et~al.(2016)Xu, Farajtabar, and Zha]{xu2016learning}
 Hongteng Xu, Mehrdad Farajtabar, and Hongyuan Zha.

@@ -304,8 +304,67 @@ def self_check(path: Path = SELF_CHECK) -> None:
     plt.close(fig)
 
 
+BLIND = RESULTS / "blind-caution" / "evaluation.csv"
+
+
+def caution(path: Path = BLIND) -> None:
+    """Each cautious arm's price where nothing is hidden against what it saves, on the eight
+    systems: for the error the plan triggers (left) and for the fear it acts on (right)."""
+    data: list[dict[str, object]] = [dict(r) for r in rows(path)]
+    for r in data:  # the matched random control of research/blind_caution.py, leave one out
+        same = [o for o in data if o["system"] == r["system"] and o["seed"] != r["seed"]
+                and o["error"] == r["error"] and o["direction"] == r["direction"]]  # fmt: skip
+        shares = {s: np.mean([float(o["probe_stopped_at"]) == s for o in same]) if same else 0.0
+                  for s in (6, 12, 18)}  # fmt: skip
+        loss = sum(q * float(r[f"stop{s}"]) for s, q in shares.items())
+        r["matched_probe"] = loss + (1 - sum(shares.values())) * float(r["start"])
+    eight = [r for r in data if r["family"] == "eight"]
+
+    def gap(condition: str, arm: str) -> float:
+        part = [r for r in eight if (r["error"] == "none" and condition == "none")
+                or f"{r['direction']} {r['error']}" == condition]  # fmt: skip
+        return float(np.mean(list(by_system(part, lambda r: float(r["search"]) - float(r[arm])).values())))
+
+    blind = ["capped", "penalty1", "penalty2", "penalty3", "penalty4", "confident1", "confident2", "never"]
+    names = {"capped": "cap", "penalty1": "", "penalty2": "", "penalty3": "", "penalty4": "price",
+             "confident1": "conf.", "confident2": "conf.", "never": "never"}  # fmt: skip
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.5), sharex=True)
+    for ax, condition, title in (
+        (axes[0], "missing rebound", "Error the plan triggers (missing rebound)"),
+        (axes[1], "phantom remote", "Fear the plan acts on (phantom remote)"),
+    ):
+        price = {a: -gap("none", a) for a in [*blind, "probe", "matched_probe", "start", "stop6"]}
+        saved = {a: gap(condition, a) for a in price}
+        line = ["penalty1", "penalty2", "penalty3", "penalty4"]
+        ax.plot([price[a] for a in line], [saved[a] for a in line], color=BLUE, linewidth=1.2,
+                marker="s", markersize=4, label="price on isolating")  # fmt: skip
+        for a in ("capped", "confident1", "confident2", "never"):
+            ax.plot(price[a], saved[a], color=BLUE, marker="D" if a != "never" else "X",
+                    markersize=4.5, linewidth=0)  # fmt: skip
+            ax.annotate(names[a], (price[a], saved[a]), textcoords="offset points",
+                        xytext=(4, -8), fontsize=6.5, color=INK)  # fmt: skip
+        ax.annotate("price", (price["penalty4"], saved["penalty4"]), textcoords="offset points",
+                    xytext=(4, 3), fontsize=6.5, color=INK)  # fmt: skip
+        ax.plot([price["start"], price["stop6"]], [saved["start"], saved["stop6"]], color=GREY,
+                linestyle="--", linewidth=1.2, label="random stop, any rate")  # fmt: skip
+        ax.plot(price["matched_probe"], saved["matched_probe"], color=GREY, marker="o",
+                markersize=5, linewidth=0, label="random stop, probe's rate")  # fmt: skip
+        ax.plot(price["probe"], saved["probe"], color=ORANGE, marker="*", markersize=10,
+                linewidth=0, markeredgecolor="white", markeredgewidth=0.6, label="probe")  # fmt: skip
+        ax.annotate("probe", (price["probe"], saved["probe"]), textcoords="offset points",
+                    xytext=(5, 4), fontsize=7, color=INK, weight="bold")  # fmt: skip
+        ax.axhline(0, color="#b8b8b8", linewidth=0.8)
+        ax.set_title(title, fontsize=8, color=INK)
+        ax.set_xlabel("Price with no error (loss above the search)")
+    axes[0].set_ylabel("Loss saved against the search")
+    axes[0].legend(frameon=False, fontsize=6.3, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(OUT / "caution.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for draw in (wrong_simulator, generality, direction, meaningful, self_check):
+    for draw in (wrong_simulator, generality, direction, meaningful, self_check, caution):
         draw()
         print(f"wrote paper/figures/{draw.__name__.replace('_', '-')}.pdf")
