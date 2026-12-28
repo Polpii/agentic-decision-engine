@@ -165,8 +165,9 @@ simulated world causes of failure that the planner does not know.
   ([docs/cautious.md](docs/cautious.md), not registered in advance).
 - But the check's stops are no better than random ones. On new worlds the probe replicated, yet
   random stops at its own rate in each condition did as well in every condition (planned comparisons,
-  Holm 1.0, 1.0 and 0.49), and a fixed price on isolating, which reads nothing, did better against both
-  harmful errors at no detectable cost. The check tells which error is present, not when to stop
+  Holm 1.0, 1.0 and 0.49). After the run, a blind random rule of equal cost and a fixed price on
+  isolating, which read nothing, did better against both harmful errors. The check did not tell the
+  planner when to stop
   ([docs/blind-caution.md](docs/blind-caution.md), not registered in advance).
 
 <picture>

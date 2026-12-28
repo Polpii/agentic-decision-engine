@@ -42,26 +42,24 @@ planner does minus its error about what would have happened had it done nothing.
 as an instrument, measuring each term with a twin of the true world in an open testbed of up to 29
 simulated systems and six public power grids. Errors about the world that act whatever the planner does
 cost value without harm. Two errors made planning worse than doing nothing: an overload caused by the
-planner's own isolations, where isolating matters, and links that do not exist but that isolation would
-cut, a danger the planner acted against. On grids whose line trips damage buses, a planner blind to power
-flows was not detectably worse than doing nothing, while one that knew the flows served more demand on
-every grid. The first term of the optimism can be observed after each decision; the second cannot. We
-make this precise: a self-check that compares forecasts with outcomes where the plan acts, against
-where it does not, has an expectation equal to the plan's optimism plus the planner's fear where it acts,
-minus any effect of the plan elsewhere; and up to a coupling bound, no statistic of the executed
-trajectory, and no rule that stops on one, responds to whether a fear the plan acts on is true more than
-a random rule does. The self-check needs no twin and moved mainly for the self-inflicted overload, but it is blind to errors about inaction, and
-as a measure of optimism in single worlds it did no better than the plain forecast error. Acted on
-after a cautious first decision, it becomes a remedy with no tuned threshold: a planner that isolates
-one component, then stops once the check exceeds the gain it believed in, removed most of the harm of
-the self-inflicted overload where that harm arose (from $0.092$ to $0.035$ of mission loss on eight
-systems) but a tenth of the harm of the phantom links (on the 24 systems where they did harm), at a
-cost of 13 to 34\% of the value of planning where isolating matters and nothing was hidden. On new
-worlds the probe replicated, but random stops at its own rate in each condition did as well, and a
-fixed price on isolating, which reads nothing, did better on both harmful errors: the check tells which
-error is present, not when to stop. A planner can audit the consequences of its actions only coarsely,
-and not its fears, and fears can do harm. Five studies were registered in advance; the
-others, including the power-grid, self-check and probe studies, were not.
+planner's own isolations, on the systems where isolating matters, and links that do not exist but that
+isolation would cut, a danger the planner acted against, mainly on the 24 systems written by
+language-model agents. On grids whose line trips damage buses, a planner blind to power flows was not detectably worse
+than doing nothing; one that knew the flows served more demand on every grid, though no single
+comparison survived correction. The first term of the optimism can be observed after each decision; the
+second cannot. We make this precise: a self-check that compares forecasts with outcomes where the plan
+acts, against where it does not, has an expectation equal to the plan's optimism minus the planner's
+fear where it acts, minus any effect of the plan elsewhere; and, up to a coupling bound, no rule that
+stops on the executed trajectory responds to whether a fear the plan acts on is true. The self-check
+moved mainly for the self-inflicted overload and not for the phantom links. A planner that isolates one
+component, then stops once the check exceeds the gain it believed in, removed about 60\% of the harm of
+the overload where it arose and a tenth of that of the phantom links, at 13\% of the value of planning
+where nothing was hidden and up to 34\% in other harmless conditions, and it replicated on new worlds.
+But random stops at its own rate did as well in every condition (planned comparisons), and, in analyses
+after the run, a blind random rule of equal cost and a fixed price on isolating did better. A planner
+can audit the consequences of its own actions only coarsely, and not its fears; a standing bias toward
+doing nothing guarded against both. Five studies were registered in advance; the others, including the
+power-grid, self-check and probe studies, were not.
 \end{abstract}
 
 \section{Introduction}
@@ -106,13 +104,14 @@ studies that were not (Table~\ref{tab:claims}):
         over three planners and three noise levels, and a study of 29 systems that separates the kind of
         an error from its direction, two kinds did: an overload caused by the planner's own isolations,
         on the systems where isolating is worth something, and links that do not exist but that
-        isolation would cut, a danger the planner acted against. Errors about the world that act
+        isolation would cut, a danger the planner acted against, mainly on the 24 systems written by
+        language-model agents and not on the eight systems of the exact account. Errors about the world that act
         whatever the planner does cost value without harm. An exact account on eight systems places the
         harmful optimism in the hidden mechanism, not in the noisy map or belief
         (Section~\ref{sec:errors}).
   \item \textbf{What a planner can check.} A difference in residuals between the components a plan
-        touches and the others has an exact expectation: the optimism of the plan, plus a term that is
-        the planner's fear where it acts, minus the part of the plan's effect that spills onto the
+        touches and the others has an exact expectation: the optimism of the plan, minus the planner's
+        fear where it acts, minus the part of the plan's effect that spills onto the
         others (Proposition~\ref{prop:did}). Up to a coupling bound, no statistic of the executed
         trajectory separates a fear the plan acts on from a real danger, and no rule that stops on such
         evidence responds to which is true more than a random rule does
@@ -124,14 +123,15 @@ studies that were not (Table~\ref{tab:claims}):
         one component, then stops once the check exceeds the gain it believed in, a rule with no tuned
         threshold, lowered the harm of the self-inflicted overload by $0.017 \pm 0.011$ on 32 systems
         (Holm $p = 0.012$), about 60\% of it on the eight systems where it arose, and a tenth of the
-        harm of the phantom links, at a price of 13 to 34\% of the value of planning where isolating
-        matters and nothing was hidden. On new worlds it replicated, but random stops at its own rate
-        in each condition did as well, and a fixed price on isolating did better on both harmful
-        errors: the check tells which error is present more than when to stop
-        (Section~\ref{sec:selfcheck}).
+        harm of the phantom links, at a price of 13\% of the value of planning where isolating matters
+        and nothing was hidden, up to 34\% in other harmless conditions. On new worlds it replicated,
+        but random stops at its own rate in each condition did as well (planned comparisons), and,
+        after the run, a blind random rule of equal cost and a fixed price on isolating did better:
+        the check did not tell the planner when to stop (Section~\ref{sec:selfcheck}).
   \item \textbf{Beyond constructed errors.} On six public grids whose line trips damage buses, a
         planner blind to the power flows was not detectably worse than doing nothing, while one that
-        knew them served more demand on every grid; repairing the simulator from past incidents, data
+        knew them served more demand on every grid, though no single comparison survived Holm
+        correction; repairing the simulator from past incidents, data
         from trajectories where the planner did not act, worked when the language of causes could
         express the trigger (Section~\ref{sec:beyond}).
 \end{itemize}
@@ -350,7 +350,11 @@ selection.
 
 Could another statistic do better? Let a world be the transition law of the true system and a planner
 a rule $\pi$, possibly random, from the history of its observations to plans. Observations are the
-world's states seen through sensors whose noise does not depend on the world.
+world's states seen through sensors. We assume that (B1) the mechanism acts only through the failure
+hazard of working components, $h_{tj} = h^0_{tj} + s_{tj}\, m_j$, with recoveries, service and
+dependencies following the same rules in both worlds; (B2) the vulnerability multiplier $s_{tj}$ and the
+base hazard $h^0_{tj}$ are the same functions of the state in both worlds; and (B3) the sensor noise
+and the planner's randomness do not depend on the world. Our simulator satisfies all three.
 
 \begin{proposition}
 \label{prop:blind}
@@ -385,8 +389,9 @@ event of probability $q$ have laws within $q$ in total variation~\citep{lindvall
 Let $\psi$ be any rule that decides from the observations to stop acting (a self-check with any
 threshold, a test, a learned detector). For every decision $k$, the probabilities that $\psi$ has
 stopped by decision $k$ in $W$ and in $W'$ differ by at most $D_\pi$, computed for the planner without
-stopping up to decision $k$. So $\psi$ responds to whether $W$ or $W'$ is true no more than a rule that
-stops at random at the same times, up to $D_\pi$.
+stopping up to decision $k$. So no such rule stops more often in the world where stopping is right
+than in the other by more than $D_\pi$; a rule that ignores the observations stops equally often in
+both.
 \end{corollary}
 \begin{proof}
 Until $\psi$ stops, the planner with $\psi$ and the planner without it execute the same trajectory;
@@ -414,7 +419,8 @@ Section~\ref{sec:selfcheck} tests these predictions. By Proposition~\ref{prop:di
 for an error the plan triggers and stay at its noise for a fear; a planner that stops on the check
 should then do better than a random rule that stops as often and at the same times for the first kind
 of error, and, for the second, gain only what stopping at the moments the check happens to fire is
-worth. None of this is deep; its use is to say, before any experiment, what a check of one's own
+worth. The experiment runs only the true world, so for the second kind it tests whether stops pick the
+right worlds within one world model, a weaker test than the corollary's comparison of $W$ and $W'$. None of this is deep; its use is to say, before any experiment, what a check of one's own
 decisions can deliver, and to fix the control that an experiment needs.
 
 \section{Protocol}
@@ -428,9 +434,11 @@ before their judgement, and for the earlier ones the dates are those of the comm
 blind controls) were \emph{not registered in advance}: their settings were chosen on development seeds
 (the probe's rule has no threshold to tune, no development seeds were used for it, and the prices of
 the penalty arms were chosen on one check seed), their analyses written in the scripts before the
-evaluation seeds ran, and each was run once on new seeds, but no plan was published first. The last
-two named their planned comparisons in the script before the run; the others named none, and we read
-them as exploratory, giving Holm-corrected values beside uncorrected ones. Table~\ref{tab:claims} lists every claim with its status. Every result file records the commit
+evaluation seeds ran, and each was run once on new seeds, but no plan was published first. What each
+fixed before its run: the power-flow study its comparisons of loss, none named primary; the self-check study a Spearman
+correlation and an area under the ROC curve; the probe study six named comparisons and the blind-control
+study five, each with Holm correction over them. Every other analysis, including all that are marked as
+made after the run, is exploratory, and we give Holm-corrected values beside uncorrected ones. Table~\ref{tab:claims} lists every claim with its status. Every result file records the commit
 that produced it and, from the exact account on, whether the code had uncommitted changes (the check
 was broken before). Comparisons are paired on identical worlds with common random numbers and
 reported with 95\% $t$ intervals, two-sided unless marked, with Holm correction where several tests
@@ -494,9 +502,9 @@ meant for did not arise (Appendix~\ref{app:first}).
     A probe then the check reduces the harm of a missing \emph{rebound} & \S\ref{sec:selfcheck} & no & $-0.017 \pm 0.011$, Holm $0.012$, 32 systems, 20 lower and none higher; eight systems $+0.092 \to +0.035$; beats the cap by $0.006 \pm 0.004$; never isolating better still \\
     \ldots{} but cannot reduce that of a phantom \emph{remote} & \S\ref{sec:selfcheck} & no & not met as stated: against caution alone $-0.003 \pm 0.002$, Holm $0.006$; a tenth of the harm on the written systems, by stops on noise; still worse than doing nothing \\
     \ldots{} at a small price where nothing is hidden & \S\ref{sec:selfcheck} & no & pooled $+0.003 \pm 0.002$, Holm $0.071$; on the eight systems 13\% of the value of planning, 24--34\% in other harmless conditions \\
-    The probe beats random stops at its own rate (planned, new worlds) & \S\ref{sec:selfcheck} & no & not met in any condition: $-0.000 \pm 0.002$, $-0.000 \pm 0.001$, $+0.001 \pm 0.002$; beats stops at a rate pooled over conditions, after the run \\
+    The probe beats random stops at its own rate (planned, new worlds) & \S\ref{sec:selfcheck} & no & not met in any condition: $-0.000 \pm 0.002$, $-0.000 \pm 0.001$, $+0.001 \pm 0.002$; after the run, a blind random rule of equal cost saved $0.005$ more for both harmful errors \\
     \ldots{} and replicates against the search and the cap & \S\ref{sec:selfcheck} & no & met: $-0.017 \pm 0.011$, Holm $0.016$; $-0.004 \pm 0.003$, Holm $0.009$ \\
-    A price on isolating does better than the probe & \S\ref{sec:selfcheck} & no & after the run: at $\lambda = 0.005$, $0.014 \pm 0.008$ more saved for a missing \emph{rebound}, $0.009 \pm 0.004$ for a phantom \emph{remote}, no detectable price \\
+    A price on isolating does better than the probe & \S\ref{sec:selfcheck} & no & after the run, one of four prices: at $\lambda = 0.005$, $0.014 \pm 0.008$ more saved for a missing \emph{rebound}, $0.009 \pm 0.004$ for a phantom \emph{remote}, no detectable price; at $\lambda = 0.002$ a tie \\
     The search recovers half the loss with the cause outside its language & App.~\ref{sec:repair} & yes & met, 80\% [70, 88] \\
     The search beats never isolating when only generators are overloaded & App.~\ref{sec:repair} & yes & met: registered one-sided $t$, Holm $p = 0.021$ and $0.016$; exact one-sided sign-flip Holm $0.047$; new worlds two-sided $p = 0.10$ and $0.010$, not registered \\
     \ldots{} and when the trigger is outside its language & App.~\ref{sec:repair} & yes & not met \\
@@ -695,7 +703,8 @@ here: never isolating did better still, by $0.037$. What the check adds shows ag
 it: the probe beat the start by $0.012 \pm 0.008$ and the cap of one isolation per decision by $0.006
 \pm 0.004$ ($p = 0.004$, lower on 19 systems, higher on none). At the probe, the check read $+0.009$
 against a believed gain of $0.008$ in these worlds, and between $-0.002$ and $+0.003$ against gains of
-$0.007$ to $0.016$ in the others; on the eight systems the rule stopped in 71\% of these worlds and in
+$0.007$ to $0.016$ in the others; on the eight systems the rule stopped (counting stops in the last
+period, which change nothing) in 71\% of these worlds and in
 34 to 42\% of the others, a specific but noisy signal.
 
 For a phantom \emph{remote}, the planned comparison, probe against start, was $-0.003 \pm 0.002$ (Holm
@@ -735,37 +744,49 @@ them: the probe against its matched control with no error, for a missing \emph{r
 phantom \emph{remote}, and, as a replication, against the search and the cap for a missing
 \emph{rebound}.
 
-\paragraph{The check tells conditions apart, not worlds, and a price does better.} The probe
+\paragraph{The check's stops are worth no more than blind ones, and a price does better.} The probe
 replicated: for a missing \emph{rebound} it lowered the loss of the search by $0.017 \pm 0.011$ (Holm
 $p = 0.016$, lower on 18 systems, higher on none), from $+0.096$ to $+0.038$ against doing nothing on
 the eight systems, and beat the cap by $0.004 \pm 0.003$ (Holm $0.009$). But random stops at its own
 rate did as well in every condition: the probe minus its matched control was $-0.000 \pm 0.002$ for a
 missing \emph{rebound}, $-0.000 \pm 0.001$ for a phantom \emph{remote} and $+0.001 \pm 0.002$ with no
 error (Holm $1.0$, $1.0$ and $0.49$), and within $0.001$ at margins of one half and two
-(Table~\ref{tab:blind}). The check's information lies in how often it stops. On the eight systems the
-rule stopped in 74\% of the missing-\emph{rebound} worlds against 34\% with no error, and random stops
-at a rate pooled over conditions saved $0.006 \pm 0.003$ less for a missing \emph{rebound} (an
-analysis after the run). It also stopped more for a phantom \emph{remote}, in 32\% of those worlds on
-the written systems against 5\% with no error, because the phantom changes what the planner believes
-and does, not because the check sees that it is false: Corollary~\ref{prop:chance} compares worlds
-with the same belief. Which worlds within a condition the rule stops in added nothing measurable. For a
-phantom this is what the corollary requires; for a missing \emph{rebound}, which the check can see,
-the signal of one period in one world was too noisy to do better, as its accuracy in single worlds
-already suggested.
+(Table~\ref{tab:blind}). The confidence interval for a missing \emph{rebound} is an eighth of the
+probe's effect, so the test had power to find the gain that Section~\ref{sec:observe} expected there.
+
+The rule does stop more often where its error is present. As coded it is applied after every period
+with an isolation until it stops; leaving out stops in the last period, which change nothing, it
+stopped on the eight systems in 74\% of the missing-\emph{rebound} worlds against 32\% with no error.
+That difference had no decision value here. A rule blind to everything, which after the cautious
+first decision stops at random with probability $0.6$, chosen after the run so that it costs what the
+probe costs where nothing is hidden ($0.000 \pm 0.001$ apart), saved $0.005 \pm 0.003$ more than the
+probe for a missing \emph{rebound} and $0.005 \pm 0.002$ more for a phantom \emph{remote} over the 32
+systems, and tied it on the eight ($-0.003 \pm 0.006$): stopping early matters more than stopping where
+the check fires. Our explanation, not a finding, is that the check of one period in one world is too
+noisy, as its accuracy in single worlds suggested. For the phantom, the rule also stopped more often
+(30\% of those worlds on the written systems against 4\% with no error), because the phantom changes
+what the planner believes and does, not because the check sees that it is false. These comparisons
+test whether stops pick the right worlds within one world model; Corollary~\ref{prop:chance} compares
+two worlds, one where the phantom is real, which we did not run, and we did not compute $D_\pi$ for the
+adaptive planner, so the data are consistent with the corollary rather than a test of it.
 
 A fixed price on isolating, a method that reads nothing, did better than the probe on both harmful
-errors (Figure~\ref{fig:caution}; these comparisons were made after the run). At $\lambda = 0.005$ it
-cost nothing detectable where nothing was hidden ($+0.001 \pm 0.002$ against the search) and saved
-$0.031 \pm 0.011$ for a missing \emph{rebound}, $0.014 \pm 0.008$ more than the probe ($p = 0.001$);
-on the eight systems planning was then no longer worse than doing nothing ($-0.004 \pm 0.026$), at a
-quarter of the probe's price there ($0.003$ against $0.015$ with no error). For a phantom
-\emph{remote} it saved $0.010 \pm 0.002$, where the probe saved nothing. The stricter confidence test
-did best against the phantom ($0.019 \pm 0.005$), at a price ($0.007 \pm 0.004$) and with less effect
-on the self-inflicted overload. The prices and levels were chosen on one seed and these comparisons
-were not planned, so they rank the methods on these systems rather than establish a general order.
-They place the probe, which removes most of the harm of the one error it can see, inside what plain
-conservatism achieves without looking. Hindsight about one's own actions, read one period at a time,
-tells the planner which error it faces more than when to stop; about its fears it tells nothing.
+errors (Figure~\ref{fig:caution}; these comparisons were made after the run, and the price was chosen
+from four). At $\lambda = 0.005$ it cost nothing detectable where nothing was hidden ($+0.001 \pm
+0.002$ against the search) and saved $0.031 \pm 0.011$ for a missing \emph{rebound}, $0.014 \pm 0.008$
+more than the probe ($p = 0.001$); on the eight systems planning was then no longer worse than doing
+nothing ($-0.004 \pm 0.026$), and its price there was lower than the probe's ($0.003$ against $0.015$,
+difference $-0.012 \pm 0.016$, not significant). At $\lambda = 0.002$ it only matched the probe for a
+missing \emph{rebound} ($+0.001 \pm 0.009$). For a phantom \emph{remote}, on the 24 written systems
+where it did harm, the price saved $0.011 \pm 0.002$ and the probe $0.004 \pm 0.002$, a tenth of the
+harm again; on the eight systems, where this error did no harm, the probe lost $0.012 \pm 0.013$ against
+the search. The stricter confidence test did best against the phantom ($0.024 \pm 0.002$ on the
+written systems), at a price ($0.007 \pm 0.004$ over the 32 systems) and with less effect on the
+self-inflicted overload. The prices and levels were chosen on one seed and these comparisons were not
+planned, so they rank the methods on these systems rather than establish a general order. They place
+the probe, which removes most of the harm of the one error it can see, inside what blind randomness of
+equal cost and plain conservatism achieve without looking. Hindsight about one's own actions, read one
+period at a time, did not tell the planner when to stop; about its fears it can tell nothing.
 
 \begin{table}[t]
   \centering
@@ -773,7 +794,9 @@ tells the planner which error it faces more than when to stop; about its fears i
   20 worlds each, full strength; intervals for the main comparisons are in the text. Isolations: per
   mission with no error (the search: 1.38). Random stops: at the probe's stop rates and times in the
   other worlds of the same system, in the same condition (matched) or over all conditions (pooled).
-  Price $\lambda$ and confidence level $z$ chosen on one check seed. Not registered in advance.}
+  $^*$Stops after the first decision with probability $0.6$, chosen after the run to cost what the probe
+  costs with no error. Price $\lambda$ and confidence level $z$ chosen on one check seed. Not registered
+  in advance.}
   \label{tab:blind}
   \footnotesize
   \begin{tabular}{lrrrr}
@@ -785,6 +808,7 @@ tells the planner which error it faces more than when to stop; about its fears i
     \quad margin $2$               & $+0.002$ & $-0.014$ & $+0.001$ & 1.06 \\
     Random stop, matched           & $+0.003$ & $-0.016$ & $-0.000$ & -- \\
     Random stop, pooled            & $+0.003$ & $-0.011$ & $+0.002$ & -- \\
+    Random stop, equal cost$^*$    & $+0.004$ & $-0.021$ & $-0.006$ & -- \\
     Start (caution alone)          & $+0.002$ & $-0.007$ & $+0.003$ & 1.18 \\
     Cap of one per decision        & $+0.004$ & $-0.012$ & $-0.004$ & 0.73 \\
     Price $\lambda = 0.002$        & $-0.001$ & $-0.016$ & $-0.004$ & 0.99 \\
@@ -806,8 +830,8 @@ tells the planner which error it faces more than when to stop; about its fears i
   the error the plan triggers, on the eight systems where it did harm. \textbf{Right:} a phantom
   \emph{remote}, a fear the plan acts on, on the 24 written systems where it did harm. Blue: methods
   that read nothing, a price on isolating (line, four prices), the cap, two confidence tests (conf.)
-  and never isolating. Grey: random stops, at any rate (dashed, exact) and at the probe's rate in the
-  same condition (dot). Orange: the probe. Means over systems, 20 worlds each.}
+  and never isolating. Grey: random stops, at any rate (dashed, exact; a blind rule of equal cost lies on it
+  at the probe's price) and at the probe's rate in the same condition (dot). Orange: the probe. Means over systems, 20 worlds each.}
   \label{fig:caution}
 \end{figure}
 
@@ -1033,8 +1057,8 @@ first decision had done most of the damage. Made to read a small first action, i
 probe with one isolation, then stop once the observed excess loss exceeds the believed gain. That rule
 removed most of the harm of the error it can see and a tenth of the harm of the error it cannot, at a
 real price in value where isolating matters; but random stops at its own rate in each condition did as
-well, and a fixed price on isolating did better against both errors. Watching itself act told the
-planner which error it faced, not which worlds to stop in. What remains open is a reason to doubt a
+well, and a blind random rule of equal cost and a fixed price on isolating did better against both
+errors. Watching itself act, one period at a time, did not tell the planner when to stop. What remains open is a reason to doubt a
 plan that does better than a standing bias toward doing nothing: a planner that guards against dangers
 it cannot observe needs evidence that does not come from watching itself act.
 

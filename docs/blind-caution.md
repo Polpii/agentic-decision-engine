@@ -89,19 +89,26 @@ Full report: [`results/blind-caution/evaluation.txt`](../results/blind-caution/e
   it took the harm from +0.096 to +0.038 against doing nothing, about 60%, as in the first study.
 - **Random stops at its own rate did as well, in every condition.** The margins of one half and two
   gave the same answer (within 0.001 of their own matched controls).
-- **The check tells conditions apart, not worlds.** On the eight systems the rule stopped in 74% of
-  missing-rebound worlds against 34% with no error. Random stops at a rate pooled over conditions saved
-  0.006 ± 0.003 less than the probe for a missing rebound (after the run). It also stopped more for a
-  phantom remote (32% on the written systems, 5% with no error), because the phantom changes what the
-  planner believes and does.
+- **The rule stops more often where its error is present, but that has no decision value.** Leaving
+  out stops in the last period, which change nothing, it stopped on the eight systems in 74% of
+  missing-rebound worlds against 32% with no error. Yet a blind rule that stops at random after the
+  first decision with probability 0.6, chosen after the run to cost what the probe costs with no error,
+  saved 0.0047 ± 0.0026 more than the probe for a missing rebound (p = 0.001) and 0.0052 ± 0.0022 more
+  for a phantom remote (p < 0.001) over the 32 systems, and tied it on the eight (−0.003 ± 0.006).
+  Stopping early matters more than stopping where the check fires. Random stops at a rate pooled over
+  conditions, which copy the probe's later stop times, saved 0.006 ± 0.003 less than the probe.
+- **For a phantom remote,** the rule stopped in 30% of the worlds on the written systems against 4% with
+  no error, because the phantom changes what the planner believes and does.
 - **A price on isolating did better** (after the run). At λ = 0.005:
   - with no error, +0.001 ± 0.002 against the search, so no detectable cost;
   - for a missing rebound, it saved 0.031 ± 0.011, which is 0.014 ± 0.008 more than the probe
     (p = 0.001); on the eight systems, planning was no longer worse than doing nothing
     (−0.004 ± 0.026);
-  - for a phantom remote, it saved 0.010 ± 0.002, where the probe saved nothing.
-- **The stricter confidence test** (z = 3.09) did best against the phantom remote (0.019 ± 0.005), at
-  a cost of 0.007 ± 0.004 with no error.
+  - for a phantom remote, on the 24 written systems where it did harm, it saved 0.011 ± 0.002 and the
+    probe 0.004 ± 0.002;
+  - at λ = 0.002 it only tied the probe for a missing rebound (+0.001 ± 0.009).
+- **The stricter confidence test** (z = 3.09) did best against the phantom remote (0.024 ± 0.002 on
+  the written systems), at a cost of 0.007 ± 0.004 with no error.
 
 Loss of each arm minus the search (mean over 32 systems):
 
@@ -110,6 +117,7 @@ Loss of each arm minus the search (mean over 32 systems):
 | probe | +0.004 | −0.017 | −0.000 | 0.94 |
 | random stop, matched | +0.003 | −0.016 | −0.000 | – |
 | random stop, pooled | +0.003 | −0.011 | +0.002 | – |
+| random stop, equal cost (after the run) | +0.004 | −0.021 | −0.006 | – |
 | start | +0.002 | −0.007 | +0.003 | 1.18 |
 | capped | +0.004 | −0.012 | −0.004 | 0.73 |
 | price 0.002 | −0.001 | −0.016 | −0.004 | 0.99 |
@@ -124,8 +132,8 @@ The search made 1.38 isolations per mission with no error.
 
 ## Reading
 
-The self-check carries information about which error is present: it stops more often when the plan
-triggers an error. It carries no measurable information about which worlds to stop in. For a fear,
+The self-check stops more often when the plan triggers an error, but its stops are worth no more
+than blind ones of equal cost. For a fear,
 Section 3 of the paper says this must be so. For the error the plan triggers, the check can see it, but
 one period in one world is too noisy to do better than chance at a matched rate. A standing bias toward
 doing nothing, a price on isolating, did better than the probe against both harmful errors.

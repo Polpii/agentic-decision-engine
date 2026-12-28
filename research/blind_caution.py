@@ -38,7 +38,7 @@ The probe is run with its rule (stop when check > gain) and with margins of one 
 (check > gain / 2, check > 2 gain), a sensitivity analysis of the one choice in the rule.
 
 The study was not registered in advance. Its planned comparisons are :data:`PLANNED`, written,
-with the rest of :func:`report`, before the evaluation seeds were run; the three prices of the
+with the rest of :func:`report`, before the evaluation seeds were run; the four prices of the
 penalty were chosen on the check seed only. No development seeds were used.
 
 Usage:
