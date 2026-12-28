@@ -163,6 +163,11 @@ simulated world causes of failure that the planner does not know.
   (Holm p = 0.012 over 32 systems), but removed only a tenth of the harm of the phantom links, and costs
   13–34% of the value of planning where isolating matters and nothing harmful is hidden
   ([docs/cautious.md](docs/cautious.md), not registered in advance).
+- But the check's stops are no better than random ones. On new worlds the probe replicated, yet
+  random stops at its own rate in each condition did as well in every condition (planned comparisons,
+  Holm 1.0, 1.0 and 0.49), and a fixed price on isolating, which reads nothing, did better against both
+  harmful errors at no detectable cost. The check tells which error is present, not when to stop
+  ([docs/blind-caution.md](docs/blind-caution.md), not registered in advance).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">

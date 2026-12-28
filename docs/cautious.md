@@ -107,8 +107,9 @@ fears, observing what one did helps only by chance.
 
 - **Benefits after the period are ignored.** The rule compares one period's check with one period's
   believed gain, which explains the false stops.
-- **No random-stop control.** No arm stops at random at the rule's rate, so part of its effect may be
-  plain caution; the probe against the cap is the cleanest comparison.
+- **No random-stop control here.** [blind-caution.md](blind-caution.md) added one on new worlds:
+  random stops at the probe's rate in each condition did as well as the probe, and a fixed price on
+  isolating did better.
 - **Fixed choices not varied.** Zero margin, one-period horizon, probe of one isolation, the touched
   cut-off.
 - **One error tested.** Its success concerns the error the check was designed for, on the systems it

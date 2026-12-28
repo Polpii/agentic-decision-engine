@@ -308,8 +308,9 @@ BLIND = RESULTS / "blind-caution" / "evaluation.csv"
 
 
 def caution(path: Path = BLIND) -> None:
-    """Each cautious arm's price where nothing is hidden against what it saves, on the eight
-    systems: for the error the plan triggers (left) and for the fear it acts on (right)."""
+    """Each cautious arm's price where nothing is hidden against what it saves: for the error the
+    plan triggers, on the eight systems where it did harm (left), and for the fear it acts on, on
+    the written systems where it did harm (right)."""
     data: list[dict[str, object]] = [dict(r) for r in rows(path)]
     for r in data:  # the matched random control of research/blind_caution.py, leave one out
         same = [o for o in data if o["system"] == r["system"] and o["seed"] != r["seed"]
@@ -318,11 +319,11 @@ def caution(path: Path = BLIND) -> None:
                   for s in (6, 12, 18)}  # fmt: skip
         loss = sum(q * float(r[f"stop{s}"]) for s, q in shares.items())
         r["matched_probe"] = loss + (1 - sum(shares.values())) * float(r["start"])
-    eight = [r for r in data if r["family"] == "eight"]
 
-    def gap(condition: str, arm: str) -> float:
-        part = [r for r in eight if (r["error"] == "none" and condition == "none")
-                or f"{r['direction']} {r['error']}" == condition]  # fmt: skip
+    def gap(family: str, condition: str, arm: str) -> float:
+        part = [r for r in data if r["family"] == family
+                and ((r["error"] == "none" and condition == "none")
+                     or f"{r['direction']} {r['error']}" == condition)]  # fmt: skip
         return float(
             np.mean(list(by_system(part, lambda r: float(r["search"]) - float(r[arm])).values()))
         )
@@ -339,13 +340,19 @@ def caution(path: Path = BLIND) -> None:
     ]
     names = {"capped": "cap", "penalty1": "", "penalty2": "", "penalty3": "", "penalty4": "price",
              "confident1": "conf.", "confident2": "conf.", "never": "never"}  # fmt: skip
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.5), sharex=True)
-    for ax, condition, title in (
-        (axes[0], "missing rebound", "Error the plan triggers (missing rebound)"),
-        (axes[1], "phantom remote", "Fear the plan acts on (phantom remote)"),
+    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6))
+    for ax, family, condition, title in (
+        (
+            axes[0],
+            "eight",
+            "missing rebound",
+            "Error the plan triggers: missing rebound, 8 systems",
+        ),
+        (axes[1], "written", "phantom remote", "Fear the plan acts on: phantom remote, 24 systems"),
     ):
-        price = {a: -gap("none", a) for a in [*blind, "probe", "matched_probe", "start", "stop6"]}
-        saved = {a: gap(condition, a) for a in price}
+        arms = [*blind, "probe", "matched_probe", "start", "stop6"]
+        price = {a: -gap(family, "none", a) for a in arms}
+        saved = {a: gap(family, condition, a) for a in arms}
         line = ["penalty1", "penalty2", "penalty3", "penalty4"]
         ax.plot([price[a] for a in line], [saved[a] for a in line], color=BLUE, linewidth=1.2,
                 marker="s", markersize=4, label="price on isolating")  # fmt: skip
@@ -355,7 +362,8 @@ def caution(path: Path = BLIND) -> None:
             ax.annotate(names[a], (price[a], saved[a]), textcoords="offset points",
                         xytext=(4, -8), fontsize=6.5, color=INK)  # fmt: skip
         ax.annotate("price", (price["penalty4"], saved["penalty4"]), textcoords="offset points",
-                    xytext=(4, 3), fontsize=6.5, color=INK)  # fmt: skip
+                    xytext=(4, 3) if family == "eight" else (-24, -1), fontsize=6.5,
+                    color=INK)  # fmt: skip
         ax.plot([price["start"], price["stop6"]], [saved["start"], saved["stop6"]], color=GREY,
                 linestyle="--", linewidth=1.2, label="random stop, any rate")  # fmt: skip
         ax.plot(price["matched_probe"], saved["matched_probe"], color=GREY, marker="o",

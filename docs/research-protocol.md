@@ -126,5 +126,11 @@ These were made on development seeds and are recorded because they shape the res
     isolations alone, with no error and no other arm.
   - The one-seed check showed that the matched random control read the world it controlled. It was
     changed, before the evaluation, to take its rates from the other worlds of the same system.
-  - The code was committed (b13f10b) before the evaluation ran, and the evaluation ran once, with eight
-    workers.
+  - The code was committed (b13f10b) before the evaluation ran. The evaluation ran once. It was
+    stopped twice, once to write each finished world at once (7b1c7eb) and once when the computer was
+    turned off, and resumed each time; each world is fixed by its system and seed, so resuming changes no
+    result. The last part ran on a second machine (eef133e, which only lets two machines share a run),
+    after it reproduced one finished world exactly. The code that decides the worlds is that of
+    b13f10b.
+  - The comparisons of the probe with the pooled random control and with the price were made after
+    the run.

@@ -11,3 +11,5 @@ coverage.xml
 var/
 .env
 paper/supplementary.zip
+paper/submission.pdf
+paper/submission.bbl
