@@ -379,7 +379,11 @@ def main(part: str) -> None:
                 except json.JSONDecodeError:  # a line cut off when the machine stopped
                     continue
                 done[entry["job"]] = entry["rows"]
-    todo = [i for i in range(len(jobs)) if i not in done]
+    # ADIE_JOBS=a:b runs only worlds a to b - 1, so that two machines can share a run; their partial
+    # files are then joined, and a last run with nothing left to do writes the results.
+    first_job, _, last_job = os.environ.get("ADIE_JOBS", f"0:{len(jobs)}").partition(":")
+    share = range(int(first_job), int(last_job))
+    todo = [i for i in share if i not in done]
     print(f"{len(done)} of {len(jobs)} worlds already done, {len(todo)} to run", flush=True)
     with (
         ProcessPoolExecutor(workers) as pool,  # fewer workers where memory is short
@@ -392,6 +396,9 @@ def main(part: str) -> None:
             log.write(json.dumps({"job": i, "rows": done[i]}) + "\n")
             log.flush()
             os.fsync(log.fileno())
+    if len(done) < len(jobs):
+        print(f"{len(done)} of {len(jobs)} worlds done; the results are written when all are")
+        return
     rows = [r for i in range(len(jobs)) for r in done[i]]
     with (OUT / f"{part}.csv").open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, list(rows[0]), lineterminator="\n")
