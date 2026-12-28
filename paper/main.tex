@@ -45,9 +45,12 @@ cost value without harm. Two errors made planning worse than doing nothing: an o
 planner's own isolations, where isolating matters, and links that do not exist but that isolation would
 cut, a danger the planner acted against. On grids whose line trips damage buses, a planner blind to power
 flows was not detectably worse than doing nothing, while one that knew the flows served more demand on
-every grid. The first term of the optimism can be observed after each decision; the second cannot. A
-self-check that compares forecasts with outcomes where the plan acts, against where it does not, needs
-no twin and moved mainly for the self-inflicted overload, but it is blind to errors about inaction, and
+every grid. The first term of the optimism can be observed after each decision; the second cannot. We
+make this precise: a self-check that compares forecasts with outcomes where the plan acts, against
+where it does not, has an expectation equal to the plan's optimism plus the planner's fear where it acts,
+minus any effect of the plan elsewhere; and up to a coupling bound, no statistic of the executed
+trajectory, and no rule that stops on one, responds to whether a fear the plan acts on is true more than
+a random rule does. The self-check needs no twin and moved mainly for the self-inflicted overload, but it is blind to errors about inaction, and
 as a measure of optimism in single worlds it did no better than the plain forecast error. Acted on
 after a cautious first decision, it becomes a remedy with no tuned threshold: a planner that isolates
 one component, then stops once the check exceeds the gain it believed in, removed most of the harm of
@@ -550,8 +553,8 @@ inaction. Errors about the world that act whatever the planner does shift $R_k(\
 $R_k(\varnothing)$ alike and cancel in the optimism (Equation~\ref{eq:split}). Two kinds do not cancel:
 errors that make the planner's own actions dangerous, which raise $R_k(\hat a_k)$, and phantom dangers
 that its actions guard against, which lower $R_k(\varnothing)$.
-Sections~\ref{sec:beyond} and~\ref{sec:selfcheck} ask whether such errors arise from physics rather than
-by construction, and whether a planner can see them without a twin.
+Section~\ref{sec:selfcheck} asks whether a planner can see them without a twin, and
+Section~\ref{sec:beyond} whether such errors arise from physics rather than by construction.
 
 \begin{figure}[t]
   \centering
