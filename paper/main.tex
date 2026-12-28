@@ -643,7 +643,7 @@ all components with no control group.
 residual was positive in every condition with a missing mechanism and even with none ($+0.055 \pm
 0.011$ of mission loss, the noisy map and belief), and largest for a missing \emph{remote} and
 \emph{storm} ($0.134$ and $0.116$), which did not make planning worse than doing nothing
-(Table~\ref{tab:selfcheck}). A check that fires when the planner's forecasts fail would fire in 95\% of
+(Table~\ref{tab:selfcheck}, Appendix~\ref{app:probe}). A check that fires when the planner's forecasts fail would fire in 95\% of
 the worlds without a phantom, harmful or not. The self-check was small in every condition but one,
 though above zero in three ($0.002$ to $0.006$): a missing \emph{rebound}, $+0.027 \pm 0.013$, the one
 condition where planning lost (Figure~\ref{fig:selfcheck}). At the threshold fixed in advance it fired
@@ -663,66 +663,26 @@ detector of harm in single worlds. As Equation~\ref{eq:split} predicts, it is
 blind to a phantom \emph{remote}, whose optimism ($+0.069 \pm 0.048$) lies in the planner's belief that
 doing nothing would let the phantom links spread failures: the check reads $-0.001$.
 
-\paragraph{The gate helps a little, too late.} Stopping isolation when the check fired lowered the loss
-of a missing \emph{rebound} by $0.028 \pm 0.025$, an estimated third of its harm (uncorrected $p =
-0.031$, Holm $0.56$ over the 28 comparisons of the study, so not established), and cost
-nothing measurable where it fired without need ($-0.000$ to $+0.005$ against the search, every $p \ge
-0.15$). The gated planner still lost to doing nothing ($+0.069 \pm 0.055$, uncorrected $p = 0.021$,
-Holm $0.40$) and to never isolating by $0.112$ (Holm $0.06$): the check fires at the end of the first period at the earliest, by which time the isolations of
-the first decision have done most of the damage. Seeing the consequences of one's actions after the fact
-limits harm only when actions are repeated, and a cautious first decision, or a probe, would be needed
-to do better.
-
-\paragraph{Probe, then commit.} A last study, \emph{not registered in advance}, tests that remedy. The
-\emph{probe} planner isolates at most one component until it has seen one decision period with an
-isolation, then compares that period's self-check with the gain it believed the period's plan would
-bring. Read through Proposition~\ref{prop:account} one period at a time, the self-check estimates the
-optimism about an action-triggered error, so the observed true gain of the period is about the believed
-gain minus the check; the rule stops isolating for the rest of the mission once the check exceeds the
-believed gain, and otherwise lifts the limit to the usual three isolations per decision. The rule has
-no threshold to tune, though it fixes other choices: a zero margin, a one-period horizon for the
-believed gain, a probe of one isolation and the check's cut-off for touched components. To separate its parts, the \emph{rule} arm applies it from a full first decision,
-the \emph{start} arm limits the first isolation without the rule, and \emph{capped} allows one
-isolation per decision throughout. A \emph{quick} probe shortens the first period to two steps and the
-second to four, so it decides once more than the others; it was added after a timing run on three
-worlds, and the one-seed check of the code then showed that over two steps the believed gain is so
-small that its rule often stops on noise. We report it as exploratory. Systems: the eight of the exact
-account and the 24 written systems, where a phantom \emph{remote} did harm; every condition at full
-strength, 20 new worlds per system. Six comparisons were written in the script before the run, Holm
-over them: probe against the search and against doing nothing, for a missing \emph{rebound} (the method
-where the plan triggers the error), for a phantom \emph{remote} (the prediction that it cannot see a
-fear, as probe against start) and with no error (the price of caution).
-
-\paragraph{The probe stops most of the harm it can see, little of the one it cannot.} For a missing
-\emph{rebound}, the probe lowered the loss of the search by $0.017 \pm 0.011$ (Holm $p = 0.012$), on 20
-of the 32 systems, higher on none and equal on the other twelve (Table~\ref{tab:cautious}). On the
-eight systems, where the harm arose, it went from $+0.092 \pm 0.063$ to $+0.035 \pm 0.050$, about 60\%
-of it; pooled over the 32 systems planning was then not detectably worse than doing nothing ($+0.007
-\pm 0.013$, Holm $0.28$), a figure the 24 systems without harm dilute. Any rule that isolates less helps
-here: never isolating did better still, by $0.037$. What the check adds shows against caution without
-it: the probe beat the start by $0.012 \pm 0.008$ and the cap of one isolation per decision by $0.006
-\pm 0.004$ ($p = 0.004$, lower on 19 systems, higher on none). At the probe, the check read $+0.009$
-against a believed gain of $0.008$ in these worlds, and between $-0.002$ and $+0.003$ against gains of
-$0.007$ to $0.016$ in the others; on the eight systems the rule stopped (counting stops in the last
-period, which change nothing) in 71\% of these worlds and in
-34 to 42\% of the others, a specific but noisy signal.
-
-For a phantom \emph{remote}, the planned comparison, probe against start, was $-0.003 \pm 0.002$ (Holm
-$0.006$): the rule did help, contrary to the prediction that it could not, but little. On the 24
-written systems, where the phantom did harm ($+0.057$), the probe lowered the loss of the search by
-$0.006 \pm 0.002$, on 22 of them, a tenth of the harm, although the check averaged $-0.002$ at the
-probe: the rule stopped in 26\% of those worlds on noise, against the small one-period gains of
-isolating, and fewer isolations are what helps against this error. Planning stayed worse than doing
-nothing ($+0.031 \pm 0.015$ pooled, Holm $0.001$). Even never isolating stayed worse ($+0.019 \pm
-0.011$): the phantom distorts the rest of the plan too.
-
-Caution has a price. Pooled over the 32 systems it was small where nothing was hidden ($0.003 \pm
-0.002$, Holm $0.071$), because the written systems rarely isolate; on the eight systems it was $0.010$
-with no error (13\% of the value of planning), and $0.012$ to $0.013$ for a missing \emph{remote} and a
-phantom \emph{storm} (24 to 34\%), the rule stopping without need in about 40\% of those worlds. The
-quick probe, exploratory, went further for a missing \emph{rebound} ($-0.004 \pm 0.012$ against doing
-nothing, $0.011 \pm 0.006$ below the probe) with no detectable cost where nothing was hidden, but part
-of its stops were noise and it decides once more; the length of the probe period clearly matters.
+\paragraph{The gate helps a little, too late; a probe helps more.} Stopping isolation once the summed
+check exceeded its threshold lowered the loss of a missing \emph{rebound} by $0.028 \pm 0.025$, an
+estimated third of its harm (Holm $0.56$, not established), at no measurable cost elsewhere, but the
+gated planner still lost to doing nothing: the check fires at the end of the first period at the
+earliest, by which time the first decision's isolations have done most of the damage
+(Appendix~\ref{app:probe}). A first study of a remedy, \emph{not registered in advance}, made the first
+action small. The \emph{probe} planner isolates at most one component until it has seen one decision
+period with an isolation, then compares that period's self-check with the gain it believed the
+period's plan would bring; read through Proposition~\ref{prop:account} one period at a time, the true
+gain of the period is about the believed gain minus the check, so the rule stops isolating for the rest
+of the mission once the check exceeds the believed gain, and otherwise lifts the limit to the usual
+three isolations per decision. Here and below, \emph{the search} is the planner without caution, greedy
+Monte Carlo with up to three isolations per decision and the simulator of the condition, not the search
+over causes of Appendix~\ref{sec:repair}. On the eight systems of the exact account and the 24 written
+systems, 20 new worlds each, it lowered the loss of the search for a missing \emph{rebound} by $0.017 \pm 0.011$
+(Holm $p = 0.012$, one of six comparisons written before the run), about 60\% of the harm on the eight
+systems where it arose ($+0.092 \to +0.035$), and beat the cap of one isolation per decision by $0.006
+\pm 0.004$; it removed a tenth of the harm of a phantom \emph{remote} on the written systems, and cost
+13\% of the value of planning on the eight systems with no error and up to 34\% in other harmless
+conditions. Appendix~\ref{app:probe} gives the design, the full table and a quicker variant.
 
 \paragraph{Is it the check, or the caution?} A further study, \emph{not registered in advance}, asks
 whether the probe's stops carry information about the world they are made in, and how the probe
@@ -835,54 +795,7 @@ period at a time, did not tell the planner when to stop; about its fears it can 
   \label{fig:caution}
 \end{figure}
 
-\begin{table}[t]
-  \centering
-  \caption{Probe, then commit: loss of each arm minus doing nothing, 32 systems (eight of the exact
-  account and 24 written), 20 worlds each, full strength; means and 95\% intervals over systems. Probe:
-  one isolation until a period with an isolation is seen, then stop if its self-check exceeds its
-  believed gain. Not registered in advance.}
-  \label{tab:cautious}
-  \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{lrrrrrr}
-    \toprule
-    Error & Search & Rule & Start & Probe & Quick & Never \\
-    \midrule
-    None            & $-0.037 \pm 0.014$ & $-0.036$ & $-0.036$ & $-0.034 \pm 0.013$ & $-0.035$ & $-0.030$ \\
-    Missing storm   & $-0.007 \pm 0.004$ & $-0.006$ & $-0.006$ & $-0.006 \pm 0.004$ & $-0.004$ & $-0.005$ \\
-    Phantom storm   & $-0.006 \pm 0.012$ & $-0.004$ & $-0.005$ & $-0.003 \pm 0.011$ & $-0.001$ & $+0.002$ \\
-    Missing remote  & $-0.033 \pm 0.008$ & $-0.033$ & $-0.031$ & $-0.030 \pm 0.007$ & $-0.035$ & $-0.024$ \\
-    Phantom remote  & $+0.030 \pm 0.020$ & $+0.027$ & $+0.034$ & $+0.031 \pm 0.015$ & $+0.029$ & $+0.019$ \\
-    Missing rebound & $+0.024 \pm 0.020$ & $+0.012$ & $+0.019$ & $+0.007 \pm 0.013$ & $-0.004$ & $-0.030$ \\
-    Phantom rebound & $-0.029 \pm 0.011$ & $-0.029$ & $-0.029$ & $-0.029 \pm 0.011$ & $-0.032$ & $-0.029$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
-\begin{table}[t]
-  \centering
-  \caption{The self-check against the twin, eight systems, 20 worlds each; means and 95\% intervals over
-  systems, in mission loss summed over decisions. Optimism: measured by the twin. Residual: forecast error
-  summed over all components, no control. Self-check: excess residual where the plan acts. Fired: share of
-  worlds where the gated planner's check exceeded $0.01$. New worlds, so the optimism and harm differ
-  slightly from Table~\ref{tab:account}. Not registered in advance.}
-  \label{tab:selfcheck}
-  \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
-  \begin{tabular}{lrrrrrr}
-    \toprule
-    Error & Optimism & Residual & Self-check & Fired & Search $-$ nothing & Gated $-$ search \\
-    \midrule
-    None            & $-0.011 \pm 0.010$ & $+0.055$ & $+0.002 \pm 0.002$ & 35\% & $-0.075 \pm 0.056$ & $+0.004 \pm 0.007$ \\
-    Missing storm   & $+0.055 \pm 0.032$ & $+0.116$ & $+0.006 \pm 0.006$ & 41\% & $+0.003 \pm 0.010$ & $-0.000 \pm 0.002$ \\
-    Phantom storm   & $-0.028 \pm 0.028$ & $-0.020$ & $+0.004 \pm 0.003$ & 33\% & $-0.044 \pm 0.045$ & $+0.005 \pm 0.007$ \\
-    Missing remote  & $+0.020 \pm 0.020$ & $+0.134$ & $+0.005 \pm 0.008$ & 33\% & $-0.039 \pm 0.024$ & $+0.001 \pm 0.003$ \\
-    Phantom remote  & $+0.069 \pm 0.048$ & $-0.016$ & $-0.001 \pm 0.006$ & 41\% & $-0.032 \pm 0.048$ & $+0.002 \pm 0.007$ \\
-    Missing rebound & $+0.164 \pm 0.081$ & $+0.102$ & $+0.027 \pm 0.013$ & 73\% & $+0.097 \pm 0.055$ & $-0.028 \pm 0.025$ \\
-    Phantom rebound & $-0.002 \pm 0.009$ & $+0.047$ & $+0.003 \pm 0.003$ & 26\% & $-0.045 \pm 0.041$ & $0$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \begin{figure}[t]
   \centering
@@ -975,30 +888,7 @@ assumes no such model and tests the simulator's forecast on the first action ins
 time~\citep{alshiekh2018safe} need a specification of what is unsafe; the gated planner instead stops an
 action class when its own forecasts fail where it acts.
 
-\paragraph{Cascades and their data.} Models of cascading blackouts, with power flows~\citep{carreras2004complex,nedic2006criticality}
-or between interdependent networks~\citep{dobson2007complex,buldyrev2010catastrophic}, study how
-failures spread; topological models can mislead about
-power-grid vulnerability~\citep{hines2010topological}. Protective removal of components can stop or
-worsen a cascade~\citep{motter2004cascade}, and choosing which nodes or links to remove to contain a
-spreading process is network immunization~\citep{pastorsatorras2002immunization,tong2012gelling}; in grids, controlled islanding~\citep{senroy2006decision} is
-its real counterpart, switching lines out to relieve flows is optimised in transmission
-switching~\citep{fisher2008optimal}, interaction models learn which line outages lead to which from
-simulated cascades~\citep{qi2015interaction}, and topology control is learned in the L2RPN
-challenges~\citep{marot2020learning}; and in power networks removing a line can destabilise others,
-the physical analogue of \emph{rebound}~\citep{witthaut2012braess}. Utility outage data show propagation
-that is local in an influence graph but not on the grid~\citep{hines2017cascading,zhou2019influence}, and
-give statistics of cascade size~\citep{dobson2012estimating,dobson2016obtaining}. Inferring who
-influences whom from timed events is classical~\citep{gomez2010inferring,gomez2011uncovering,
-zhou2013learning,xu2016learning}, with recovery conditions that depend on the amount of
-data~\citep{daneshmand2014estimating}.
-
-\paragraph{Language models and simulators.} Language models have been used as world models for
-planning~\citep{hao2023reasoning,guan2023leveraging}, with limits that argue for external
-verifiers~\citep{kambhampati2024llms}, and to propose simulator structure then calibrated on
-data~\citep{holt2025gsim}; models that identify a simulator's limitation often still make the wrong
-design choice~\citep{hwang2026siris}. Agents adopt corrupted tool outputs~\citep{yang2026overreliance}, and
-perturbing tool transitions hurts more than perturbing observations~\citep{zhou2026agentrobustbench}. Our
-search plays the structural role without a model, as a baseline that such work could report.
+Work on cascade models and on language models as simulators is discussed in Appendix~\ref{app:related}.
 
 \section{Limitations}
 
@@ -1257,6 +1147,119 @@ the worst (Appendix~\ref{app:remedies}). These remedies would not have changed t
   \end{tabular}
 \end{table}
 
+
+\section{The self-check's gate and the first probe study}
+\label{app:probe}
+
+\paragraph{The gate helps a little, too late.} Stopping isolation when the check fired lowered the loss
+of a missing \emph{rebound} by $0.028 \pm 0.025$, an estimated third of its harm (uncorrected $p =
+0.031$, Holm $0.56$ over the 28 comparisons of the study, so not established), and cost
+nothing measurable where it fired without need ($-0.000$ to $+0.005$ against the search, every $p \ge
+0.15$). The gated planner still lost to doing nothing ($+0.069 \pm 0.055$, uncorrected $p = 0.021$,
+Holm $0.40$) and to never isolating by $0.112$ (Holm $0.06$): the check fires at the end of the first period at the earliest, by which time the isolations of
+the first decision have done most of the damage. Seeing the consequences of one's actions after the fact
+limits harm only when actions are repeated, and a cautious first decision, or a probe, would be needed
+to do better.
+
+\paragraph{Probe, then commit.} The first probe study, \emph{not registered in advance}, tests a small first action. The
+\emph{probe} planner isolates at most one component until it has seen one decision period with an
+isolation, then compares that period's self-check with the gain it believed the period's plan would
+bring. Read through Proposition~\ref{prop:account} one period at a time, the self-check estimates the
+optimism about an action-triggered error, so the observed true gain of the period is about the believed
+gain minus the check; the rule stops isolating for the rest of the mission once the check exceeds the
+believed gain, and otherwise lifts the limit to the usual three isolations per decision. The rule has
+no threshold to tune, though it fixes other choices: a zero margin, a one-period horizon for the
+believed gain, a probe of one isolation and the check's cut-off for touched components. To separate its parts, the \emph{rule} arm applies it from a full first decision,
+the \emph{start} arm limits the first isolation without the rule, and \emph{capped} allows one
+isolation per decision throughout. A \emph{quick} probe shortens the first period to two steps and the
+second to four, so it decides once more than the others; it was added after a timing run on three
+worlds, and the one-seed check of the code then showed that over two steps the believed gain is so
+small that its rule often stops on noise. We report it as exploratory. Systems: the eight of the exact
+account and the 24 written systems, where a phantom \emph{remote} did harm; every condition at full
+strength, 20 new worlds per system. Six comparisons were written in the script before the run, Holm
+over them: probe against the search and against doing nothing, for a missing \emph{rebound} (the method
+where the plan triggers the error), for a phantom \emph{remote} (the prediction that it cannot see a
+fear, as probe against start) and with no error (the price of caution).
+
+\paragraph{The probe stops most of the harm it can see, little of the one it cannot.} For a missing
+\emph{rebound}, the probe lowered the loss of the search by $0.017 \pm 0.011$ (Holm $p = 0.012$), on 20
+of the 32 systems, higher on none and equal on the other twelve (Table~\ref{tab:cautious}). On the
+eight systems, where the harm arose, it went from $+0.092 \pm 0.063$ to $+0.035 \pm 0.050$, about 60\%
+of it; pooled over the 32 systems planning was then not detectably worse than doing nothing ($+0.007
+\pm 0.013$, Holm $0.28$), a figure the 24 systems without harm dilute. Any rule that isolates less helps
+here: never isolating did better still, by $0.037$. What the check adds shows against caution without
+it: the probe beat the start by $0.012 \pm 0.008$ and the cap of one isolation per decision by $0.006
+\pm 0.004$ ($p = 0.004$, lower on 19 systems, higher on none). At the probe, the check read $+0.009$
+against a believed gain of $0.008$ in these worlds, and between $-0.002$ and $+0.003$ against gains of
+$0.007$ to $0.016$ in the others; on the eight systems the rule stopped (counting stops in the last
+period, which change nothing) in 71\% of these worlds and in
+34 to 42\% of the others, a specific but noisy signal.
+
+For a phantom \emph{remote}, the planned comparison, probe against start, was $-0.003 \pm 0.002$ (Holm
+$0.006$): the rule did help, contrary to the prediction that it could not, but little. On the 24
+written systems, where the phantom did harm ($+0.057$), the probe lowered the loss of the search by
+$0.006 \pm 0.002$, on 22 of them, a tenth of the harm, although the check averaged $-0.002$ at the
+probe: the rule stopped in 26\% of those worlds on noise, against the small one-period gains of
+isolating, and fewer isolations are what helps against this error. Planning stayed worse than doing
+nothing ($+0.031 \pm 0.015$ pooled, Holm $0.001$). Even never isolating stayed worse ($+0.019 \pm
+0.011$): the phantom distorts the rest of the plan too.
+
+Caution has a price. Pooled over the 32 systems it was small where nothing was hidden ($0.003 \pm
+0.002$, Holm $0.071$), because the written systems rarely isolate; on the eight systems it was $0.010$
+with no error (13\% of the value of planning), and $0.012$ to $0.013$ for a missing \emph{remote} and a
+phantom \emph{storm} (24 to 34\%), the rule stopping without need in about 40\% of those worlds. The
+quick probe, exploratory, went further for a missing \emph{rebound} ($-0.004 \pm 0.012$ against doing
+nothing, $0.011 \pm 0.006$ below the probe) with no detectable cost where nothing was hidden, but part
+of its stops were noise and it decides once more; the length of the probe period clearly matters.
+
+\begin{table}[t]
+  \centering
+  \caption{Probe, then commit: loss of each arm minus doing nothing, 32 systems (eight of the exact
+  account and 24 written), 20 worlds each, full strength; means and 95\% intervals over systems. Probe:
+  one isolation until a period with an isolation is seen, then stop if its self-check exceeds its
+  believed gain. Not registered in advance.}
+  \label{tab:cautious}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Error & Search & Rule & Start & Probe & Quick & Never \\
+    \midrule
+    None            & $-0.037 \pm 0.014$ & $-0.036$ & $-0.036$ & $-0.034 \pm 0.013$ & $-0.035$ & $-0.030$ \\
+    Missing storm   & $-0.007 \pm 0.004$ & $-0.006$ & $-0.006$ & $-0.006 \pm 0.004$ & $-0.004$ & $-0.005$ \\
+    Phantom storm   & $-0.006 \pm 0.012$ & $-0.004$ & $-0.005$ & $-0.003 \pm 0.011$ & $-0.001$ & $+0.002$ \\
+    Missing remote  & $-0.033 \pm 0.008$ & $-0.033$ & $-0.031$ & $-0.030 \pm 0.007$ & $-0.035$ & $-0.024$ \\
+    Phantom remote  & $+0.030 \pm 0.020$ & $+0.027$ & $+0.034$ & $+0.031 \pm 0.015$ & $+0.029$ & $+0.019$ \\
+    Missing rebound & $+0.024 \pm 0.020$ & $+0.012$ & $+0.019$ & $+0.007 \pm 0.013$ & $-0.004$ & $-0.030$ \\
+    Phantom rebound & $-0.029 \pm 0.011$ & $-0.029$ & $-0.029$ & $-0.029 \pm 0.011$ & $-0.032$ & $-0.029$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{The self-check against the twin, eight systems, 20 worlds each; means and 95\% intervals over
+  systems, in mission loss summed over decisions. Optimism: measured by the twin. Residual: forecast error
+  summed over all components, no control. Self-check: excess residual where the plan acts. Fired: share of
+  worlds where the gated planner's check exceeded $0.01$. New worlds, so the optimism and harm differ
+  slightly from Table~\ref{tab:account}. Not registered in advance.}
+  \label{tab:selfcheck}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Error & Optimism & Residual & Self-check & Fired & Search $-$ nothing & Gated $-$ search \\
+    \midrule
+    None            & $-0.011 \pm 0.010$ & $+0.055$ & $+0.002 \pm 0.002$ & 35\% & $-0.075 \pm 0.056$ & $+0.004 \pm 0.007$ \\
+    Missing storm   & $+0.055 \pm 0.032$ & $+0.116$ & $+0.006 \pm 0.006$ & 41\% & $+0.003 \pm 0.010$ & $-0.000 \pm 0.002$ \\
+    Phantom storm   & $-0.028 \pm 0.028$ & $-0.020$ & $+0.004 \pm 0.003$ & 33\% & $-0.044 \pm 0.045$ & $+0.005 \pm 0.007$ \\
+    Missing remote  & $+0.020 \pm 0.020$ & $+0.134$ & $+0.005 \pm 0.008$ & 33\% & $-0.039 \pm 0.024$ & $+0.001 \pm 0.003$ \\
+    Phantom remote  & $+0.069 \pm 0.048$ & $-0.016$ & $-0.001 \pm 0.006$ & 41\% & $-0.032 \pm 0.048$ & $+0.002 \pm 0.007$ \\
+    Missing rebound & $+0.164 \pm 0.081$ & $+0.102$ & $+0.027 \pm 0.013$ & 73\% & $+0.097 \pm 0.055$ & $-0.028 \pm 0.025$ \\
+    Phantom rebound & $-0.002 \pm 0.009$ & $+0.047$ & $+0.003 \pm 0.003$ & 26\% & $-0.045 \pm 0.041$ & $0$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \section{The first study and its replication}
 \label{app:first}
@@ -1750,5 +1753,33 @@ feedback from trips to failures, Appendix~\ref{sec:power} with it. Neither detec
 and the physics changed together, they do not show which change removed the harm. The withdrawn
 study's code and results remain in the repository (\texttt{research/physical\_grids.py},
 \texttt{docs/physical-grids.md}).
+
+\section{Further related work}
+\label{app:related}
+
+\paragraph{Cascades and their data.} Models of cascading blackouts, with power flows~\citep{carreras2004complex,nedic2006criticality}
+or between interdependent networks~\citep{dobson2007complex,buldyrev2010catastrophic}, study how
+failures spread; topological models can mislead about
+power-grid vulnerability~\citep{hines2010topological}. Protective removal of components can stop or
+worsen a cascade~\citep{motter2004cascade}, and choosing which nodes or links to remove to contain a
+spreading process is network immunization~\citep{pastorsatorras2002immunization,tong2012gelling}; in grids, controlled islanding~\citep{senroy2006decision} is
+its real counterpart, switching lines out to relieve flows is optimised in transmission
+switching~\citep{fisher2008optimal}, interaction models learn which line outages lead to which from
+simulated cascades~\citep{qi2015interaction}, and topology control is learned in the L2RPN
+challenges~\citep{marot2020learning}; and in power networks removing a line can destabilise others,
+the physical analogue of \emph{rebound}~\citep{witthaut2012braess}. Utility outage data show propagation
+that is local in an influence graph but not on the grid~\citep{hines2017cascading,zhou2019influence}, and
+give statistics of cascade size~\citep{dobson2012estimating,dobson2016obtaining}. Inferring who
+influences whom from timed events is classical~\citep{gomez2010inferring,gomez2011uncovering,
+zhou2013learning,xu2016learning}, with recovery conditions that depend on the amount of
+data~\citep{daneshmand2014estimating}.
+
+\paragraph{Language models and simulators.} Language models have been used as world models for
+planning~\citep{hao2023reasoning,guan2023leveraging}, with limits that argue for external
+verifiers~\citep{kambhampati2024llms}, and to propose simulator structure then calibrated on
+data~\citep{holt2025gsim}; models that identify a simulator's limitation often still make the wrong
+design choice~\citep{hwang2026siris}. Agents adopt corrupted tool outputs~\citep{yang2026overreliance}, and
+perturbing tool transitions hurts more than perturbing observations~\citep{zhou2026agentrobustbench}. Our
+search plays the structural role without a model, as a baseline that such work could report.
 
 \end{document}
