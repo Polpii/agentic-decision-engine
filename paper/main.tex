@@ -877,11 +877,19 @@ Shapley split could share the small map and state parts differently. The self-ch
 outcomes of each period, which failures occurred and what service was delivered, not the noisy sensor
 readings; it looks one period ahead, so effects that come later escape it; and its assumption that
 untouched components share the error of touched ones under inaction is checked only in these worlds.
+Proposition~\ref{prop:did} makes the check unbiased only under that assumption and under no effect of
+the plan on untouched components; an error that spreads harm from an isolated component onto its
+untouched neighbours, as \emph{rebound} can, breaks the second and pulls the check toward zero, and how
+much of the rebound harm lands there was not measured. Propositions~\ref{prop:blind}
+and~\ref{prop:chance} bound what any check can see; they do not say how close our check comes to that
+bound.
 The gate fires at the end of the first decision period at the earliest and helped little; its
 threshold was fixed once, not studied. The probe's rule compares one period's check with one period's
 believed gain, so it ignores benefits that come later and stopped without need in about 40\% of the
-harmless worlds on the eight systems; no control stops at random at a matched rate, and its other
-choices (probe size, period length, margin) were not varied, although the quick probe shows the period
+harmless worlds on the eight systems. Its random controls match its stop rate on each system using
+the other worlds of that system, not the same world, and the prices and confidence levels it is compared
+with were chosen on one check seed from the number of isolations alone. Its other
+choices (probe size, period length) were not varied, and its margin only by a factor of two either way, although the quick probe shows the period
 length matters. Its success concerns one error, the one the check was designed for, on the systems it
 was designed on, and a single isolation can still do harm when the error is strong. The quick probe decides once
 more than the other arms. The check was designed after the exact account, on the same

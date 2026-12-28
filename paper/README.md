@@ -7,17 +7,15 @@ files in [`results/`](../results) and the plans in [`docs/`](../docs).
 
 ## Build
 
-```bash
-python paper/figures.py      # vector figures from the results (needs matplotlib)
-cd paper && latexmk -pdf main.tex
-```
-
-## Submit to arXiv
-
-arXiv compiles the source itself but does not reliably run BibTeX, so send the `.bbl`:
+The paper uses the style of *Transactions on Machine Learning Research* (`tmlr.sty`, `tmlr.bst`).
 
 ```bash
-cd paper && zip arxiv.zip main.tex main.bbl figures/*.pdf
+python paper/figures.py           # vector figures from the results (needs matplotlib)
+cd paper && latexmk -pdf main.tex # named preprint
+latexmk -pdf submission.tex       # anonymous version for review
+python anonymize.py               # anonymous copy of the code: paper/supplementary.zip
 ```
 
-Suggested categories: cs.AI, with cs.LG as a cross-list.
+`submission.tex` only switches `main.tex` to its anonymous form: no author, no link to this
+repository. `anonymize.py` archives the committed tree, drops files that are not part of the code, and
+replaces the names and links it knows; it fails if any of them remain.
