@@ -34,7 +34,7 @@ def signed_rank_p(differences: np.ndarray) -> float:
 
 def holm(p_values: Sequence[float]) -> list[float]:
     """Holm-Bonferroni adjusted p-values, in the original order."""
-    order = np.argsort(p_values)
+    order = np.argsort(p_values).tolist()
     adjusted = np.empty(len(p_values))
     running = 0.0
     for rank, i in enumerate(order):

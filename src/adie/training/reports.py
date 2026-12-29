@@ -196,7 +196,7 @@ def sheets(point: Point, split: str) -> list[dict[str, Any]]:
         order = rng.choice(len(ids), len(ids), replace=False, p=weight / weight.sum())
         n_facts = 0 if rng.random() < 0.1 else int(rng.integers(1, 5))
         facts: list[dict[str, Any]] = []
-        for node in order[:n_facts]:
+        for node in order[:n_facts].tolist():
             basis: Basis = "seen" if rng.random() < 0.7 else "hearsay"
             step = int(rng.integers(max(0, now - MEMORY), now + 1))
             changes = [
