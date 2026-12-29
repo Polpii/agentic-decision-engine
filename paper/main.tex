@@ -43,23 +43,20 @@ as an instrument, measuring each term with a twin of the true world in an open t
 simulated systems and six public power grids. Errors about the world that act whatever the planner does
 cost value without harm. Two errors made planning worse than doing nothing: an overload caused by the
 planner's own isolations, on the systems where isolating matters, and links that do not exist but that
-isolation would cut, a danger the planner acted against, mainly on the 24 systems written by
-language-model agents. On grids whose line trips damage buses, a planner blind to power flows was not detectably worse
-than doing nothing; one that knew the flows served more demand on every grid, though no single
-comparison survived correction. The first term of the optimism can be observed after each decision; the
-second cannot. We make this precise: a self-check that compares forecasts with outcomes where the plan
-acts, against where it does not, has an expectation equal to the plan's optimism minus the planner's
-fear where it acts, minus any effect of the plan elsewhere; and, up to a coupling bound, no rule that
-stops on the executed trajectory responds to whether a fear the plan acts on is true. The self-check
-moved mainly for the self-inflicted overload and not for the phantom links. A planner that isolates one
-component, then stops once the check exceeds the gain it believed in, removed about 60\% of the harm of
-the overload where it arose and a tenth of that of the phantom links, at 13\% of the value of planning
-where nothing was hidden and up to 34\% in other harmless conditions, and it replicated on new worlds.
-But random stops at its own rate did as well in every condition (planned comparisons), and, in analyses
-after the run, a blind random rule of equal cost and a fixed price on isolating did better. A planner
-can audit the consequences of its own actions only coarsely, and not its fears; a standing bias toward
-doing nothing guarded against both. Five studies were registered in advance; the others, including the
-power-grid, self-check and probe studies, were not.
+isolation would cut, mainly on the 24 systems written by language-model agents. On grids whose line
+trips damage buses, a planner blind to power flows was not detectably worse than doing nothing. The
+first term of the optimism can be observed after each decision; the second cannot. We make this
+precise: a self-check that compares forecasts with outcomes where the plan acts, against where it does
+not, has an expectation equal to the plan's optimism minus the planner's fear where it acts, minus any
+effect of the plan elsewhere; and, up to a coupling bound, no rule that stops on the executed trajectory
+responds to whether a fear the plan acts on is true. The self-check moved mainly for the self-inflicted
+overload. A planner that isolates one component, then stops once the check exceeds the gain it believed
+in, removed about 60\% of the harm of the overload where it arose, at 13 to 34\% of the value of
+planning in harmless conditions, and replicated on new worlds. But random stops at its own rate did as
+well (planned comparisons), and, in analyses after the run, a blind random rule of equal cost and a
+fixed price on isolating did better. A planner can audit the consequences of its own actions only
+coarsely, and not its fears; a standing bias toward doing nothing guarded against both. Five studies
+were registered in advance; the others were not.
 \end{abstract}
 
 \section{Introduction}
@@ -98,7 +95,7 @@ that is never executed once the planner acts.
 
 The same split says what a planner can check without a twin (Figure~\ref{fig:concept}). We make
 this precise and test it. Our contributions, across studies that were registered in advance and
-studies that were not (Table~\ref{tab:claims}):
+studies that were not (every claim and its status: Table~\ref{tab:claims}, Appendix~\ref{app:claims}):
 \begin{itemize}
   \item \textbf{Which errors make planning worse than doing nothing.} Over a first study, a replication
         over three planners and three noise levels, and a study of 29 systems that separates the kind of
@@ -119,15 +116,13 @@ studies that were not (Table~\ref{tab:claims}):
         extrapolation from where they are not acted on (Section~\ref{sec:observe}).
   \item \textbf{A self-check, and a probe that acts on it.} The self-check moved mainly for the
         self-inflicted overload, although the planner's forecasts were wrong almost everywhere, and read
-        nothing for the phantom links. Acted on after the fact, it came too late. A planner that isolates
-        one component, then stops once the check exceeds the gain it believed in, a rule with no tuned
-        threshold, lowered the harm of the self-inflicted overload by $0.017 \pm 0.011$ on 32 systems
-        (Holm $p = 0.012$), about 60\% of it on the eight systems where it arose, and a tenth of the
-        harm of the phantom links, at a price of 13\% of the value of planning where isolating matters
-        and nothing was hidden, up to 34\% in other harmless conditions. On new worlds it replicated,
-        but random stops at its own rate in each condition did as well (planned comparisons), and,
-        after the run, a blind random rule of equal cost and a fixed price on isolating did better:
-        the check did not tell the planner when to stop (Section~\ref{sec:selfcheck}).
+        nothing for the phantom links. A planner that isolates one component, then stops once the check
+        exceeds the gain it believed in, lowered the harm of the overload by $0.017 \pm 0.011$ on 32
+        systems (Holm $p = 0.012$), about 60\% of it where it arose, at 13 to 34\% of the value of
+        planning in harmless conditions, and replicated on new worlds. But random stops at its own rate
+        did as well (planned comparisons), and, after the run, a blind random rule of equal cost and a
+        fixed price on isolating did better: the check did not tell the planner when to stop
+        (Section~\ref{sec:selfcheck}).
   \item \textbf{Beyond constructed errors.} On six public grids whose line trips damage buses, a
         planner blind to the power flows was not detectably worse than doing nothing, while one that
         knew them served more demand on every grid, though no single comparison survived Holm
@@ -256,20 +251,15 @@ the error about what the planner does minus the error about what would have happ
 nothing. An error that changes the loss of every plan alike, whatever the planner does, cancels; only
 errors that depend on the plan can make it optimistic.
 
-The mission loss of Section~\ref{sec:setting} has this form. The identity says nothing that cannot be
-checked: each $\gamma_k$ can be estimated by a twin of the true world, with the true state, map,
-parameters and mechanism, and the sum compared with the harm actually observed. What it adds is an
-account. The optimism splits into the parts due to each way the simulator departs from the world, here
-the hidden mechanism, the map and its parameters, and the belief about which components have failed,
-by swapping them into the simulator one at a time. The earlier studies audited only the first part, by
-swapping in the true mechanism alone; that partial optimism is zero by construction when there is no
-hidden mechanism or no action. A planner that ranks plans by a mixture of mean and tail, as ours do, can
-also execute a plan whose believed gain in mean loss is negative.
-
-The bound predicts that what matters is not whether an error concerns the world or the actions, nor
-how large it is, but whether it flatters the plans the planner actually picks. The identity sharpens
-this: an error that flatters the chosen plans hurts only when it flatters them by more than the gain
-the planner believes in.
+The mission loss of Section~\ref{sec:setting} has this form. Each $\gamma_k$ can be estimated by a twin
+of the true world, with the true state, map, parameters and mechanism, and the sum compared with the
+observed harm. What the identity adds is an account: the optimism splits into the parts due to the
+hidden mechanism, the map and its parameters, and the belief about which components have failed, by
+swapping them into the simulator one at a time. (The earlier studies swapped in the mechanism alone.)
+A planner that ranks plans by a mixture of mean and tail, as ours do, can also execute a plan whose
+believed gain in mean loss is negative. What matters, then, is not whether an error concerns the world
+or the actions, nor how large it is, but whether it flatters the plans the planner picks by more than
+the gain it believes in.
 
 \section{What a planner can check}
 \label{sec:observe}
@@ -407,111 +397,42 @@ in which the phantom links that touch $I$ are real, and let $\pi$ isolate $I$ at
 Isolation multiplies a link's hazard by $0.05$ at each isolated end, so $D_\pi$ is $0.05$ times the
 hazard these links would carry from failed sources: about $24 \times 0.25 \times 0.05 \times 0.2
 \approx 0.06$ for one link whose source is failed a fifth of the time. In $W'$ isolating $I$ may be
-right; in $W$ it is wasted; a trajectory of $\pi$ barely tells them apart. The rest of the phantom,
-links the plan leaves alone, does show in the data, as forecasts of failures that do not come, and a
-planner can read it as evidence about the links it cut only by assuming that the links it cut and the
-links it left are alike: fears can be audited only by extrapolation from where they are not acted on.
+right, in $W$ it is wasted, and a trajectory of $\pi$ barely tells them apart. The phantom links the
+plan leaves alone do show, as forecasts of failures that do not come, but they speak to the links it
+cut only if both are alike: fears can be audited only by extrapolation from where they are not acted on.
 This is the coverage, or positivity, condition of causal inference and off-policy
 evaluation~\citep{holland1986statistics,hernan2020causal,levine2020offline}, failing exactly where the
 planner is most afraid.
 
-Section~\ref{sec:selfcheck} tests these predictions. By Proposition~\ref{prop:did}, the check should move
-for an error the plan triggers and stay at its noise for a fear; a planner that stops on the check
-should then do better than a random rule that stops as often and at the same times for the first kind
-of error, and, for the second, gain only what stopping at the moments the check happens to fire is
-worth. The experiment runs only the true world, so for the second kind it tests whether stops pick the
-right worlds within one world model, a weaker test than the corollary's comparison of $W$ and $W'$. None of this is deep; its use is to say, before any experiment, what a check of one's own
-decisions can deliver, and to fix the control that an experiment needs.
+Section~\ref{sec:selfcheck} tests these predictions. The check should move for an error the plan
+triggers and stay at its noise for a fear; a planner that stops on it should beat a random rule that
+stops as often and at the same times for the first kind of error, and not for the second. The
+experiment runs only the true world, so for the second kind it tests whether stops pick the right
+worlds within one world model, a weaker test than the corollary's comparison of $W$ and $W'$. None of
+this is deep; its use is to say, before any experiment, what a check of one's own decisions can
+deliver, and to fix the control an experiment needs.
 
 \section{Protocol}
 \label{sec:protocol}
 
-Five studies wrote their arms, measures and pass marks in a dated document of the public repository
-before the run that decides them: the first study and its replication, the study of 29 systems, and
-two studies of the search. Those written after reviews of an earlier version were pushed only hours
-before their judgement, and for the earlier ones the dates are those of the commits. The other studies
-(the exact account, the simple remedies, the power-flow worlds, the self-check, the probe and its
-blind controls) were \emph{not registered in advance}: their settings were chosen on development seeds
-(the probe's rule has no threshold to tune, no development seeds were used for it, and the prices of
-the penalty arms were chosen on one check seed), their analyses written in the scripts before the
+Five studies wrote their arms, measures and pass marks in a dated public document before the run that
+decides them: the first study and its replication, the study of 29 systems, and two studies of the
+search (those written after reviews were pushed only hours before their judgement; for the earlier
+ones the dates are those of the commits). The others (the exact account, the simple remedies, the
+power-flow worlds, the self-check, the probe and its blind controls) were \emph{not registered in
+advance}: settings were chosen on development seeds, analyses written in the scripts before the
 evaluation seeds ran, and each was run once on new seeds, but no plan was published first. What each
-fixed before its run: the power-flow study its comparisons of loss, none named primary; the self-check study a Spearman
-correlation and an area under the ROC curve; the probe study six named comparisons and the blind-control
-study five, each with Holm correction over them. Every other analysis, including all that are marked as
-made after the run, is exploratory, and we give Holm-corrected values beside uncorrected ones. Table~\ref{tab:claims} lists every claim with its status. Every result file records the commit
-that produced it and, from the exact account on, whether the code had uncommitted changes (the check
-was broken before). Comparisons are paired on identical worlds with common random numbers and
-reported with 95\% $t$ intervals, two-sided unless marked, with Holm correction where several tests
-share a question. Where we claim generality, systems, not worlds, are the unit. No language model takes
-decisions in this paper; two planned language-model parts were not run because the cases they were
-meant for did not arise (Appendix~\ref{app:first}).
+fixed before its run: the power-flow study its comparisons of loss, none named primary; the
+self-check study a Spearman correlation and an area under the ROC curve; the probe study six named
+comparisons and the blind-control study five, with Holm correction over each set. Every other analysis,
+including all marked as made after the run, is exploratory. Every result file records the commit that
+produced it and, from the exact account on, whether the code had uncommitted changes. Comparisons are
+paired on identical worlds with common random numbers and reported with 95\% $t$ intervals, two-sided
+unless marked. Where we claim generality, systems, not worlds, are the unit. No language model takes
+decisions in this paper (Appendix~\ref{app:first}). Table~\ref{tab:arms} (Appendix~\ref{app:claims})
+lists the arms and measures.
 
-\begin{table}[t]
-  \centering
-  \caption{Arms and measures. Every planning arm is the same planner; only its simulator differs.}
-  \label{tab:arms}
-  \footnotesize
-  \begin{tabular}{lll}
-    \toprule
-    Name & What it is & Used in \\
-    \midrule
-    Waiting, doing nothing & never acts & all \\
-    Naive, trusting the map & simulator with the mapped system only & all \\
-    Reference & naive plus the true mechanism & \S\ref{sec:errors}, App.~\ref{sec:repair} \\
-    Never & naive with isolation forbidden & \S\ref{sec:errors}--\ref{sec:beyond} \\
-    Phantom & naive plus a mechanism the world does not have & \S\ref{sec:errors}, \S\ref{sec:selfcheck} \\
-    Physics-aware & naive with the power flow and feedback of the true world & App.~\ref{sec:power} \\
-    Gated & naive that stops isolating once its self-check fires & App.~\ref{sec:power}, \S\ref{sec:selfcheck} \\
-    Probe & one isolation first, then stops if the check exceeds the believed gain & \S\ref{sec:selfcheck} \\
-    Search & naive plus the cause chosen from incidents & App.~\ref{sec:repair} \\
-    Averaged, union, gate, rule & remedies from incidents; Appendix~\ref{app:remedies} & App.~\ref{sec:repair} \\
-    Twin & true system, state, parameters and mechanism; values plans only & \S\ref{sec:errors}--\ref{sec:selfcheck} \\
-    \midrule
-    Harm & loss of an arm minus loss of doing nothing; positive is worse & \\
-    Believed gain & $\sum_k \beta_k$, the planner's own gain over doing nothing & \\
-    Optimism & $\sum_k \omega_k$, believed gain minus the twin's gain & \\
-    Self-check & excess residual where the plan acts, summed over decisions; no twin & App.~\ref{sec:power}, \S\ref{sec:selfcheck} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
-\begin{table}[t]
-  \centering
-  \caption{Every claim, the study behind it and its status. Registered: arms, measures and marks in a
-  dated public plan before the deciding run. Intervals are 95\%, over systems unless stated; $p$
-  two-sided unless marked one-sided.}
-  \label{tab:claims}
-  \scriptsize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabular}{p{4.6cm}lcp{6.2cm}}
-    \toprule
-    Claim & Where & Registered & Result \\
-    \midrule
-    A missing \emph{rebound} makes planning worse than doing nothing & \S\ref{sec:errors}, App.~\ref{app:first} & yes & $+0.063 \pm 0.022$ over worlds; not at the system unit ($-0.008$ to $0.197$ over five systems); one system carries it \\
-    Errors that discourage acting never make planning worse than nothing on average & \S\ref{sec:errors} & yes & met, 29 systems; for a phantom \emph{rebound} close to true by construction \\
-    A missing \emph{rebound} hurts across 29 systems & \S\ref{sec:errors} & yes & not met, $+0.013 \pm 0.018$; hurts on the three systems where isolating matters \\
-    Regret larger when the error flatters acting; harm follows optimism more than error size & App.~\ref{app:direction} & yes & first not met; second met but explained by the audit (partial $\rho = -0.13$) \\
-    The exact account closes & \S\ref{sec:errors} & no & identity check: pooled residual $+0.007 \pm 0.009$, eight systems \\
-    Harm where the optimism exceeds the believed gain & \S\ref{sec:errors} & no & only for a missing \emph{rebound}: $0.164$ against $0.066$, harm $+0.095 \pm 0.051$ \\
-    A phantom \emph{remote} makes planning worse than doing nothing & \S\ref{sec:errors}, App.~\ref{app:direction} & no (unplanned) & $+0.039 \pm 0.015$, 26 of 29 systems; on the five earlier systems $-0.026$ \\
-    Ignoring power flows makes planning worse than doing nothing when trips damage buses & App.~\ref{sec:power} & no & not detected: $-0.018$ to $-0.027$ with feedback, intervals up to $+0.034$; without IEEE 14, $-0.004 \pm 0.009$ and $-0.000 \pm 0.008$; few isolations \\
-    Knowing the flows serves more demand & App.~\ref{sec:power} & no & $7.5 \pm 5.3$ points with feedback, $p = 0.015$, Holm $0.29$; on every grid in every physical condition \\
-    The self-check tracks optimism and true losses (written before the run) & \S\ref{sec:selfcheck} & no & weakly, no better than the plain residual: Spearman $0.17$ ($0.32$), AUC $0.59$ ($0.62$) \\
-    \ldots{} moves mainly for the error the plan triggers, not for errors about inaction & \S\ref{sec:selfcheck} & no & missing \emph{rebound} $+0.027 \pm 0.013$ against at most $0.006$; AUC $0.78$, after the run; phantom \emph{remote} $-0.001$ at optimism $+0.069$ \\
-    Gating on the self-check reduces harm & \S\ref{sec:selfcheck}, App.~\ref{sec:power} & no & $-0.028 \pm 0.025$, Holm $0.56$; still worse than doing nothing; no effect on the grids \\
-    A probe then the check reduces the harm of a missing \emph{rebound} & \S\ref{sec:selfcheck} & no & $-0.017 \pm 0.011$, Holm $0.012$, 32 systems, 20 lower and none higher; eight systems $+0.092 \to +0.035$; beats the cap by $0.006 \pm 0.004$; never isolating better still \\
-    \ldots{} but cannot reduce that of a phantom \emph{remote} & \S\ref{sec:selfcheck} & no & not met as stated: against caution alone $-0.003 \pm 0.002$, Holm $0.006$; a tenth of the harm on the written systems, by stops on noise; still worse than doing nothing \\
-    \ldots{} at a small price where nothing is hidden & \S\ref{sec:selfcheck} & no & pooled $+0.003 \pm 0.002$, Holm $0.071$; on the eight systems 13\% of the value of planning, 24--34\% in other harmless conditions \\
-    The probe beats random stops at its own rate (planned, new worlds) & \S\ref{sec:selfcheck} & no & not met in any condition: $-0.000 \pm 0.002$, $-0.000 \pm 0.001$, $+0.001 \pm 0.002$; after the run, a blind random rule of equal cost saved $0.005$ more for both harmful errors \\
-    \ldots{} and replicates against the search and the cap & \S\ref{sec:selfcheck} & no & met: $-0.017 \pm 0.011$, Holm $0.016$; $-0.004 \pm 0.003$, Holm $0.009$ \\
-    A price on isolating does better than the probe & \S\ref{sec:selfcheck} & no & after the run, one of four prices: at $\lambda = 0.005$, $0.014 \pm 0.008$ more saved for a missing \emph{rebound}, $0.009 \pm 0.004$ for a phantom \emph{remote}, no detectable price; at $\lambda = 0.002$ a tie \\
-    The search recovers half the loss with the cause outside its language & App.~\ref{sec:repair} & yes & met, 80\% [70, 88] \\
-    The search beats never isolating when only generators are overloaded & App.~\ref{sec:repair} & yes & met: registered one-sided $t$, Holm $p = 0.021$ and $0.016$; exact one-sided sign-flip Holm $0.047$; new worlds two-sided $p = 0.10$ and $0.010$, not registered \\
-    \ldots{} and when the trigger is outside its language & App.~\ref{sec:repair} & yes & not met \\
-    Simple remedies match the search & App.~\ref{sec:repair} & no & averaged and gate within $0.002$ of the search; union and rule worse in some variants \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \section{Which errors make planning worse than doing nothing}
 \label{sec:errors}
@@ -540,9 +461,7 @@ finding shows that they are not the only harmful errors: a phantom \emph{remote}
 exist and that isolation would cut, made planning worse than doing nothing by $0.039 \pm 0.015$, the
 planner isolating 5.8 components per mission against a danger that was not there. This error concerns
 what would happen without acting, and it rests on the written systems (on the five earlier systems it
-helped, $-0.026$). The marks on regret and on optimism against error size
-are reported in Appendix~\ref{app:direction}; the second is largely an artefact of how the partial audit
-is built.
+helped, $-0.026$). The other marks are in Appendix~\ref{app:direction}.
 
 \paragraph{The exact account.} The audits of these studies swapped only the hidden mechanism into the
 planner's simulator, ignoring its noisy map and uncertain belief. A study \emph{not registered in
@@ -639,70 +558,55 @@ search with both the twin's account and the self-check, the gated search, never 
 nothing. As a naive comparison we also report the \emph{residual}, the same forecast error summed over
 all components with no control group.
 
-\paragraph{The forecasts are wrong almost everywhere; only some errors are where the plan acts.} The
+\paragraph{The forecasts are wrong almost everywhere; the check moves mainly for one error.} The plain
 residual was positive in every condition with a missing mechanism and even with none ($+0.055 \pm
-0.011$ of mission loss, the noisy map and belief), and largest for a missing \emph{remote} and
-\emph{storm} ($0.134$ and $0.116$), which did not make planning worse than doing nothing
-(Table~\ref{tab:selfcheck}, Appendix~\ref{app:probe}). A check that fires when the planner's forecasts fail would fire in 95\% of
-the worlds without a phantom, harmful or not. The self-check was small in every condition but one,
-though above zero in three ($0.002$ to $0.006$): a missing \emph{rebound}, $+0.027 \pm 0.013$, the one
-condition where planning lost (Figure~\ref{fig:selfcheck}). At the threshold fixed in advance it fired
-in 73\% of those worlds and in 26 to 41\% of the others.
-
-On the analyses written before the run it did not beat the plain residual. Pooled over all worlds, its
-Spearman correlation with the twin's optimism was $0.17$ (the residual $0.32$) and its area under the
-ROC curve for a negative true gain $0.59$ (the residual $0.62$): most of the optimism lies in conditions
-that did not cause harm, where the forecast error is large and the check by design is not. Its value is
-specificity, shown only by analyses after the run: it separates missing-\emph{rebound} worlds from the
-rest with an area of $0.78$ against the residual's $0.72$, a difference whose bootstrap interval over
-systems, $[-0.004, 0.118]$, includes zero; within that condition its Spearman correlation with the
-optimism is $0.43$, the residual's $0.62$. For worlds where planning lost more than $0.02$ the areas
-are $0.60$ and $0.65$, partly because the harm of one sampled mission is noisy (standard deviation
-$0.07$, Section~\ref{sec:errors}). The check is thus a coarse signal of one kind of error, not a
-detector of harm in single worlds. As Equation~\ref{eq:split} predicts, it is
-blind to a phantom \emph{remote}, whose optimism ($+0.069 \pm 0.048$) lies in the planner's belief that
-doing nothing would let the phantom links spread failures: the check reads $-0.001$.
+0.011$ of mission loss), and largest for a missing \emph{remote} and \emph{storm}, which did no harm: a
+check that fires when forecasts fail would fire in 95\% of the worlds without a phantom. The
+self-check was small in every condition ($0.002$ to $0.006$ where above zero) but one: a missing
+\emph{rebound}, $+0.027 \pm 0.013$, the one condition where planning lost (Table~\ref{tab:selfcheck}
+and Figure~\ref{fig:selfcheck}, Appendix~\ref{app:probe}). On the analyses written before the run it
+did not beat the residual: Spearman correlation with the twin's optimism $0.17$ against $0.32$, area
+under the ROC curve for a negative true gain $0.59$ against $0.62$, because most of the optimism lies in
+harmless conditions where the forecast error is large and the check by design is not. Its value,
+shown only after the run, is specificity for that one error (area $0.78$ against the residual's $0.72$,
+bootstrap interval of the difference over systems $[-0.004, 0.118]$): a coarse signal of one kind of
+error, not a detector of harm in single worlds. As Equation~\ref{eq:split} predicts, it read $-0.001$
+for a phantom \emph{remote}, whose optimism ($+0.069 \pm 0.048$) lies in what the planner fears from
+doing nothing.
 
 \paragraph{The gate helps a little, too late; a probe helps more.} Stopping isolation once the summed
-check exceeded its threshold lowered the loss of a missing \emph{rebound} by $0.028 \pm 0.025$, an
-estimated third of its harm (Holm $0.56$, not established), at no measurable cost elsewhere, but the
-gated planner still lost to doing nothing: the check fires at the end of the first period at the
-earliest, by which time the first decision's isolations have done most of the damage
-(Appendix~\ref{app:probe}). A first study of a remedy, \emph{not registered in advance}, made the first
-action small. The \emph{probe} planner isolates at most one component until it has seen one decision
-period with an isolation, then compares that period's self-check with the gain it believed the
-period's plan would bring; read through Proposition~\ref{prop:account} one period at a time, the true
-gain of the period is about the believed gain minus the check, so the rule stops isolating for the rest
-of the mission once the check exceeds the believed gain, and otherwise lifts the limit to the usual
-three isolations per decision. Here and below, \emph{the search} is the planner without caution, greedy
-Monte Carlo with up to three isolations per decision and the simulator of the condition, not the search
-over causes of Appendix~\ref{sec:repair}. On the eight systems of the exact account and the 24 written
-systems, 20 new worlds each, it lowered the loss of the search for a missing \emph{rebound} by $0.017 \pm 0.011$
-(Holm $p = 0.012$, one of six comparisons written before the run), about 60\% of the harm on the eight
-systems where it arose ($+0.092 \to +0.035$), and beat the cap of one isolation per decision by $0.006
-\pm 0.004$; it removed a tenth of the harm of a phantom \emph{remote} on the written systems, and cost
-13\% of the value of planning on the eight systems with no error and up to 34\% in other harmless
-conditions. Appendix~\ref{app:probe} gives the design, the full table and a quicker variant.
+check exceeded its threshold lowered the loss of a missing \emph{rebound} by about a third of its harm
+(Holm $0.56$, not established), but the gated planner still lost to doing nothing: the check fires
+after the first period at the earliest, when the first isolations have done most of the damage. A
+first study of a remedy, \emph{not registered in advance}, made the first action small. The
+\emph{probe} planner isolates at most one component until it has seen one decision period with an
+isolation; read through Proposition~\ref{prop:account} one period at a time, the true gain of that
+period is about the believed gain minus the check, so the rule stops isolating for the rest of the
+mission once the check exceeds the believed gain, and otherwise lifts the limit to the usual three
+isolations per decision. Here and below, \emph{the search} is the planner without caution (greedy Monte
+Carlo, up to three isolations per decision, the simulator of the condition). On the eight systems of
+the exact account and the 24 written systems, 20 new worlds each, the probe lowered the loss of the
+search for a missing \emph{rebound} by $0.017 \pm 0.011$ (Holm $p = 0.012$, one of six comparisons
+written before the run), about 60\% of the harm on the eight systems where it arose, removed a tenth
+of the harm of a phantom \emph{remote}, and cost 13\% of the value of planning with no error, up to 34\%
+in other harmless conditions (Appendix~\ref{app:probe}).
 
 \paragraph{Is it the check, or the caution?} A further study, \emph{not registered in advance}, asks
-whether the probe's stops carry information about the world they are made in, and how the probe
-compares with cautious methods from the literature. A random stop does not depend on the world, so its
-expected loss is a mixture of deterministic arms, the cautious start with isolation forbidden from step
-6, 12 or 18; mixing them at the probe's stop rates and times gives random controls without sampling
-noise. The \emph{matched} control takes those rates from the other worlds of the same system and
-condition (leaving the world out), so it knows which error is present, which no blind rule does; the
-\emph{pooled} control takes them over all conditions. The cautious methods change the greedy search:
-a fixed \emph{price} $\lambda$ that an isolation must be believed to save beyond its cost, as
-behaviour-regularised and pessimistic methods penalise leaving the
-baseline~\citep{wu2019behavior,jin2021pessimism}, at four values chosen on one check seed from the
-number of isolations alone; a \emph{confidence} test that adds an action only if its simulated gain
-exceeds $z$ paired standard errors, in the spirit of high-confidence
-improvement~\citep{thomas2015high,laroche2019safe}, at $z = 1.645$ and $3.09$; and the cap. The probe
-was also run with margins of one half and two. Systems and conditions are those of the probe study,
-on 20 new worlds per system. Five comparisons were written in the script before the run, Holm over
-them: the probe against its matched control with no error, for a missing \emph{rebound} and for a
-phantom \emph{remote}, and, as a replication, against the search and the cap for a missing
-\emph{rebound}.
+whether the probe's stops carry information about the world they are made in. A random stop does not
+depend on the world, so its expected loss is a mixture of deterministic arms (the cautious start with
+isolation forbidden from step 6, 12 or 18); mixing them at the probe's stop rates and times gives random
+controls without sampling noise. The \emph{matched} control takes those rates from the other worlds of
+the same system and condition, so it knows which error is present, which no blind rule does; the
+\emph{pooled} control takes them over all conditions. We also compare cautious methods from the
+literature, applied to the search: a fixed \emph{price} $\lambda$ that an isolation must be believed to
+save beyond its cost, as behaviour-regularised and pessimistic methods penalise leaving the
+baseline~\citep{wu2019behavior,jin2021pessimism}, at four values chosen on one check seed; a
+\emph{confidence} test that adds an action only if its simulated gain exceeds $z$ paired standard
+errors~\citep{thomas2015high,laroche2019safe}, at $z = 1.645$ and $3.09$; and the cap of one isolation
+per decision. Same systems and conditions, 20 new worlds per system. Five comparisons were written in
+the script before the run, Holm over them: the probe against its matched control with no error, for a
+missing \emph{rebound} and for a phantom \emph{remote}, and, as a replication, against the search and
+the cap for a missing \emph{rebound}.
 
 \paragraph{The check's stops are worth no more than blind ones, and a price does better.} The probe
 replicated: for a missing \emph{rebound} it lowered the loss of the search by $0.017 \pm 0.011$ (Holm
@@ -742,11 +646,9 @@ where it did harm, the price saved $0.011 \pm 0.002$ and the probe $0.004 \pm 0.
 harm again; on the eight systems, where this error did no harm, the probe lost $0.012 \pm 0.013$ against
 the search. The stricter confidence test did best against the phantom ($0.024 \pm 0.002$ on the
 written systems), at a price ($0.007 \pm 0.004$ over the 32 systems) and with less effect on the
-self-inflicted overload. The prices and levels were chosen on one seed and these comparisons were not
-planned, so they rank the methods on these systems rather than establish a general order. They place
-the probe, which removes most of the harm of the one error it can see, inside what blind randomness of
-equal cost and plain conservatism achieve without looking. Hindsight about one's own actions, read one
-period at a time, did not tell the planner when to stop; about its fears it can tell nothing.
+self-inflicted overload. Chosen on one seed and compared after the run, these rank the methods on
+these systems rather than establish a general order. They place the probe inside what blind randomness
+of equal cost and plain conservatism achieve without looking.
 
 \begin{table}[t]
   \centering
@@ -797,43 +699,30 @@ period at a time, did not tell the planner when to stop; about its fears it can 
 
 
 
-\begin{figure}[t]
-  \centering
-  \includegraphics[width=\linewidth]{figures/self-check.pdf}
-  \caption{\textbf{Left:} the self-check, which needs no twin, against the optimism measured by the twin,
-  one point per system and condition (mean of 20 worlds). A missing \emph{rebound} (orange) moves it most;
-  a phantom \emph{remote}, optimistic about acting because of what the planner fears from inaction, does
-  not. \textbf{Right:} loss against doing nothing of the search and of the search gated by its self-check,
-  95\% intervals over eight systems.}
-  \label{fig:selfcheck}
-\end{figure}
 
 \section{Errors from physics, and repair from incidents}
 \label{sec:beyond}
 
 \paragraph{Power flows that cause failures.} Errors so far were constructed. A study \emph{not
 registered in advance} let physics decide which buses fail, on six public grids (IEEE 14, 24, 39 and 57
-buses, MATPOWER \texttt{case30} and RTS-GMLC) with their electrical data: a DC power flow, quasi-static
-cascades of line trips at the cases' ratings, and feedback, each tripped line adding a hazard $\kappa$
-to the buses at its ends, so that isolating a bus can overload others, the physical analogue of
-\emph{rebound}. A planner blind to the flows was not detectably worse than doing nothing ($-0.010$ to
-$-0.027$ of mission loss, intervals up to $+0.034$; without IEEE 14, $-0.004 \pm 0.009$ and $-0.000
-\pm 0.008$ with feedback, excluding harms above about $0.01$), while one that knew the flows served
-more demand on every grid in every physical condition, by $4.5$ to $7.6$ points (Holm $0.29$ to
-$0.63$). The blind planner isolated rarely, $0.6$ to $0.7$ buses per mission, so the route to harm
-that the physics opens was little exercised, and its self-check stayed between $-0.003$ and $+0.001$.
-In this model, errors about physics cost demand, not safety (Appendix~\ref{sec:power}).
+buses, MATPOWER \texttt{case30} and RTS-GMLC): a DC power flow, quasi-static cascades of line trips at the
+cases' ratings, and feedback, each tripped line adding a hazard $\kappa$ to the buses at its ends, so that
+isolating a bus can overload others, the physical analogue of \emph{rebound}. A planner blind to the flows
+was not detectably worse than doing nothing ($-0.010$ to $-0.027$ of mission loss, intervals up to
+$+0.034$; without IEEE 14, harms above about $0.01$ excluded), while one that knew the flows served more
+demand on every grid in every physical condition, by $4.5$ to $7.6$ points (Holm $0.29$ to $0.63$). The
+blind planner isolated rarely ($0.6$ to $0.7$ buses per mission), so the route to harm was little
+exercised, and its self-check stayed between $-0.003$ and $+0.001$ (Appendix~\ref{sec:power}).
 
 \paragraph{Repair from incidents.} Proposition~\ref{prop:blind} says a planner can test a fear only
-with data from trajectories where it does not act on it. Past incidents, handled by operators who
-acted otherwise, are such data. A search over a small language of readable causes, choosing by
-held-out likelihood on twenty past incidents, recovered 80\% (70 to 88\%) of what trusting the map lost
-to a missing \emph{rebound} outside its library (registered), but under that overload abstaining does as
-well as knowing the cause. Where the right repair keeps some isolations, an overload on the generator
-buses next to an isolated bus on six grid topologies, the search beat never isolating by $0.018$ and
-$0.022$ (registered one-sided tests, Holm $p = 0.021$ and $0.016$, a thin result over six systems),
-learning to restrict isolation near generators; when the trigger lay outside its language it did not.
-Averaging plausible causes or pessimistic gating did as well and no better
+with data from trajectories where it does not act on it, such as past incidents handled by operators
+who acted otherwise. A search over a small language of readable causes, choosing by held-out likelihood
+on twenty past incidents, recovered 80\% (70 to 88\%) of what trusting the map lost to a missing
+\emph{rebound} outside its library (registered), but there abstaining does as well as knowing the cause.
+Where the right repair keeps some isolations, an overload on the generator buses next to an isolated bus
+on six grid topologies, the search beat never isolating by $0.018$ and $0.022$ (registered one-sided
+tests, Holm $p = 0.021$ and $0.016$, a thin result over six systems); when the trigger lay outside its
+language it did not. Averaging plausible causes or pessimistic gating did as well and no better
 (Appendices~\ref{sec:repair} and~\ref{app:remedies}).
 
 \section{Related work}
@@ -841,36 +730,32 @@ Averaging plausible causes or pessimistic gating did as well and no better
 
 \paragraph{Planning with a wrong model.} That optimising against an estimate selects what it overvalues
 is the optimizer's curse~\citep{smith2006optimizer}; model-based reinforcement learning meets it as model
-exploitation and limits how far plans may trust the model~\citep{janner2019trust}, and model accuracy
-bounds the useful planning horizon~\citep{jiang2015dependence}. Safe policy improvement gives
-guarantees of not doing worse than a baseline policy, from confidence
-bounds~\citep{thomas2015high}, robust baseline regret~\citep{petrik2016safe} or bootstrapping on the
-baseline~\citep{laroche2019safe}; robust planning guards against a set of
-models~\citep{iyengar2005robust,nilim2005robust,wiesemann2013robust}. Offline model-based reinforcement
-learning counters the optimism we measure by penalising uncertain model
-regions~\citep{yu2020mopo,kidambi2020morel,yu2021combo}, sim-to-real transfer randomises the simulator
-instead~\citep{tobin2017domain}, and off-policy evaluation estimates a new policy's value from data
-gathered under another~\citep{thomas2016data}. Pessimism is the common answer of offline
-reinforcement learning~\citep{levine2020offline,jin2021pessimism}, and keeping a learned policy close to
-the data's policy is another~\citep{wu2019behavior,fujimoto2021minimalist}; risk-sensitive planners
-weigh the tail of the loss~\citep{chow2015risk}, as ours do. Section~\ref{sec:selfcheck} compares the
-probe with the simplest forms of these ideas, a price on leaving the baseline, a confidence test before
-acting and a cap, and Appendix~\ref{sec:repair} with averaging over plausible models, planning against
-all of them and refusing actions some plausible model says are harmful. These methods guard against
-uncertainty that their model represents; the errors studied here are structural, outside it. Yet the
-plainest of them, a price on leaving the baseline, did better than the probe: an error that flatters
-acting against inaction is countered by any bias toward inaction, whatever its source. The
-account of Section~\ref{sec:errors} needs the true world, which those methods do not have. That account is the performance-difference
-lemma~\citep{kakade2002approximately} applied to doing nothing as the baseline policy. Models that are judged by
-likelihood need not be good for control~\citep{lambert2020objective}, which motivates value-aware and
-value-equivalent models~\citep{farahmand2017value,grimm2020value} and decision-focused
-learning~\citep{wilder2019melding,elmachtoub2022smart}. Data collected under one policy can mislead about
-another~\citep{ross2012agnostic}, and predictions that change what they predict are
-performative~\citep{perdomo2020performative}. Recent work makes the decision-relevance point for learned
-world models~\citep{wang2026drpe,aguilar2026verified} and for simulators used to train language
-agents~\citep{mao2026errors}. We do not propose a method against these failures; we measure, in one
-domain, which errors trigger them and how the harm decomposes. Calibrating a simulator with an explicit model discrepancy term is the
-statistical answer to the same problem~\citep{kennedy2001bayesian}.
+exploitation~\citep{janner2019trust}, and model accuracy bounds the useful planning
+horizon~\citep{jiang2015dependence}. Safe policy improvement guarantees not doing worse than a baseline,
+from confidence bounds~\citep{thomas2015high}, robust baseline regret~\citep{petrik2016safe} or
+bootstrapping~\citep{laroche2019safe}; robust planning guards against a set of
+models~\citep{iyengar2005robust,nilim2005robust,wiesemann2013robust}; offline model-based reinforcement
+learning penalises uncertain model regions~\citep{yu2020mopo,kidambi2020morel,yu2021combo}; sim-to-real
+transfer randomises the simulator~\citep{tobin2017domain}; off-policy evaluation values a new policy from
+another's data~\citep{thomas2016data}. Pessimism~\citep{levine2020offline,jin2021pessimism}, keeping
+close to the data's policy~\citep{wu2019behavior,fujimoto2021minimalist} and weighing the
+tail~\citep{chow2015risk}, as our planners do, are common answers. Section~\ref{sec:selfcheck} compares
+the probe with the simplest forms of these ideas (a price on leaving the baseline, a confidence test,
+a cap) and Appendix~\ref{sec:repair} with averaging over plausible models, planning against all of them
+and refusing actions some plausible model says are harmful. These methods guard against uncertainty
+their model represents; the errors studied here are structural. Yet the plainest, a price on leaving the
+baseline, did better than the probe: an error that flatters acting against inaction is countered by any
+bias toward inaction. Our account is the performance-difference lemma~\citep{kakade2002approximately}
+with doing nothing as the baseline policy, and it needs the true world, which those methods do not
+have. Models judged by likelihood need not be good for control~\citep{lambert2020objective}, which
+motivates value-aware models~\citep{farahmand2017value,grimm2020value} and decision-focused
+learning~\citep{wilder2019melding,elmachtoub2022smart}; data from one policy can mislead about
+another~\citep{ross2012agnostic}, and predictions can be performative~\citep{perdomo2020performative}.
+Recent work makes the decision-relevance point for learned world
+models~\citep{wang2026drpe,aguilar2026verified} and for simulators that train language
+agents~\citep{mao2026errors}; calibration with a model discrepancy term is the statistical
+answer~\citep{kennedy2001bayesian}. We propose no method against these failures; we measure, in one
+domain, which errors trigger them and how the harm decomposes.
 
 \paragraph{Checking a model against what it predicts.} Comparing a model's predictions with realized
 outcomes is the core of model criticism~\citep{box1980sampling} and of posterior predictive checks with
@@ -892,46 +777,36 @@ Work on cascade models and on language models as simulators is discussed in Appe
 
 \section{Limitations}
 
-All decision worlds are simulated; only the outage records are real. The exact account needs the true
-world; its twin resets service and buffers and so is close to exact, and it values the plans executed,
-not every candidate. Its split of the optimism swaps the parts in one order (mechanism, map, state); a
-Shapley split could share the small map and state parts differently. The self-check reads the realized
-outcomes of each period, which failures occurred and what service was delivered, not the noisy sensor
-readings; it looks one period ahead, so effects that come later escape it; and its assumption that
-untouched components share the error of touched ones under inaction is checked only in these worlds.
-Proposition~\ref{prop:did} makes the check unbiased only under that assumption and under no effect of
-the plan on untouched components; an error that spreads harm from an isolated component onto its
-untouched neighbours, as \emph{rebound} can, breaks the second and pulls the check toward zero, and how
-much of the rebound harm lands there was not measured. Propositions~\ref{prop:blind}
-and~\ref{prop:chance} bound what any check can see; they do not say how close our check comes to that
-bound.
-The gate fires at the end of the first decision period at the earliest and helped little; its
-threshold was fixed once, not studied. The probe's rule compares one period's check with one period's
-believed gain, so it ignores benefits that come later and stopped without need in about 40\% of the
-harmless worlds on the eight systems. Its random controls match its stop rate on each system using
-the other worlds of that system, not the same world, and the prices and confidence levels it is compared
-with were chosen on one check seed from the number of isolations alone. Its other
-choices (probe size, period length) were not varied, and its margin only by a factor of two either way, although the quick probe shows the period
-length matters. Its success concerns one error, the one the check was designed for, on the systems it
-was designed on, and a single isolation can still do harm when the error is strong. The quick probe decides once
-more than the other arms. The check was designed after the exact account, on the same
-systems and conditions, and has been tested against one harmful error that it can see; on the grids
-the planner did no detectable harm, so there it had nothing to detect. On the grids the planner
-isolated rarely, so the test of an action-triggered error there has little power. Choices fixed after
-earlier results include the self-check's cut-off for touched components, its use of realized outcomes
-rather than sensor readings, the $0.02$ cut for harm in single worlds, and the feedback strengths; no
-sensitivity analysis of them is reported. One planner, greedy Monte Carlo, is accounted
-for. On the grids, the parameters other than the electrical ones are drawn by a rule; the power flow is
-DC and quasi-static; trips are instantaneous at the rating, with no redispatch or load shedding to
-relieve a line first; an isolated bus is de-energised with all its lines, which is not controlled
-islanding; the feedback from trips to failures is a modelling choice with one parameter; and the ratings
-of IEEE 14 and 57 are derived ones with no margin. The strengths of \emph{rebound} are large and set by
-hand. Incident timelines are complete and exact. The search's language contains \emph{rebound} exactly,
-and the remedies compared are simple versions of their families. 24 of the 29 systems were written by
-language-model agents of one model family and weigh most in the averages over systems; isolating was
-worth something on only three of them. Effects are small in mission loss, though on the grids they
-amount to points of demand served. The studies were designed one after another, each after seeing the
-results of the previous ones, and no correction spans them.
+\emph{Worlds.} All decision worlds are simulated; only the outage records are real. The strengths of
+\emph{rebound} are large and set by hand. 24 of the 29 systems were written by language-model agents of
+one model family and weigh most in the averages over systems; isolating was worth something on only
+three of them. On the grids, non-electrical parameters are drawn by a rule; the power flow is DC and
+quasi-static; trips are instantaneous at the rating, with no redispatch or load shedding; an isolated bus
+is de-energised with all its lines; the feedback from trips to failures has one parameter; the ratings of
+IEEE 14 and 57 are derived; and the planner isolated rarely, so the test of an action-triggered error
+there has little power. Incident timelines are complete and exact, the search's language contains
+\emph{rebound} exactly, and the remedies compared are simple versions of their families. Effects are
+small in mission loss, though on the grids they amount to points of demand served.
+
+\emph{Account and check.} The exact account needs the true world; its twin resets service and buffers,
+values only the plans executed, splits the optimism in one order (a Shapley split could share the small
+map and state parts differently), and covers one planner. The self-check reads realized outcomes, not
+sensor readings, and looks one period ahead. Proposition~\ref{prop:did} makes it unbiased only if
+untouched components share the error of touched ones under inaction and the plan does not change the
+error on untouched components; \emph{rebound} breaks the second by spreading harm onto untouched
+neighbours, which pulls the check toward zero by an amount we did not measure.
+Propositions~\ref{prop:blind} and~\ref{prop:chance} bound what any check can see, not how close ours
+comes. The check was designed after the exact account, on the same systems and conditions, and tested
+against one harmful error that it can see.
+
+\emph{Probe and controls.} The probe compares one period's check with one period's believed gain, so it
+ignores later benefits and stopped without need in about 40\% of the harmless worlds on the eight
+systems; its size and period were not varied, its margin only by a factor of two, and the quick probe
+shows the period matters. Its random controls take stop rates from the other worlds of the same system,
+not the same world; the prices and confidence levels were chosen on one check seed. Choices fixed after
+earlier results (the cut-off for touched components, the use of realized outcomes, the $0.02$ cut for
+harm in single worlds, the feedback strengths) have no sensitivity analysis. The studies were designed
+one after another, each after seeing the previous results, and no correction spans them.
 
 \section{Conclusion}
 
@@ -942,15 +817,11 @@ ignores. Harm came from errors that flatter the chosen plans against inaction: a
 planner's own actions cause, and a danger that was not there but that its actions guarded against. The
 account that separates them also says what a planner can check on its own: the consequences of what it
 did, not the dangers it acted against. A self-check built on that distinction moved mainly for the
-first kind, was blind to the second as predicted, and was a coarse signal at best, seen only after the
-first decision had done most of the damage. Made to read a small first action, it became a remedy:
-probe with one isolation, then stop once the observed excess loss exceeds the believed gain. That rule
-removed most of the harm of the error it can see and a tenth of the harm of the error it cannot, at a
-real price in value where isolating matters; but random stops at its own rate in each condition did as
-well, and a blind random rule of equal cost and a fixed price on isolating did better against both
-errors. Watching itself act, one period at a time, did not tell the planner when to stop. What remains open is a reason to doubt a
-plan that does better than a standing bias toward doing nothing: a planner that guards against dangers
-it cannot observe needs evidence that does not come from watching itself act.
+first kind and was blind to the second, as predicted. Read after a small first action, it removed most
+of the harm of the error it can see; but random stops at its own rate did as well, and a blind rule of
+equal cost and a fixed price on isolating did better against both errors. Watching itself act, one
+period at a time, did not tell the planner when to stop. What remains open is a reason to doubt a plan
+that does better than a standing bias toward doing nothing.
 
 \paragraph{Reproducibility.} Code, plans with their dates, result files with the commit that produced
 them, and the scripts behind every number are at
@@ -966,6 +837,79 @@ takes responsibility for the content.
 \bibliography{refs}
 
 \appendix
+
+\section{Arms, measures and claims}
+\label{app:claims}
+
+Table~\ref{tab:arms} lists the arms and measures used throughout, and Table~\ref{tab:claims} every claim with the study behind it and its status.
+
+\begin{table}[t]
+  \centering
+  \caption{Arms and measures. Every planning arm is the same planner; only its simulator differs.}
+  \label{tab:arms}
+  \footnotesize
+  \begin{tabular}{lll}
+    \toprule
+    Name & What it is & Used in \\
+    \midrule
+    Waiting, doing nothing & never acts & all \\
+    Naive, trusting the map & simulator with the mapped system only & all \\
+    Reference & naive plus the true mechanism & \S\ref{sec:errors}, App.~\ref{sec:repair} \\
+    Never & naive with isolation forbidden & \S\ref{sec:errors}--\ref{sec:beyond} \\
+    Phantom & naive plus a mechanism the world does not have & \S\ref{sec:errors}, \S\ref{sec:selfcheck} \\
+    Physics-aware & naive with the power flow and feedback of the true world & App.~\ref{sec:power} \\
+    Gated & naive that stops isolating once its self-check fires & App.~\ref{sec:power}, \S\ref{sec:selfcheck} \\
+    Probe & one isolation first, then stops if the check exceeds the believed gain & \S\ref{sec:selfcheck} \\
+    Search & naive plus the cause chosen from incidents & App.~\ref{sec:repair} \\
+    Averaged, union, gate, rule & remedies from incidents; Appendix~\ref{app:remedies} & App.~\ref{sec:repair} \\
+    Twin & true system, state, parameters and mechanism; values plans only & \S\ref{sec:errors}--\ref{sec:selfcheck} \\
+    \midrule
+    Harm & loss of an arm minus loss of doing nothing; positive is worse & \\
+    Believed gain & $\sum_k \beta_k$, the planner's own gain over doing nothing & \\
+    Optimism & $\sum_k \omega_k$, believed gain minus the twin's gain & \\
+    Self-check & excess residual where the plan acts, summed over decisions; no twin & App.~\ref{sec:power}, \S\ref{sec:selfcheck} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Every claim, the study behind it and its status. Registered: arms, measures and marks in a
+  dated public plan before the deciding run. Intervals are 95\%, over systems unless stated; $p$
+  two-sided unless marked one-sided.}
+  \label{tab:claims}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{p{4.6cm}lcp{6.2cm}}
+    \toprule
+    Claim & Where & Registered & Result \\
+    \midrule
+    A missing \emph{rebound} makes planning worse than doing nothing & \S\ref{sec:errors}, App.~\ref{app:first} & yes & $+0.063 \pm 0.022$ over worlds; not at the system unit ($-0.008$ to $0.197$ over five systems); one system carries it \\
+    Errors that discourage acting never make planning worse than nothing on average & \S\ref{sec:errors} & yes & met, 29 systems; for a phantom \emph{rebound} close to true by construction \\
+    A missing \emph{rebound} hurts across 29 systems & \S\ref{sec:errors} & yes & not met, $+0.013 \pm 0.018$; hurts on the three systems where isolating matters \\
+    Regret larger when the error flatters acting; harm follows optimism more than error size & App.~\ref{app:direction} & yes & first not met; second met but explained by the audit (partial $\rho = -0.13$) \\
+    The exact account closes & \S\ref{sec:errors} & no & identity check: pooled residual $+0.007 \pm 0.009$, eight systems \\
+    Harm where the optimism exceeds the believed gain & \S\ref{sec:errors} & no & only for a missing \emph{rebound}: $0.164$ against $0.066$, harm $+0.095 \pm 0.051$ \\
+    A phantom \emph{remote} makes planning worse than doing nothing & \S\ref{sec:errors}, App.~\ref{app:direction} & no (unplanned) & $+0.039 \pm 0.015$, 26 of 29 systems; on the five earlier systems $-0.026$ \\
+    Ignoring power flows makes planning worse than doing nothing when trips damage buses & App.~\ref{sec:power} & no & not detected: $-0.018$ to $-0.027$ with feedback, intervals up to $+0.034$; without IEEE 14, $-0.004 \pm 0.009$ and $-0.000 \pm 0.008$; few isolations \\
+    Knowing the flows serves more demand & App.~\ref{sec:power} & no & $7.5 \pm 5.3$ points with feedback, $p = 0.015$, Holm $0.29$; on every grid in every physical condition \\
+    The self-check tracks optimism and true losses (written before the run) & \S\ref{sec:selfcheck} & no & weakly, no better than the plain residual: Spearman $0.17$ ($0.32$), AUC $0.59$ ($0.62$) \\
+    \ldots{} moves mainly for the error the plan triggers, not for errors about inaction & \S\ref{sec:selfcheck} & no & missing \emph{rebound} $+0.027 \pm 0.013$ against at most $0.006$; AUC $0.78$, after the run; phantom \emph{remote} $-0.001$ at optimism $+0.069$ \\
+    Gating on the self-check reduces harm & \S\ref{sec:selfcheck}, App.~\ref{sec:power} & no & $-0.028 \pm 0.025$, Holm $0.56$; still worse than doing nothing; no effect on the grids \\
+    A probe then the check reduces the harm of a missing \emph{rebound} & \S\ref{sec:selfcheck} & no & $-0.017 \pm 0.011$, Holm $0.012$, 32 systems, 20 lower and none higher; eight systems $+0.092 \to +0.035$; beats the cap by $0.006 \pm 0.004$; never isolating better still \\
+    \ldots{} but cannot reduce that of a phantom \emph{remote} & \S\ref{sec:selfcheck} & no & not met as stated: against caution alone $-0.003 \pm 0.002$, Holm $0.006$; a tenth of the harm on the written systems, by stops on noise; still worse than doing nothing \\
+    \ldots{} at a small price where nothing is hidden & \S\ref{sec:selfcheck} & no & pooled $+0.003 \pm 0.002$, Holm $0.071$; on the eight systems 13\% of the value of planning, 24--34\% in other harmless conditions \\
+    The probe beats random stops at its own rate (planned, new worlds) & \S\ref{sec:selfcheck} & no & not met in any condition: $-0.000 \pm 0.002$, $-0.000 \pm 0.001$, $+0.001 \pm 0.002$; after the run, a blind random rule of equal cost saved $0.005$ more for both harmful errors \\
+    \ldots{} and replicates against the search and the cap & \S\ref{sec:selfcheck} & no & met: $-0.017 \pm 0.011$, Holm $0.016$; $-0.004 \pm 0.003$, Holm $0.009$ \\
+    A price on isolating does better than the probe & \S\ref{sec:selfcheck} & no & after the run, one of four prices: at $\lambda = 0.005$, $0.014 \pm 0.008$ more saved for a missing \emph{rebound}, $0.009 \pm 0.004$ for a phantom \emph{remote}, no detectable price; at $\lambda = 0.002$ a tie \\
+    The search recovers half the loss with the cause outside its language & App.~\ref{sec:repair} & yes & met, 80\% [70, 88] \\
+    The search beats never isolating when only generators are overloaded & App.~\ref{sec:repair} & yes & met: registered one-sided $t$, Holm $p = 0.021$ and $0.016$; exact one-sided sign-flip Holm $0.047$; new worlds two-sided $p = 0.10$ and $0.010$, not registered \\
+    \ldots{} and when the trigger is outside its language & App.~\ref{sec:repair} & yes & not met \\
+    Simple remedies match the search & App.~\ref{sec:repair} & no & averaged and gate within $0.002$ of the search; union and rule worse in some variants \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
 
 \section{Power flows that cause failures}
 \label{sec:power}
@@ -1151,6 +1095,30 @@ the worst (Appendix~\ref{app:remedies}). These remedies would not have changed t
 \section{The self-check's gate and the first probe study}
 \label{app:probe}
 
+\paragraph{The self-check against the twin.} The
+residual was positive in every condition with a missing mechanism and even with none ($+0.055 \pm
+0.011$ of mission loss, the noisy map and belief), and largest for a missing \emph{remote} and
+\emph{storm} ($0.134$ and $0.116$), which did not make planning worse than doing nothing
+(Table~\ref{tab:selfcheck}, Appendix~\ref{app:probe}). A check that fires when the planner's forecasts fail would fire in 95\% of
+the worlds without a phantom, harmful or not. The self-check was small in every condition but one,
+though above zero in three ($0.002$ to $0.006$): a missing \emph{rebound}, $+0.027 \pm 0.013$, the one
+condition where planning lost (Figure~\ref{fig:selfcheck}). At the threshold fixed in advance it fired
+in 73\% of those worlds and in 26 to 41\% of the others.
+
+On the analyses written before the run it did not beat the plain residual. Pooled over all worlds, its
+Spearman correlation with the twin's optimism was $0.17$ (the residual $0.32$) and its area under the
+ROC curve for a negative true gain $0.59$ (the residual $0.62$): most of the optimism lies in conditions
+that did not cause harm, where the forecast error is large and the check by design is not. Its value is
+specificity, shown only by analyses after the run: it separates missing-\emph{rebound} worlds from the
+rest with an area of $0.78$ against the residual's $0.72$, a difference whose bootstrap interval over
+systems, $[-0.004, 0.118]$, includes zero; within that condition its Spearman correlation with the
+optimism is $0.43$, the residual's $0.62$. For worlds where planning lost more than $0.02$ the areas
+are $0.60$ and $0.65$, partly because the harm of one sampled mission is noisy (standard deviation
+$0.07$, Section~\ref{sec:errors}). The check is thus a coarse signal of one kind of error, not a
+detector of harm in single worlds. As Equation~\ref{eq:split} predicts, it is
+blind to a phantom \emph{remote}, whose optimism ($+0.069 \pm 0.048$) lies in the planner's belief that
+doing nothing would let the phantom links spread failures: the check reads $-0.001$.
+
 \paragraph{The gate helps a little, too late.} Stopping isolation when the check fired lowered the loss
 of a missing \emph{rebound} by $0.028 \pm 0.025$, an estimated third of its harm (uncorrected $p =
 0.031$, Holm $0.56$ over the 28 comparisons of the study, so not established), and cost
@@ -1260,6 +1228,17 @@ of its stops were noise and it decides once more; the length of the probe period
     \bottomrule
   \end{tabular}
 \end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/self-check.pdf}
+  \caption{\textbf{Left:} the self-check, which needs no twin, against the optimism measured by the twin,
+  one point per system and condition (mean of 20 worlds). A missing \emph{rebound} (orange) moves it most;
+  a phantom \emph{remote}, optimistic about acting because of what the planner fears from inaction, does
+  not. \textbf{Right:} loss against doing nothing of the search and of the search gated by its self-check,
+  95\% intervals over eight systems.}
+  \label{fig:selfcheck}
+\end{figure}
 
 \section{The first study and its replication}
 \label{app:first}
