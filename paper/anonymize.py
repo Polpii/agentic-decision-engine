@@ -18,7 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 OUT = ROOT / "paper" / "supplementary.zip"
-DROP = re.compile(r"^(paper/(main\.pdf|arxiv\.zip|supplementary\.zip)|image\.png)$")
+# This script holds the names it removes, so it stays out as well.
+DROP = re.compile(r"^(paper/(main\.pdf|arxiv\.zip|supplementary\.zip|anonymize\.py)|image\.png)$")
 REPLACE = (
     ("https://github.com/Polpii/agentic-decision-engine", "https://anonymous.invalid/repository"),
     ("Paul-Peter Arslan", "Anonymous authors"),
