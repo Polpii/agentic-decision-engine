@@ -1,0 +1,171 @@
+Losses against blind-caution: 31360 compared, largest gap 0.000000
+
+The eight systems: arm minus doing nothing, and its three parts
+  no error
+    search   -0.0815 ±0.0661 p=0.022 | failures -0.0884 ±0.0500 service -0.0660 ±0.0361 spending +0.0728 ±0.0208 | iso 4.67 har 2.34 res 0.99 bac 0.07 ins 0.00
+    start    -0.0738 ±0.0619 p=0.026 | failures -0.0833 ±0.0492 service -0.0622 ±0.0357 spending +0.0716 ±0.0236 | iso 3.91 har 2.56 res 1.10 bac 0.08 ins 0.00
+    probe    -0.0662 ±0.0558 p=0.026 | failures -0.0763 ±0.0451 service -0.0574 ±0.0325 spending +0.0675 ±0.0230 | iso 2.95 har 2.66 res 1.25 bac 0.05 ins 0.00
+    penalty2 -0.0781 ±0.0650 p=0.025 | failures -0.0785 ±0.0466 service -0.0644 ±0.0374 spending +0.0648 ±0.0207 | iso 2.01 har 2.81 res 1.42 bac 0.08 ins 0.00
+    penalty3 -0.0660 ±0.0576 p=0.030 | failures -0.0699 ±0.0420 service -0.0593 ±0.0348 spending +0.0632 ±0.0222 | iso 0.83 har 2.97 res 1.80 bac 0.07 ins 0.00
+    never    -0.0494 ±0.0439 p=0.032 | failures -0.0580 ±0.0340 service -0.0506 ±0.0293 spending +0.0592 ±0.0223 | iso 0.00 har 3.01 res 1.89 bac 0.04 ins 0.00
+  missing storm
+    search   +0.0009 ±0.0139 p=0.881 | failures -0.0459 ±0.0208 service -0.0255 ±0.0092 spending +0.0724 ±0.0193 | iso 4.22 har 2.34 res 1.12 bac 0.06 ins 0.00
+    start    +0.0021 ±0.0125 p=0.707 | failures -0.0433 ±0.0207 service -0.0248 ±0.0100 spending +0.0701 ±0.0220 | iso 3.34 har 2.56 res 1.25 bac 0.06 ins 0.00
+    probe    +0.0023 ±0.0125 p=0.674 | failures -0.0402 ±0.0188 service -0.0237 ±0.0099 spending +0.0662 ±0.0209 | iso 2.58 har 2.61 res 1.32 bac 0.05 ins 0.00
+    penalty2 +0.0003 ±0.0122 p=0.949 | failures -0.0389 ±0.0164 service -0.0244 ±0.0077 spending +0.0636 ±0.0177 | iso 1.49 har 2.73 res 1.60 bac 0.07 ins 0.00
+    penalty3 +0.0016 ±0.0132 p=0.777 | failures -0.0366 ±0.0161 service -0.0237 ±0.0089 spending +0.0619 ±0.0182 | iso 0.62 har 2.88 res 1.86 bac 0.03 ins 0.00
+    never    +0.0081 ±0.0073 p=0.034 | failures -0.0286 ±0.0115 service -0.0191 ±0.0068 spending +0.0558 ±0.0172 | iso 0.00 har 2.80 res 1.79 bac 0.01 ins 0.00
+  phantom storm
+    search   -0.0612 ±0.0563 p=0.037 | failures -0.0665 ±0.0428 service -0.0471 ±0.0290 spending +0.0525 ±0.0176 | iso 2.83 har 2.67 res 0.22 bac 0.03 ins 0.00
+    start    -0.0533 ±0.0572 p=0.063 | failures -0.0608 ±0.0437 service -0.0430 ±0.0300 spending +0.0505 ±0.0192 | iso 2.28 har 2.78 res 0.26 bac 0.04 ins 0.00
+    probe    -0.0475 ±0.0526 p=0.070 | failures -0.0549 ±0.0392 service -0.0395 ±0.0272 spending +0.0469 ±0.0174 | iso 1.68 har 2.77 res 0.31 bac 0.04 ins 0.00
+    penalty2 -0.0394 ±0.0483 p=0.095 | failures -0.0457 ±0.0357 service -0.0353 ±0.0268 spending +0.0416 ±0.0181 | iso 0.46 har 2.97 res 0.37 bac 0.04 ins 0.00
+    penalty3 -0.0278 ±0.0406 p=0.149 | failures -0.0380 ±0.0306 service -0.0298 ±0.0243 spending +0.0401 ±0.0188 | iso 0.06 har 3.03 res 0.43 bac 0.05 ins 0.00
+    never    -0.0256 ±0.0364 p=0.141 | failures -0.0357 ±0.0278 service -0.0279 ±0.0217 spending +0.0380 ±0.0174 | iso 0.00 har 2.93 res 0.41 bac 0.03 ins 0.00
+  missing remote
+    search   -0.0442 ±0.0337 p=0.017 | failures -0.0695 ±0.0295 service -0.0486 ±0.0178 spending +0.0740 ±0.0176 | iso 4.25 har 2.33 res 1.24 bac 0.04 ins 0.00
+    start    -0.0285 ±0.0251 p=0.031 | failures -0.0590 ±0.0263 service -0.0404 ±0.0153 spending +0.0709 ±0.0214 | iso 3.34 har 2.52 res 1.32 bac 0.05 ins 0.00
+    probe    -0.0231 ±0.0225 p=0.046 | failures -0.0534 ±0.0221 service -0.0373 ±0.0138 spending +0.0677 ±0.0207 | iso 2.54 har 2.58 res 1.47 bac 0.03 ins 0.00
+    penalty2 -0.0361 ±0.0331 p=0.037 | failures -0.0585 ±0.0264 service -0.0439 ±0.0180 spending +0.0664 ±0.0185 | iso 1.66 har 2.73 res 1.70 bac 0.05 ins 0.00
+    penalty3 -0.0226 ±0.0260 p=0.079 | failures -0.0486 ±0.0194 service -0.0377 ±0.0150 spending +0.0636 ±0.0192 | iso 0.59 har 2.83 res 2.00 bac 0.04 ins 0.00
+    never    -0.0042 ±0.0172 p=0.584 | failures -0.0354 ±0.0121 service -0.0274 ±0.0111 spending +0.0586 ±0.0192 | iso 0.00 har 2.77 res 1.96 bac 0.03 ins 0.00
+  phantom remote
+    search   -0.0438 ±0.0599 p=0.127 | failures -0.0806 ±0.0403 service -0.0493 ±0.0244 spending +0.0861 ±0.0201 | iso 7.24 har 2.86 res 0.30 bac 0.01 ins 0.00
+    start    -0.0328 ±0.0535 p=0.191 | failures -0.0704 ±0.0387 service -0.0439 ±0.0236 spending +0.0815 ±0.0271 | iso 5.67 har 3.25 res 0.51 bac 0.01 ins 0.00
+    probe    -0.0322 ±0.0507 p=0.177 | failures -0.0659 ±0.0357 service -0.0430 ±0.0227 spending +0.0766 ±0.0272 | iso 4.82 har 3.28 res 0.57 bac 0.01 ins 0.00
+    penalty2 -0.0502 ±0.0608 p=0.092 | failures -0.0712 ±0.0384 service -0.0511 ±0.0265 spending +0.0721 ±0.0230 | iso 3.82 har 3.46 res 0.62 bac 0.01 ins 0.00
+    penalty3 -0.0463 ±0.0563 p=0.093 | failures -0.0643 ±0.0358 service -0.0493 ±0.0264 spending +0.0673 ±0.0246 | iso 2.08 har 3.84 res 0.85 bac 0.01 ins 0.00
+    never    -0.0189 ±0.0339 p=0.229 | failures -0.0410 ±0.0212 service -0.0355 ±0.0189 spending +0.0576 ±0.0269 | iso 0.00 har 3.62 res 1.36 bac 0.00 ins 0.00
+  missing rebound
+    search   +0.0960 ±0.0492 p=0.002 | failures +0.0099 ±0.0257 service +0.0156 ±0.0201 spending +0.0705 ±0.0211 | iso 3.86 har 2.32 res 1.16 bac 0.06 ins 0.00
+    start    +0.0705 ±0.0439 p=0.007 | failures -0.0032 ±0.0245 service +0.0032 ±0.0172 spending +0.0705 ±0.0239 | iso 3.29 har 2.56 res 1.29 bac 0.07 ins 0.00
+    probe    +0.0383 ±0.0338 p=0.031 | failures -0.0156 ±0.0230 service -0.0075 ±0.0148 spending +0.0615 ±0.0222 | iso 1.50 har 2.69 res 1.49 bac 0.04 ins 0.00
+    penalty2 +0.0320 ±0.0317 p=0.048 | failures -0.0201 ±0.0202 service -0.0126 ±0.0165 spending +0.0647 ±0.0223 | iso 1.65 har 2.76 res 1.57 bac 0.08 ins 0.00
+    penalty3 -0.0036 ±0.0255 p=0.747 | failures -0.0370 ±0.0240 service -0.0285 ±0.0190 spending +0.0620 ±0.0217 | iso 0.67 har 2.96 res 1.77 bac 0.06 ins 0.00
+    never    -0.0494 ±0.0439 p=0.032 | failures -0.0580 ±0.0340 service -0.0506 ±0.0293 spending +0.0592 ±0.0223 | iso 0.00 har 3.01 res 1.89 bac 0.04 ins 0.00
+  phantom rebound
+    search   -0.0551 ±0.0460 p=0.025 | failures -0.0632 ±0.0353 service -0.0554 ±0.0312 spending +0.0634 ±0.0231 | iso 0.00 har 3.14 res 2.12 bac 0.05 ins 0.00
+    start    -0.0551 ±0.0460 p=0.025 | failures -0.0632 ±0.0353 service -0.0554 ±0.0312 spending +0.0634 ±0.0231 | iso 0.00 har 3.14 res 2.12 bac 0.05 ins 0.00
+    probe    -0.0551 ±0.0460 p=0.025 | failures -0.0632 ±0.0353 service -0.0554 ±0.0312 spending +0.0634 ±0.0231 | iso 0.00 har 3.14 res 2.12 bac 0.05 ins 0.00
+    penalty2 -0.0551 ±0.0460 p=0.025 | failures -0.0632 ±0.0353 service -0.0554 ±0.0312 spending +0.0634 ±0.0231 | iso 0.00 har 3.14 res 2.12 bac 0.05 ins 0.00
+    penalty3 -0.0551 ±0.0460 p=0.025 | failures -0.0632 ±0.0353 service -0.0554 ±0.0312 spending +0.0634 ±0.0231 | iso 0.00 har 3.14 res 2.12 bac 0.05 ins 0.00
+    never    -0.0551 ±0.0460 p=0.025 | failures -0.0632 ±0.0353 service -0.0554 ±0.0312 spending +0.0634 ±0.0231 | iso 0.00 har 3.14 res 2.12 bac 0.05 ins 0.00
+  known remote
+    search   -0.0887 ±0.0443 p=0.002 | failures -0.0987 ±0.0344 service -0.0683 ±0.0257 spending +0.0783 ±0.0217 | iso 6.24 har 2.77 res 0.35 bac 0.01 ins 0.00
+    start    -0.0632 ±0.0356 p=0.004 | failures -0.0807 ±0.0326 service -0.0563 ±0.0265 spending +0.0738 ±0.0271 | iso 4.70 har 3.12 res 0.56 bac 0.01 ins 0.00
+    probe    -0.0607 ±0.0332 p=0.003 | failures -0.0760 ±0.0308 service -0.0541 ±0.0253 spending +0.0694 ±0.0271 | iso 3.93 har 3.17 res 0.59 bac 0.01 ins 0.00
+    penalty2 -0.0868 ±0.0477 p=0.004 | failures -0.0889 ±0.0363 service -0.0666 ±0.0271 spending +0.0687 ±0.0234 | iso 3.38 har 3.39 res 0.66 bac 0.01 ins 0.00
+    penalty3 -0.0704 ±0.0435 p=0.007 | failures -0.0751 ±0.0325 service -0.0598 ±0.0268 spending +0.0644 ±0.0244 | iso 1.67 har 3.66 res 0.99 bac 0.01 ins 0.00
+    never    -0.0283 ±0.0257 p=0.035 | failures -0.0453 ±0.0234 service -0.0375 ±0.0237 spending +0.0545 ±0.0256 | iso 0.00 har 3.40 res 1.30 bac 0.00 ins 0.00
+
+The eight systems: the coupling bound along the executed trajectories (search, start)
+  phantom remote  search   all links 23.031  links of isolated ones, mission 8.133  while cut, per period 0.1322  (worlds isolating 160/160)
+  phantom remote  start    all links 25.203  links of isolated ones, mission 7.000  while cut, per period 0.1094  (worlds isolating 160/160)
+  known remote    search   all links 19.962  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 160/160)
+  known remote    start    all links 21.591  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 160/160)
+  missing rebound search   all links 12.754  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 129/160)
+  missing rebound start    all links 10.826  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 129/160)
+
+The eight systems: share of worlds where the probe stopped before the last period
+  no error        0.319
+  missing storm   0.369
+  phantom storm   0.375
+  missing remote  0.406
+  phantom remote  0.319
+  missing rebound 0.744
+  phantom rebound 0.000
+  known remote    0.306
+  phantom remote minus known remote: +0.013 ±0.102 p=0.780
+  missing rebound minus no error: +0.425 ±0.169 p=0.001
+
+The eight systems: what caution costs where the feared links exist (arm minus search)
+  start    +0.0255 ±0.0197 p=0.018
+  probe    +0.0280 ±0.0196 p=0.012
+  penalty2 +0.0018 ±0.0092 p=0.651
+  penalty3 +0.0182 ±0.0139 p=0.017
+  never    +0.0603 ±0.0290 p=0.002
+
+The written systems: arm minus doing nothing, and its three parts
+  no error
+    search   -0.0282 ±0.0076 p=0.000 | failures -0.0315 ±0.0057 service -0.0361 ±0.0064 spending +0.0394 ±0.0053 | iso 0.28 har 0.82 res 1.96 bac 0.00 ins 0.00
+    start    -0.0283 ±0.0076 p=0.000 | failures -0.0315 ±0.0057 service -0.0361 ±0.0064 spending +0.0394 ±0.0053 | iso 0.28 har 0.82 res 1.96 bac 0.00 ins 0.00
+    probe    -0.0282 ±0.0076 p=0.000 | failures -0.0315 ±0.0057 service -0.0361 ±0.0064 spending +0.0394 ±0.0053 | iso 0.26 har 0.83 res 1.97 bac 0.00 ins 0.00
+    penalty2 -0.0286 ±0.0073 p=0.000 | failures -0.0315 ±0.0056 service -0.0373 ±0.0065 spending +0.0402 ±0.0055 | iso 0.04 har 0.89 res 2.08 bac 0.00 ins 0.00
+    penalty3 -0.0282 ±0.0070 p=0.000 | failures -0.0315 ±0.0055 service -0.0373 ±0.0064 spending +0.0406 ±0.0056 | iso 0.01 har 0.91 res 2.11 bac 0.00 ins 0.00
+    never    -0.0284 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0405 ±0.0056 | iso 0.00 har 0.91 res 2.11 bac 0.00 ins 0.00
+  missing storm
+    search   -0.0114 ±0.0060 p=0.001 | failures -0.0424 ±0.0061 service -0.0419 ±0.0051 spending +0.0728 ±0.0084 | iso 0.68 har 0.84 res 4.06 bac 0.01 ins 0.00
+    start    -0.0115 ±0.0061 p=0.001 | failures -0.0424 ±0.0061 service -0.0419 ±0.0051 spending +0.0728 ±0.0084 | iso 0.67 har 0.84 res 4.07 bac 0.01 ins 0.00
+    probe    -0.0117 ±0.0063 p=0.001 | failures -0.0425 ±0.0061 service -0.0420 ±0.0052 spending +0.0728 ±0.0084 | iso 0.64 har 0.85 res 4.08 bac 0.00 ins 0.00
+    penalty2 -0.0106 ±0.0058 p=0.001 | failures -0.0415 ±0.0058 service -0.0427 ±0.0052 spending +0.0736 ±0.0082 | iso 0.12 har 0.93 res 4.33 bac 0.00 ins 0.00
+    penalty3 -0.0109 ±0.0056 p=0.001 | failures -0.0416 ±0.0057 service -0.0431 ±0.0052 spending +0.0738 ±0.0083 | iso 0.01 har 0.96 res 4.37 bac 0.00 ins 0.00
+    never    -0.0111 ±0.0059 p=0.001 | failures -0.0413 ±0.0059 service -0.0427 ±0.0053 spending +0.0729 ±0.0084 | iso 0.00 har 0.97 res 4.31 bac 0.00 ins 0.00
+  phantom storm
+    search   +0.0045 ±0.0063 p=0.154 | failures -0.0261 ±0.0047 service -0.0265 ±0.0050 spending +0.0571 ±0.0049 | iso 0.13 har 3.93 res 0.99 bac 0.01 ins 0.00
+    start    +0.0045 ±0.0063 p=0.154 | failures -0.0261 ±0.0047 service -0.0265 ±0.0050 spending +0.0571 ±0.0049 | iso 0.13 har 3.93 res 0.99 bac 0.01 ins 0.00
+    probe    +0.0045 ±0.0063 p=0.158 | failures -0.0261 ±0.0047 service -0.0266 ±0.0051 spending +0.0571 ±0.0049 | iso 0.12 har 3.93 res 1.00 bac 0.01 ins 0.00
+    penalty2 +0.0046 ±0.0063 p=0.146 | failures -0.0257 ±0.0046 service -0.0269 ±0.0050 spending +0.0572 ±0.0049 | iso 0.00 har 3.94 res 1.05 bac 0.01 ins 0.00
+    penalty3 +0.0046 ±0.0062 p=0.140 | failures -0.0257 ±0.0046 service -0.0270 ±0.0050 spending +0.0573 ±0.0049 | iso 0.00 har 3.95 res 1.05 bac 0.01 ins 0.00
+    never    +0.0043 ±0.0063 p=0.172 | failures -0.0258 ±0.0047 service -0.0271 ±0.0051 spending +0.0573 ±0.0049 | iso 0.00 har 3.95 res 1.05 bac 0.01 ins 0.00
+  missing remote
+    search   -0.0468 ±0.0134 p=0.000 | failures -0.0601 ±0.0096 service -0.0597 ±0.0087 spending +0.0730 ±0.0075 | iso 0.64 har 0.83 res 4.11 bac 0.00 ins 0.00
+    start    -0.0471 ±0.0135 p=0.000 | failures -0.0602 ±0.0096 service -0.0599 ±0.0088 spending +0.0730 ±0.0076 | iso 0.61 har 0.84 res 4.11 bac 0.00 ins 0.00
+    probe    -0.0466 ±0.0137 p=0.000 | failures -0.0601 ±0.0097 service -0.0597 ±0.0089 spending +0.0731 ±0.0076 | iso 0.59 har 0.84 res 4.13 bac 0.00 ins 0.00
+    penalty2 -0.0411 ±0.0133 p=0.000 | failures -0.0572 ±0.0090 service -0.0580 ±0.0086 spending +0.0741 ±0.0075 | iso 0.08 har 0.92 res 4.39 bac 0.00 ins 0.00
+    penalty3 -0.0406 ±0.0134 p=0.000 | failures -0.0570 ±0.0089 service -0.0580 ±0.0086 spending +0.0743 ±0.0074 | iso 0.01 har 0.94 res 4.42 bac 0.00 ins 0.00
+    never    -0.0401 ±0.0133 p=0.000 | failures -0.0565 ±0.0088 service -0.0575 ±0.0086 spending +0.0739 ±0.0075 | iso 0.00 har 0.94 res 4.40 bac 0.00 ins 0.00
+  phantom remote
+    search   +0.0498 ±0.0069 p=0.000 | failures -0.0350 ±0.0044 service -0.0166 ±0.0040 spending +0.1014 ±0.0029 | iso 5.55 har 4.57 res 0.72 bac 0.00 ins 0.00
+    start    +0.0495 ±0.0073 p=0.000 | failures -0.0347 ±0.0044 service -0.0184 ±0.0042 spending +0.1026 ±0.0030 | iso 4.92 har 4.85 res 0.91 bac 0.00 ins 0.00
+    probe    +0.0455 ±0.0075 p=0.000 | failures -0.0350 ±0.0043 service -0.0214 ±0.0044 spending +0.1019 ±0.0030 | iso 4.17 har 4.97 res 1.15 bac 0.00 ins 0.00
+    penalty2 +0.0394 ±0.0072 p=0.000 | failures -0.0355 ±0.0044 service -0.0245 ±0.0042 spending +0.0993 ±0.0029 | iso 3.53 har 5.05 res 1.24 bac 0.00 ins 0.00
+    penalty3 +0.0328 ±0.0079 p=0.000 | failures -0.0367 ±0.0046 service -0.0311 ±0.0048 spending +0.1006 ±0.0031 | iso 2.08 har 5.40 res 1.80 bac 0.00 ins 0.00
+    never    +0.0274 ±0.0076 p=0.000 | failures -0.0364 ±0.0042 service -0.0386 ±0.0049 spending +0.1024 ±0.0028 | iso 0.00 har 5.59 res 2.82 bac 0.00 ins 0.00
+  missing rebound
+    search   -0.0061 ±0.0086 p=0.159 | failures -0.0228 ±0.0046 service -0.0260 ±0.0050 spending +0.0428 ±0.0065 | iso 0.37 har 0.82 res 2.15 bac 0.00 ins 0.00
+    start    -0.0062 ±0.0086 p=0.150 | failures -0.0229 ±0.0046 service -0.0261 ±0.0050 spending +0.0428 ±0.0065 | iso 0.36 har 0.83 res 2.15 bac 0.00 ins 0.00
+    probe    -0.0088 ±0.0087 p=0.047 | failures -0.0240 ±0.0049 service -0.0274 ±0.0053 spending +0.0426 ±0.0064 | iso 0.30 har 0.83 res 2.16 bac 0.00 ins 0.00
+    penalty2 -0.0254 ±0.0071 p=0.000 | failures -0.0301 ±0.0054 service -0.0358 ±0.0063 spending +0.0405 ±0.0056 | iso 0.05 har 0.89 res 2.10 bac 0.00 ins 0.00
+    penalty3 -0.0272 ±0.0071 p=0.000 | failures -0.0310 ±0.0055 service -0.0369 ±0.0064 spending +0.0407 ±0.0057 | iso 0.01 har 0.91 res 2.12 bac 0.00 ins 0.00
+    never    -0.0284 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0405 ±0.0056 | iso 0.00 har 0.91 res 2.11 bac 0.00 ins 0.00
+  phantom rebound
+    search   -0.0282 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0407 ±0.0057 | iso 0.00 har 0.91 res 2.12 bac 0.00 ins 0.00
+    start    -0.0282 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0407 ±0.0057 | iso 0.00 har 0.91 res 2.12 bac 0.00 ins 0.00
+    probe    -0.0282 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0407 ±0.0057 | iso 0.00 har 0.91 res 2.12 bac 0.00 ins 0.00
+    penalty2 -0.0282 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0407 ±0.0057 | iso 0.00 har 0.91 res 2.12 bac 0.00 ins 0.00
+    penalty3 -0.0282 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0407 ±0.0057 | iso 0.00 har 0.91 res 2.12 bac 0.00 ins 0.00
+    never    -0.0282 ±0.0071 p=0.000 | failures -0.0315 ±0.0055 service -0.0374 ±0.0064 spending +0.0407 ±0.0057 | iso 0.00 har 0.91 res 2.12 bac 0.00 ins 0.00
+  known remote
+    search   -0.2106 ±0.0161 p=0.000 | failures -0.1651 ±0.0093 service -0.1548 ±0.0084 spending +0.1093 ±0.0030 | iso 6.31 har 4.42 res 0.99 bac 0.00 ins 0.00
+    start    -0.1992 ±0.0146 p=0.000 | failures -0.1595 ±0.0085 service -0.1504 ±0.0076 spending +0.1107 ±0.0029 | iso 5.73 har 4.65 res 1.21 bac 0.00 ins 0.00
+    probe    -0.1910 ±0.0145 p=0.000 | failures -0.1529 ±0.0083 service -0.1467 ±0.0075 spending +0.1086 ±0.0028 | iso 4.41 har 4.86 res 1.58 bac 0.00 ins 0.00
+    penalty2 -0.2043 ±0.0151 p=0.000 | failures -0.1572 ±0.0084 service -0.1531 ±0.0076 spending +0.1061 ±0.0030 | iso 3.86 har 4.92 res 1.64 bac 0.00 ins 0.00
+    penalty3 -0.1846 ±0.0146 p=0.000 | failures -0.1455 ±0.0080 service -0.1456 ±0.0076 spending +0.1065 ±0.0029 | iso 2.06 har 5.24 res 2.35 bac 0.00 ins 0.00
+    never    -0.1376 ±0.0119 p=0.000 | failures -0.1201 ±0.0054 service -0.1236 ±0.0064 spending +0.1061 ±0.0022 | iso 0.00 har 5.39 res 3.27 bac 0.00 ins 0.00
+
+The written systems: the coupling bound along the executed trajectories (search, start)
+  phantom remote  search   all links 5.505  links of isolated ones, mission 3.065  while cut, per period 0.0867  (worlds isolating 479/480)
+  phantom remote  start    all links 5.846  links of isolated ones, mission 3.120  while cut, per period 0.0765  (worlds isolating 479/480)
+  known remote    search   all links 7.689  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 479/480)
+  known remote    start    all links 8.522  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 479/480)
+  missing rebound search   all links 1.324  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 105/480)
+  missing rebound start    all links 1.312  links of isolated ones, mission 0.000  while cut, per period 0.0000  (worlds isolating 105/480)
+
+The written systems: share of worlds where the probe stopped before the last period
+  no error        0.044
+  missing storm   0.052
+  phantom storm   0.027
+  missing remote  0.037
+  phantom remote  0.298
+  missing rebound 0.100
+  phantom rebound 0.000
+  known remote    0.362
+  phantom remote minus known remote: -0.065 ±0.040 p=0.003
+  missing rebound minus no error: +0.056 ±0.029 p=0.001
+
+The written systems: what caution costs where the feared links exist (arm minus search)
+  start    +0.0115 ±0.0060 p=0.001
+  probe    +0.0196 ±0.0081 p=0.000
+  penalty2 +0.0063 ±0.0061 p=0.042
+  penalty3 +0.0260 ±0.0075 p=0.000
+  never    +0.0730 ±0.0158 p=0.000

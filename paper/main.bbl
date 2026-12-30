@@ -1,4 +1,4 @@
-\begin{thebibliography}{78}
+\begin{thebibliography}{60}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -63,12 +63,6 @@ Jie Chen, James~S. Thorp, and Ian Dobson.
 \newblock \emph{International Journal of Electrical Power \& Energy Systems},
   27\penalty0 (4):\penalty0 318--326, 2005.
 
-\bibitem[Chow et~al.(2015)Chow, Tamar, Mannor, and Pavone]{chow2015risk}
-Yinlam Chow, Aviv Tamar, Shie Mannor, and Marco Pavone.
-\newblock Risk-sensitive and robust decision-making: a {CVaR} optimization
-  approach.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2015.
-
 \bibitem[Daneshmand et~al.(2014)Daneshmand, Gomez-Rodriguez, Song, and
   Sch{\"o}lkopf]{daneshmand2014estimating}
 Hadi Daneshmand, Manuel Gomez-Rodriguez, Le~Song, and Bernhard Sch{\"o}lkopf.
@@ -77,10 +71,11 @@ Hadi Daneshmand, Manuel Gomez-Rodriguez, Le~Song, and Bernhard Sch{\"o}lkopf.
 \newblock In \emph{Proceedings of the 31st International Conference on Machine
   Learning}, 2014.
 
-\bibitem[de~Haan et~al.(2019)de~Haan, Jayaraman, and Levine]{dehaan2019causal}
-Pim de~Haan, Dinesh Jayaraman, and Sergey Levine.
-\newblock Causal confusion in imitation learning.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2019.
+\bibitem[Denrell \& March(2001)Denrell and March]{denrell2001adaptation}
+Jerker Denrell and James~G. March.
+\newblock Adaptation as information restriction: The hot stove effect.
+\newblock \emph{Organization Science}, 12\penalty0 (5):\penalty0 523--538,
+  2001.
 
 \bibitem[Dobson(2012)]{dobson2012estimating}
 Ian Dobson.
@@ -96,20 +91,6 @@ Ian Dobson, Benjamin~A. Carreras, Vickie~E. Lynch, and David~E. Newman.
   critical points, and self-organization.
 \newblock \emph{Chaos}, 17\penalty0 (2):\penalty0 026103, 2007.
 
-\bibitem[Dobson et~al.(2016)Dobson, Carreras, Newman, and
-  Reynolds-Barredo]{dobson2016obtaining}
-Ian Dobson, Benjamin~A. Carreras, David~E. Newman, and Jos{\'e}~Miguel
-  Reynolds-Barredo.
-\newblock Obtaining statistics of cascading line outages spreading in an
-  electric transmission network from standard utility data.
-\newblock \emph{IEEE Transactions on Power Systems}, 31\penalty0 (6):\penalty0
-  4831--4841, 2016.
-
-\bibitem[Elmachtoub \& Grigas(2022)Elmachtoub and Grigas]{elmachtoub2022smart}
-Adam~N. Elmachtoub and Paul Grigas.
-\newblock Smart ``predict, then optimize''.
-\newblock \emph{Management Science}, 68\penalty0 (1):\penalty0 9--26, 2022.
-
 \bibitem[Farahmand et~al.(2017)Farahmand, Barreto, and
   Nikovski]{farahmand2017value}
 Amir-massoud Farahmand, Andr{\'e} Barreto, and Daniel Nikovski.
@@ -122,6 +103,11 @@ Emily~B. Fisher, Richard~P. O'Neill, and Michael~C. Ferris.
 \newblock Optimal transmission switching.
 \newblock \emph{IEEE Transactions on Power Systems}, 23\penalty0 (3):\penalty0
   1346--1355, 2008.
+
+\bibitem[Fudenberg \& Levine(1993)Fudenberg and Levine]{fudenberg1993self}
+Drew Fudenberg and David~K. Levine.
+\newblock Self-confirming equilibrium.
+\newblock \emph{Econometrica}, 61\penalty0 (3):\penalty0 523--545, 1993.
 
 \bibitem[Fujimoto \& Gu(2021)Fujimoto and Gu]{fujimoto2021minimalist}
 Scott Fujimoto and Shixiang~Shane Gu.
@@ -141,13 +127,6 @@ Andrew Gelman, Xiao-Li Meng, and Hal Stern.
   discrepancies.
 \newblock \emph{Statistica Sinica}, 6\penalty0 (4):\penalty0 733--760, 1996.
 
-\bibitem[Gomez~Rodriguez et~al.(2010)Gomez~Rodriguez, Leskovec, and
-  Krause]{gomez2010inferring}
-Manuel Gomez~Rodriguez, Jure Leskovec, and Andreas Krause.
-\newblock Inferring networks of diffusion and influence.
-\newblock In \emph{Proceedings of the 16th ACM SIGKDD International Conference
-  on Knowledge Discovery and Data Mining}, pp.\  1019--1028, 2010.
-
 \bibitem[Gomez-Rodriguez et~al.(2011)Gomez-Rodriguez, Balduzzi, and
   Sch{\"o}lkopf]{gomez2011uncovering}
 Manuel Gomez-Rodriguez, David Balduzzi, and Bernhard Sch{\"o}lkopf.
@@ -160,19 +139,6 @@ Christopher Grimm, Andr{\'e} Barreto, Satinder Singh, and David Silver.
 \newblock The value equivalence principle for model-based reinforcement
   learning.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2020.
-
-\bibitem[Guan et~al.(2023)Guan, Valmeekam, Sreedharan, and
-  Kambhampati]{guan2023leveraging}
-Lin Guan, Karthik Valmeekam, Sarath Sreedharan, and Subbarao Kambhampati.
-\newblock Leveraging pre-trained large language models to construct and utilize
-  world models for model-based task planning.
-\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
-
-\bibitem[Hao et~al.(2023)Hao, Gu, Ma, et~al.]{hao2023reasoning}
-Shibo Hao, Yi~Gu, Haodi Ma, et~al.
-\newblock Reasoning with language model is planning with world model.
-\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
-  Natural Language Processing}, 2023.
 
 \bibitem[Harrison \& March(1984)Harrison and March]{harrison1984decision}
 J.~Richard Harrison and James~G. March.
@@ -206,18 +172,6 @@ Paul~W. Holland.
 \newblock \emph{Journal of the American Statistical Association}, 81\penalty0
   (396):\penalty0 945--960, 1986.
 
-\bibitem[Holt et~al.(2025)Holt, Ruiz~Luyten, Berthon, et~al.]{holt2025gsim}
-Samuel Holt, Max Ruiz~Luyten, Antonin Berthon, et~al.
-\newblock {G-Sim}: Generative simulations with large language models and
-  gradient-free calibration.
-\newblock \emph{arXiv preprint arXiv:2506.09272}, 2025.
-
-\bibitem[Hwang et~al.(2026)Hwang, Cho, Zhang, et~al.]{hwang2026siris}
-Jinwoo Hwang, Sukmin Cho, Tao Zhang, et~al.
-\newblock {SIRIS}: Can {LLMs} tell when simulation errors matter in {AI}-driven
-  systems research.
-\newblock \emph{arXiv preprint arXiv:2611.10329}, 2026.
-
 \bibitem[Iyengar(2005)]{iyengar2005robust}
 Garud~N. Iyengar.
 \newblock Robust dynamic programming.
@@ -247,19 +201,6 @@ Sham Kakade and John Langford.
 \newblock Approximately optimal approximate reinforcement learning.
 \newblock In \emph{Proceedings of the 19th International Conference on Machine
   Learning}, pp.\  267--274. Morgan Kaufmann, 2002.
-
-\bibitem[Kambhampati et~al.(2024)Kambhampati, Valmeekam, Guan,
-  et~al.]{kambhampati2024llms}
-Subbarao Kambhampati, Karthik Valmeekam, Lin Guan, et~al.
-\newblock Position: {LLMs} can't plan, but can help planning in {LLM}-modulo
-  frameworks.
-\newblock In \emph{Proceedings of the 41st International Conference on Machine
-  Learning}, 2024.
-
-\bibitem[Kearns \& Singh(2002)Kearns and Singh]{kearns2002near}
-Michael Kearns and Satinder Singh.
-\newblock Near-optimal reinforcement learning in polynomial time.
-\newblock \emph{Machine Learning}, 49:\penalty0 209--232, 2002.
 
 \bibitem[Kennedy \& O'Hagan(2001)Kennedy and O'Hagan]{kennedy2001bayesian}
 Marc~C. Kennedy and Anthony O'Hagan.
@@ -344,31 +285,10 @@ Romualdo Pastor-Satorras and Alessandro Vespignani.
 \newblock \emph{Physical Review E}, 65:\penalty0 036104, 2002.
 \newblock \doi{10.1103/PhysRevE.65.036104}.
 
-\bibitem[Perdomo et~al.(2020)Perdomo, Zrnic, Mendler-D{\"u}nner, and
-  Hardt]{perdomo2020performative}
-Juan Perdomo, Tijana Zrnic, Celestine Mendler-D{\"u}nner, and Moritz Hardt.
-\newblock Performative prediction.
-\newblock In \emph{Proceedings of the 37th International Conference on Machine
-  Learning}, 2020.
-
 \bibitem[Petrik et~al.(2016)Petrik, Ghavamzadeh, and Chow]{petrik2016safe}
 Marek Petrik, Mohammad Ghavamzadeh, and Yinlam Chow.
 \newblock Safe policy improvement by minimizing robust baseline regret.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2016.
-
-\bibitem[Qi et~al.(2015)Qi, Sun, and Mei]{qi2015interaction}
-Junjian Qi, Kai Sun, and Shengwei Mei.
-\newblock An interaction model for simulation and mitigation of cascading
-  failures.
-\newblock \emph{IEEE Transactions on Power Systems}, 30\penalty0 (2):\penalty0
-  804--819, 2015.
-
-\bibitem[Ross \& Bagnell(2012)Ross and Bagnell]{ross2012agnostic}
-St{\'e}phane Ross and J.~Andrew Bagnell.
-\newblock Agnostic system identification for model-based reinforcement
-  learning.
-\newblock In \emph{Proceedings of the 29th International Conference on Machine
-  Learning}, 2012.
 
 \bibitem[Rubinstein(1999)]{rubinstein1999cross}
 Reuven Rubinstein.
@@ -389,28 +309,12 @@ James~E. Smith and Robert~L. Winkler.
   decision analysis.
 \newblock \emph{Management Science}, 52\penalty0 (3):\penalty0 311--322, 2006.
 
-\bibitem[Thomas \& Brunskill(2016)Thomas and Brunskill]{thomas2016data}
-Philip~S. Thomas and Emma Brunskill.
-\newblock Data-efficient off-policy policy evaluation for reinforcement
-  learning.
-\newblock In \emph{Proceedings of the 33rd International Conference on Machine
-  Learning}, pp.\  2139--2148, 2016.
-
 \bibitem[Thomas et~al.(2015)Thomas, Theocharous, and
   Ghavamzadeh]{thomas2015high}
 Philip~S. Thomas, Georgios Theocharous, and Mohammad Ghavamzadeh.
 \newblock High confidence policy improvement.
 \newblock In \emph{Proceedings of the 32nd International Conference on Machine
   Learning}, 2015.
-
-\bibitem[Tobin et~al.(2017)Tobin, Fong, Ray, Schneider, Zaremba, and
-  Abbeel]{tobin2017domain}
-Josh Tobin, Rachel Fong, Alex Ray, Jonas Schneider, Wojciech Zaremba, and
-  Pieter Abbeel.
-\newblock Domain randomization for transferring deep neural networks from
-  simulation to the real world.
-\newblock In \emph{IEEE/RSJ International Conference on Intelligent Robots and
-  Systems (IROS)}, pp.\  23--30, 2017.
 
 \bibitem[Tong et~al.(2012)Tong, Prakash, Eliassi-Rad, Faloutsos, and
   Faloutsos]{tong2012gelling}
@@ -441,13 +345,6 @@ Wolfram Wiesemann, Daniel Kuhn, and Ber{\c{c}} Rustem.
 \newblock \emph{Mathematics of Operations Research}, 38\penalty0 (1):\penalty0
   153--183, 2013.
 
-\bibitem[Wilder et~al.(2019)Wilder, Dilkina, and Tambe]{wilder2019melding}
-Bryan Wilder, Bistra Dilkina, and Milind Tambe.
-\newblock Melding the data-decisions pipeline: Decision-focused learning for
-  combinatorial optimization.
-\newblock In \emph{Proceedings of the AAAI Conference on Artificial
-  Intelligence}, 2019.
-
 \bibitem[Witthaut \& Timme(2012)Witthaut and Timme]{witthaut2012braess}
 Dirk Witthaut and Marc Timme.
 \newblock {B}raess's paradox in oscillator networks, desynchronization and
@@ -464,11 +361,6 @@ Hongteng Xu, Mehrdad Farajtabar, and Hongyuan Zha.
 \newblock Learning {G}ranger causality for {H}awkes processes.
 \newblock In \emph{Proceedings of the 33rd International Conference on Machine
   Learning}, 2016.
-
-\bibitem[Yang et~al.(2026)Yang, Song, Kim, et~al.]{yang2026overreliance}
-Hoyeol Yang, Woojung Song, Taewon Kim, et~al.
-\newblock Agents' overreliance on unreliable tools.
-\newblock \emph{arXiv preprint arXiv:2609.05587}, 2026.
 
 \bibitem[Yu et~al.(2020)Yu, Thomas, Yu, Ermon, Zou, Levine, Finn, and
   Ma]{yu2020mopo}
@@ -493,19 +385,6 @@ Kai Zhou, Ian Dobson, Zhaoyu Wang, Alexander Roitershtein, and Arka~P. Ghosh.
   mitigate large cascades.
 \newblock \emph{IEEE Transactions on Power Systems}, 35\penalty0 (4):\penalty0
   3224--3235, 2020.
-
-\bibitem[Zhou et~al.(2013)Zhou, Zha, and Song]{zhou2013learning}
-Ke~Zhou, Hongyuan Zha, and Le~Song.
-\newblock Learning social infectivity in sparse low-rank networks using
-  multi-dimensional {H}awkes processes.
-\newblock In \emph{Proceedings of the 16th International Conference on
-  Artificial Intelligence and Statistics}, 2013.
-
-\bibitem[Zhou et~al.(2026)Zhou, Yuan, Luo, et~al.]{zhou2026agentrobustbench}
-Xiaolin Zhou, Aojie Yuan, Zheng Luo, et~al.
-\newblock {AgentRobustBench}: A sim-to-real benchmark and domain-randomized
-  {RL} recipe for tool-use agents.
-\newblock \emph{arXiv preprint arXiv:2605.11928}, 2026.
 
 \bibitem[Zimmerman et~al.(2011)Zimmerman, Murillo-S{\'a}nchez, and
   Thomas]{zimmerman2011matpower}

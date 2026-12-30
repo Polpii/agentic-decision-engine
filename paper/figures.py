@@ -23,6 +23,12 @@ OUT = Path(__file__).parent / "figures"
 BLUE, ORANGE, GREY, INK, MUTED = "#257de0", "#f47230", "#8a8a8a", "#191919", "#666666"
 AQUA = "#00b894"
 DIRECTION = RESULTS / "direction" / "judgement.csv"
+#: The names of the errors in the paper; the code says missing, remote and rebound.
+NAMES = {
+    (way, error): f"{'hidden' if way == 'missing' else way} {name}"
+    for way in ("missing", "phantom")
+    for error, name in (("storm", "storm"), ("remote", "links"), ("rebound", "overload"))
+}
 
 plt.rcParams.update(
     {
@@ -56,7 +62,7 @@ def wrong_simulator() -> None:
     series = [
         ("Trusts the map", judged, "naive", ORANGE, "-"),
         ("Does nothing", judged, "waiting", GREY, "--"),
-        ("Systematic search, no LLM", searched, "search", BLUE, "-"),
+        ("Cause search", searched, "search", BLUE, "-"),
     ]
     fig, ax = plt.subplots(figsize=(3.4, 2.3))
     levels = (1, 2, 3)
@@ -95,7 +101,7 @@ def meaningful() -> None:
     arms = [
         ("Does nothing", "waiting", GREY),
         ("Ignores the causes", "naive", BLUE),
-        ("Learns them with the search", "search", ORANGE),
+        ("Learns them with the cause search", "search", ORANGE),
     ]
     fig, ax = plt.subplots(figsize=(3.8, 1.5))
     for y, (_, arm, color) in enumerate(reversed(arms)):
@@ -128,7 +134,7 @@ def generality() -> None:
     cells = [(p, u) for p in names for u in ("0.2", "0.4", "0.6")]
     series = [
         ("Trusts the map, vs. doing nothing", "naive", "waiting", ORANGE, 0.17),
-        ("Search, vs. informed planner", "search", "informed", BLUE, -0.17),
+        ("Cause search, vs. informed planner", "search", "informed", BLUE, -0.17),
     ]
     fig, ax = plt.subplots(figsize=(3.4, 2.6))
     for label, arm, reference, color, shift in series:
@@ -167,11 +173,11 @@ def direction() -> None:
         return float(r["naive"]) - float(r["waiting"])
 
     cells = [
-        ("Missing rebound", "rebound", "missing", ORANGE),
-        ("Phantom remote", "remote", "phantom", ORANGE),
-        ("Phantom rebound", "rebound", "phantom", BLUE),
-        ("Missing remote", "remote", "missing", BLUE),
-        ("Missing storm", "storm", "missing", GREY),
+        ("Hidden overload", "rebound", "missing", ORANGE),
+        ("Phantom links", "remote", "phantom", ORANGE),
+        ("Phantom overload", "rebound", "phantom", BLUE),
+        ("Hidden links", "remote", "missing", BLUE),
+        ("Hidden storm", "storm", "missing", GREY),
         ("Phantom storm", "storm", "phantom", GREY),
     ]
     fig, (left, right) = plt.subplots(
@@ -185,6 +191,7 @@ def direction() -> None:
         left.errorbar([m], [y], xerr=[h], color=color, marker="o", markersize=4, linewidth=0,
                       elinewidth=1.5, capsize=0)  # fmt: skip
     left.axvline(0, color="#b8b8b8", linewidth=0.8)
+    left.set_xticks([-0.04, 0, 0.04], ["\u22120.04", "0", "0.04"])
     left.set_yticks(range(len(cells)), [c[0] for c in cells])
     left.invert_yaxis()
     left.set_xlabel("Loss minus doing nothing (systems as unit)")
@@ -201,10 +208,10 @@ def direction() -> None:
                 h = by_system(sub, harm)
                 right.scatter([o[k] for k in h], [h[k] for k in h], s=9, facecolors=face,
                               edgecolors=color, linewidths=0.8,
-                              label=f"{way} {error}" if level == "1" else None)  # fmt: skip
+                              label=NAMES[way, error] if level == "1" else None)  # fmt: skip
     right.axhline(0, color="#b8b8b8", linewidth=0.8)
     right.axvline(0, color="#b8b8b8", linewidth=0.8)
-    right.set_xlabel(r"Measured optimism about acting, $b(\varnothing) - b(\hat a)$")
+    right.set_xlabel(r"Measured optimism about acting, $R(\hat a) - R(\varnothing)$")
     right.set_ylabel("Loss minus doing nothing")
     right.legend(frameon=False, fontsize=6.5, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3,
                  handletextpad=0.2, columnspacing=0.8)  # fmt: skip
@@ -249,12 +256,12 @@ def self_check(path: Path = SELF_CHECK) -> None:
     data = rows(path)
     conditions = [
         ("No error", "none", "none"),
-        ("Missing storm", "storm", "missing"),
+        ("Hidden storm", "storm", "missing"),
         ("Phantom storm", "storm", "phantom"),
-        ("Missing remote", "remote", "missing"),
-        ("Phantom remote", "remote", "phantom"),
-        ("Missing rebound", "rebound", "missing"),
-        ("Phantom rebound", "rebound", "phantom"),
+        ("Hidden links", "remote", "missing"),
+        ("Phantom links", "remote", "phantom"),
+        ("Hidden overload", "rebound", "missing"),
+        ("Phantom overload", "rebound", "phantom"),
     ]
 
     def f(r: dict[str, str], k: str) -> float:
@@ -267,11 +274,11 @@ def self_check(path: Path = SELF_CHECK) -> None:
         part = [r for r in data if r["error"] == error and r["direction"] == way]
         o = by_system(part, lambda r: f(r, "gain_planner") - f(r, "gain_world"))
         c = by_system(part, lambda r: f(r, "self_check"))
-        color = ORANGE if label == "Missing rebound" else (BLUE if way == "phantom" else GREY)
+        color = ORANGE if label == "Hidden overload" else (BLUE if way == "phantom" else GREY)
         face = color if way != "phantom" else "white"
         legend = {
-            "Missing rebound": "Missing rebound",
-            "No error": "No error, other missing",
+            "Hidden overload": "Hidden overload",
+            "No error": "No error, other hidden",
             "Phantom storm": "Phantom causes",
         }.get(label)
         left.scatter([o[k] for k in c], [c[k] for k in c], s=12, facecolors=face, edgecolors=color,
@@ -280,15 +287,15 @@ def self_check(path: Path = SELF_CHECK) -> None:
     left.axvline(0, color="#b8b8b8", linewidth=0.8)
     left.set_xlabel("Optimism measured by the twin")
     left.set_ylabel("Self-check (no twin)")
-    left.set_title("One point per system and condition", fontsize=8, color=INK, loc="left")
-    left.legend(frameon=False, fontsize=6.5, loc="upper left")
+    above = {"frameon": False, "fontsize": 6.5, "loc": "lower center", "bbox_to_anchor": (0.5, 1.0)}
+    left.legend(ncol=3, handletextpad=0.2, columnspacing=0.8, **above)
     for y, (_label, error, way) in enumerate(conditions):
         part = [r for r in data if r["error"] == error and r["direction"] == way]
         for dy, (a, color) in ((-0.15, ("naive", ORANGE)), (0.15, ("gated", BLUE))):
             m, h = interval(
                 np.array(list(by_system(part, lambda r, a=a: f(r, a) - f(r, "waiting")).values()))
             )
-            name = "Search" if a == "naive" else "Gated search"
+            name = "Unrestricted planner" if a == "naive" else "With the gate"
             right.errorbar([m], [y + dy], xerr=[h], color=color, marker="o", markersize=3.5,
                            linewidth=0, elinewidth=1.3, capsize=0,
                            label=name if y == 0 else None)  # fmt: skip
@@ -298,7 +305,7 @@ def self_check(path: Path = SELF_CHECK) -> None:
     right.set_xlabel("Loss minus doing nothing")
     right.spines["left"].set_visible(False)
     right.tick_params(axis="y", length=0)
-    right.legend(frameon=False, fontsize=6.5, loc="lower right")
+    right.legend(ncol=2, **above)
     fig.tight_layout()
     fig.savefig(OUT / "self-check.pdf", bbox_inches="tight")
     plt.close(fig)
@@ -307,78 +314,61 @@ def self_check(path: Path = SELF_CHECK) -> None:
 BLIND = RESULTS / "blind-caution" / "evaluation.csv"
 
 
-def caution(path: Path = BLIND) -> None:
-    """Each cautious arm's price where nothing is hidden against what it saves: for the error the
-    plan triggers, on the eight systems where it did harm (left), and for the fear it acts on, on
-    the written systems where it did harm (right)."""
-    data: list[dict[str, object]] = [dict(r) for r in rows(path)]
-    for r in data:  # the matched random control of research/blind_caution.py, leave one out
-        same = [o for o in data if o["system"] == r["system"] and o["seed"] != r["seed"]
-                and o["error"] == r["error"] and o["direction"] == r["direction"]]  # fmt: skip
-        shares = {s: np.mean([float(o["probe_stopped_at"]) == s for o in same]) if same else 0.0
-                  for s in (6, 12, 18)}  # fmt: skip
+def caution() -> None:
+    """Each planner against doing nothing: where an error does harm, and where none does."""
+    data = rows(BLIND)
+    stops = ("6", "12", "18")
+    for r in data:  # random stopping, exact mixtures of planners that stop at a fixed step
+        same = [
+            o for o in data
+            if o["system"] == r["system"] and o["seed"] != r["seed"]
+            and (o["error"], o["direction"]) == (r["error"], r["direction"])
+        ]  # fmt: skip
+        at = [float(o["probe_stopped_at"]) for o in same]
+        shares = {s: float(np.mean([a == float(s) for a in at])) for s in stops}
         loss = sum(q * float(r[f"stop{s}"]) for s, q in shares.items())
-        r["matched_probe"] = loss + (1 - sum(shares.values())) * float(r["start"])
-
-    def gap(family: str, condition: str, arm: str) -> float:
-        part = [r for r in data if r["family"] == family
-                and ((r["error"] == "none" and condition == "none")
-                     or f"{r['direction']} {r['error']}" == condition)]  # fmt: skip
-        return float(
-            np.mean(list(by_system(part, lambda r: float(r["search"]) - float(r[arm])).values()))
-        )
-
-    blind = [
-        "capped",
-        "penalty1",
-        "penalty2",
-        "penalty3",
-        "penalty4",
-        "confident1",
-        "confident2",
-        "never",
+        r["same_rate"] = str(loss + (1 - sum(shares.values())) * float(r["start"]))
+        r["same_cost"] = str(0.6 * float(r["stop6"]) + 0.4 * float(r["start"]))
+    planners = [
+        ("Unrestricted planner", "search", INK),
+        ("Probe", "probe", ORANGE),
+        ("Random stopping, same rate", "same_rate", GREY),
+        ("Random stopping, same cost", "same_cost", GREY),
+        ("Price on isolating, 0.005", "penalty2", BLUE),
+        ("Price on isolating, 0.01", "penalty3", BLUE),
+        ("Never isolating", "never", BLUE),
     ]
-    names = {"capped": "cap", "penalty1": "", "penalty2": "", "penalty3": "", "penalty4": "price",
-             "confident1": "conf.", "confident2": "conf.", "never": "never"}  # fmt: skip
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.6))
-    for ax, family, condition, title in (
-        (
-            axes[0],
-            "eight",
-            "missing rebound",
-            "Error the plan triggers: missing rebound, 8 systems",
-        ),
-        (axes[1], "written", "phantom remote", "Fear the plan acts on: phantom remote, 24 systems"),
-    ):
-        arms = [*blind, "probe", "matched_probe", "start", "stop6"]
-        price = {a: -gap(family, "none", a) for a in arms}
-        saved = {a: gap(family, condition, a) for a in arms}
-        line = ["penalty1", "penalty2", "penalty3", "penalty4"]
-        ax.plot([price[a] for a in line], [saved[a] for a in line], color=BLUE, linewidth=1.2,
-                marker="s", markersize=4, label="price on isolating")  # fmt: skip
-        for a in ("capped", "confident1", "confident2", "never"):
-            ax.plot(price[a], saved[a], color=BLUE, marker="D" if a != "never" else "X",
-                    markersize=4.5, linewidth=0)  # fmt: skip
-            ax.annotate(names[a], (price[a], saved[a]), textcoords="offset points",
-                        xytext=(4, -8), fontsize=6.5, color=INK)  # fmt: skip
-        ax.annotate("price", (price["penalty4"], saved["penalty4"]), textcoords="offset points",
-                    xytext=(4, 3) if family == "eight" else (-24, -1), fontsize=6.5,
-                    color=INK)  # fmt: skip
-        ax.plot([price["start"], price["stop6"]], [saved["start"], saved["stop6"]], color=GREY,
-                linestyle="--", linewidth=1.2, label="random stop, any rate")  # fmt: skip
-        ax.plot(price["matched_probe"], saved["matched_probe"], color=GREY, marker="o",
-                markersize=5, linewidth=0, label="random stop, probe's rate")  # fmt: skip
-        ax.plot(price["probe"], saved["probe"], color=ORANGE, marker="*", markersize=10,
-                linewidth=0, markeredgecolor="white", markeredgewidth=0.6,
-                label="probe")  # fmt: skip
-        ax.annotate("probe", (price["probe"], saved["probe"]), textcoords="offset points",
-                    xytext=(5, 4), fontsize=7, color=INK, weight="bold")  # fmt: skip
-        ax.axhline(0, color="#b8b8b8", linewidth=0.8)
-        ax.set_title(title, fontsize=8, color=INK)
-        ax.set_xlabel("Price with no error (loss above the search)")
-    axes[0].set_ylabel("Loss saved against the search")
-    axes[0].legend(frameon=False, fontsize=6.3, loc="upper left")
-    fig.tight_layout()
+    panels = [
+        ("Hidden overload\n(8 systems)", "eight", "rebound", "missing"),
+        ("Phantom links\n(24 systems)", "written", "remote", "phantom"),
+        ("No error\n(8 systems)", "eight", "none", "none"),
+        ("Phantom storm\n(8 systems)", "eight", "storm", "phantom"),
+        ("Hidden links\n(8 systems)", "eight", "remote", "missing"),
+    ]
+    fig, axes = plt.subplots(1, len(panels), figsize=(6.9, 2.5), sharey=True)
+    for ax, (title, family, error, way) in zip(axes, panels, strict=True):
+        part = [r for r in data if r["family"] == family and r["error"] == error
+                and r["direction"] == way]  # fmt: skip
+        for y, (_name, key, color) in enumerate(planners):
+            gaps = by_system(part, lambda r, key=key: float(r[key]) - float(r["waiting"]))
+            m, h = interval(np.array(list(gaps.values())))
+            ax.errorbar([m], [y], xerr=[h], color=color, marker="o", markersize=4, linewidth=0,
+                        elinewidth=1.5, capsize=0)  # fmt: skip
+        ax.axvline(0, color="#b8b8b8", linewidth=0.8)
+        ax.set_title(title, fontsize=7.5, color=INK)
+        ax.set_xlim(-0.16, 0.16)
+        ax.set_xticks([-0.1, 0, 0.1], ["\u22120.1", "0", "0.1"])
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="y", length=0)
+        ax.tick_params(axis="x", labelsize=7)
+    axes[0].set_yticks(range(len(planners)), [name for name, _, _ in planners])
+    for label in axes[0].get_yticklabels():
+        label.set_color(INK)
+        label.set_fontsize(7.5)
+    axes[0].invert_yaxis()
+    fig.supxlabel("Loss minus doing nothing (left of zero: better than doing nothing)", fontsize=8,
+                  color=INK)  # fmt: skip
+    fig.tight_layout(w_pad=0.4)
     fig.savefig(OUT / "caution.pdf", bbox_inches="tight")
     plt.close(fig)
 

@@ -165,10 +165,15 @@ simulated world causes of failure that the planner does not know.
   ([docs/cautious.md](docs/cautious.md), not registered in advance).
 - But the check's stops are no better than random ones. On new worlds the probe replicated, yet
   random stops at its own rate in each condition did as well in every condition (planned comparisons,
-  Holm 1.0, 1.0 and 0.49). After the run, a blind random rule of equal cost and a fixed price on
-  isolating, which read nothing, did better against both harmful errors. The check did not tell the
+  Holm 1.0, 1.0 and 0.49). A fixed price on isolating, which reads nothing, did at least as well against both harmful errors
+  (compared after the run): the higher of two prices removed the harm of the overload where it arose,
+  at the probe's cost with no error and a higher one with a phantom storm. The check did not tell the
   planner when to stop
   ([docs/blind-caution.md](docs/blind-caution.md), not registered in advance).
+- The two harmful errors do harm in different ways. The self-inflicted overload cancels the protection
+  the planner pays for. The phantom links make it pay more than the protection is worth, a harm that
+  disappears if spending weighs half as much in the loss
+  ([docs/harm-parts.md](docs/harm-parts.md), not registered in advance).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/wrong-simulator-dark.svg">

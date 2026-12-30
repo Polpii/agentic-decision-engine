@@ -134,3 +134,11 @@ These were made on development seeds and are recorded because they shape the res
     b13f10b.
   - The comparisons of the probe with the pooled random control and with the price were made after
     the run.
+- 2026-12-30: a rerun of the worlds of the blind-caution study, [harm-parts.md](harm-parts.md), asked for
+  by a review and not registered in advance. It was written after those results were known. It splits
+  the loss into failures, service and spending, measures the coupling bound, and adds one condition where
+  the feared links are real.
+  - The code was committed (eca49e5) before the evaluation ran, once, on another machine. All 31,360
+    losses it shares with the blind-caution study are equal.
+- 2026-12-30: the paper and [blind-caution.md](blind-caution.md) gave the result of one price for another
+  (−0.004 ± 0.026 belongs to λ = 0.01, not 0.005). Both are corrected.

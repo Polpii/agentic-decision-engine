@@ -6,7 +6,7 @@ the same worlds (same systems, same seeds), so every loss here must equal the on
 1. Parts of the harm. The mission loss adds failures, lost service and spending. Each arm's three
    parts are recorded, with the number of actions of each type.
 
-2. The coupling bound. Proposition 4 bounds how differently two worlds can look along the executed
+2. The coupling bound. Proposition 3 bounds how differently two worlds can look along the executed
    trajectory by the expected sum of ``Delta_t``, the difference in hazard of the working
    components. For the planner that fears links that do not exist, the other world is the one where
    they do. ``exposure`` measures ``Delta_t`` along the trajectories really executed:

@@ -9,7 +9,7 @@ The rule for deciding has no free parameter. At a decision period where the plan
 believed gain is the forecast loss of doing nothing minus that of the plan, and the self-check is
 the excess loss where the plan acts. When the error is one the plan triggers, the self-check
 estimates the planner's optimism about that plan, so the true gain of the period is about the
-believed gain minus the self-check (Proposition 2 of the paper, one period at a time). The rule
+believed gain minus the self-check (Proposition 1 of the paper, one period at a time). The rule
 stops isolating once a period's self-check exceeds its believed gain, that is, once the observed
 true gain of isolating is negative.
 
@@ -26,7 +26,7 @@ Arms, each on the same world:
     capped   at most one isolation per decision throughout
     never    no isolation
 
-Doing nothing is the reference. The account of Proposition 2 predicts that the rule can help against
+Doing nothing is the reference. The account of Proposition 1 predicts that the rule can help against
 an error the plan triggers (a missing rebound) and cannot against a phantom danger the plan guards
 against (a phantom remote), whose optimism lies in the forecast of doing nothing, which the
 self-check does not observe. Systems: the eight of the self-check study and the 24 written systems

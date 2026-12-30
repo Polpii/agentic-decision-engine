@@ -29,7 +29,7 @@ the rest of the mission with the plan then nothing, as an expected loss. Then
 where β_k is the gain the planner believes in and ω_k = β_k − γ_k is its optimism. The proof
 telescopes over the policies that plan until decision k and then do nothing. The mission loss is a sum
 over steps plus a cost linear in spending, which the lemma needs. The paper states it as
-Proposition 2.
+Proposition 1.
 
 ## Design
 

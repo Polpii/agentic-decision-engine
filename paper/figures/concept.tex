@@ -19,9 +19,9 @@
     \draw[orange!80!black, very thick, -{Stealth[length=2mm]}] (i) to[bend left=25] node[above left, font=\scriptsize, pos=0.45] {overload} (a);
     \draw[orange!80!black, very thick, -{Stealth[length=2mm]}] (i) to[bend right=25] node[below left, font=\scriptsize, pos=0.45] {overload} (b);
     \node[note, below=1.35cm of i, xshift=0.9cm] {\textbf{An error the plan triggers.} Isolating $i$ overloads its
-      neighbours, which the simulator does not know. The failures happen where the plan acts, on the
-      executed trajectory: the self-check sees them.};
-    \node[font=\small\bfseries, above=1.1cm of i, xshift=0.9cm] {visible};
+      neighbours, which the simulator does not know. The failures follow the action, where the plan acts, so
+      comparing them with the forecast can reveal the error.};
+    \node[font=\small\bfseries, above=1.1cm of i, xshift=0.9cm] {Can be checked};
   \end{scope}
   % Right: a fear the plan acts on.
   \begin{scope}[xshift=8.2cm]
@@ -34,7 +34,7 @@
     \node[font=\Large, text=blue!60!black] at ($(i2)!0.42!(j2) + (0,-0.42)$) {$\times$};
     \node[note, below=1.35cm of i2, xshift=0.9cm] {\textbf{A fear the plan acts on.} The simulator believes
       a failure of $i$ would spread to $j$, so it isolates $i$. The link is not there, but isolation
-      cuts it either way: nothing on the executed trajectory can tell.};
-    \node[font=\small\bfseries, above=1.1cm of i2, xshift=0.9cm] {invisible};
+      would cut it anyway, so what follows says little about whether it exists.};
+    \node[font=\small\bfseries, above=1.1cm of i2, xshift=0.9cm] {Can hardly be checked};
   \end{scope}
 \end{tikzpicture}
